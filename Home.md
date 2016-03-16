@@ -1,8 +1,8 @@
 Welcome to the Serenity wiki!
 
-Tips And Tricks
+## Tips And Tricks
 
-## After updating packages, i got "Error: No select2/compat/query".
+### After updating packages, i got "Error: No select2/compat/query".
 
 Serenity is not compatible with Select2 versions after 3.5.1.
 
