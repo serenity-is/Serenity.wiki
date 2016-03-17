@@ -2,8 +2,8 @@
 
 A list of all editor types found in the Serenity Platform. If you know of any editor that is not listed here, feel free to update this page.
 
-* [DateTimeEditor](https://github.com/volkanceylan/Serenity/wiki/_new#datetimeeditor)
-* [TextAreaEditor](https://github.com/volkanceylan/Serenity/wiki/_new#textareaeditior)
+* [DateTimeEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#datetimeeditor)
+* [TextAreaEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#textareaeditior)
 
 ## DateTimeEditor
 ### Description
