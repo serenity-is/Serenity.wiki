@@ -148,7 +148,7 @@ public static class Forms
 }
 ```
 
-Now we can add our new welcome message to the template using Razor. Next step is to style our LoginPanel's title, which defaults to "Welcome to SERENE (Serenity Application Template)". We want to add our organization's logo, and style the title of our application as well. To do this, download an SVG of the logo and place it into the images folder. Next, alter the `MyProject.Forms.Membership.FormTitle property to change the LoginPanel's title. Once this is complete, open up `site.membership.less`. In order to style the FormTitle text and adjust the base dimensions of the LoginPanel, make the desired changes like below:
+Now we can add our new welcome message to the template using Razor. Next step is to style our LoginPanel's title, which defaults to "Welcome to SERENE (Serenity Application Template)". We want to add our organization's logo, and style the title of our application as well. To do this, download an SVG of the logo and place it into the images folder. Next, alter the `MyProject.Forms.Membership.FormTitle` property to change the LoginPanel's title. Once this is complete, open up `site.membership.less`. In order to style the FormTitle text and adjust the base dimensions of the LoginPanel, make the desired changes like below:
 
 ```less
 @import "site.mixins.less";
