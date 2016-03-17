@@ -1,4 +1,7 @@
-Welcome to the Serenity wiki!
+# Welcome to the Serenity wiki!
+This wiki is a community driven project to assist in the shared knowledge of the Serenity Platform. Here you can find just about any information you would like to, from friendly how-tos to a list of items that can be found in the platfrom. Keep in mind that this wiki is still in the early stages of creation so not all information can be found here. 
+
+If you have something you would like to share feel free to create a page and share it wit the community!
 
 ## Tips And Tricks
 
