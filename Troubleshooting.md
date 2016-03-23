@@ -95,7 +95,7 @@ Page access permissions are read from *PageAuthorize* attribute on *Index* actio
 ___
 
 
-** I have added a permission to PermissionKeys.cs but it doesn't show in user permissions dialog:**
+**I have added a permission to PermissionKeys.cs but it doesn't show in user permissions dialog:**
 
 PermissionKeys class is just for intellisense purposes. See below for information about registering keys.
 
@@ -103,7 +103,7 @@ PermissionKeys class is just for intellisense purposes. See below for informatio
 
 ___
 
-** Changed permission keys on row, but i'm getting an error when i open the page, and no records displayed:**
+**Changed permission keys on row, but i'm getting an error when i open the page, and no records displayed:**
 
 Your XYZEndpoint.cs also has a *[ServiceAuthorize("SomePermission")]* on it. This is to provide a secondary level security. Replace permission key with the one on Row. 
 
@@ -126,7 +126,7 @@ ___
 ## NuGet Packages and Updates
 
 
-** I have some errors after updating Select2: **
+**I have some errors after updating Select2:**
 
 Please don't update Select2 to a version later than 3.5.1. Recent versions has some known compability problems.
 
@@ -137,7 +137,7 @@ To revert to Select2 3.5.1, type following in package manager console:
 
 ## Deployment and Publishing
 
-** After publishing project some content is not found, or not displayed: **
+**After publishing project some content is not found, or not displayed:**
 
 If you are using Visual Studio publish, make sure that css, image files etc are included in web project and their build action is set to content.
 
@@ -145,13 +145,13 @@ Another possibility is that IIS_IUSRS user group can't access files. Check that 
 
 ___
 
-** Table not found (e.g. User) errors after publish: **
+**Table not found (e.g. User) errors after publish:**
 
 Serene has a check to avoid running migrations on an arbitrary database. Find this check under *RunMigrations* method of *SiteInitialization.Migrations* file and remove it.
 
 ___
 
-** *FieldAccessExceptions* with message "Cannot set a constant field" **:
+**FieldAccessException's with message "Cannot set a constant field"**:
 
 Your hosting provider has set your web application pool to medium trust. Ask them to grant high trust, or if possible change provider.
 
