@@ -1,5 +1,3 @@
-# Troubleshooting
-
 ## Initial Setup
 
 **After you create a new Serene application and launch it, login screen doesn't show and you see an error message in console that says *Template.LoginPanel is not found*:**
