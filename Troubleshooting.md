@@ -59,7 +59,7 @@ Another possibility is that CascadeField is not included in lookup data that is 
 
 ___
 
-** Tried to create tabs using a dialog template, but my tab is not shown or empty: **
+**Tried to create tabs using a dialog template, but my tab is not shown or empty:**
 
 Make sure you don't put a tab content, inside another one, like DIV inside another tab DIV.
 
