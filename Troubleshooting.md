@@ -134,6 +134,9 @@ To revert to Select2 3.5.1, type following in package manager console:
 
 > Update-Package Select2.js -Version 3.5.1
 
+### After updating packages, i got "Error: No select2/compat/query".
+
+Same problem. See above prior question about Select2 version
 
 ## Deployment and Publishing
 
