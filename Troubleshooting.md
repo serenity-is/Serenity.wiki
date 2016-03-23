@@ -109,7 +109,7 @@ Your XYZEndpoint.cs also has a *[ServiceAuthorize("SomePermission")]* on it. Thi
 
 ## Localization
 
-** My localizations lost on live site after publishing: **
+**My localizations lost on live site after publishing:**
 
 The translations you made using translation interface are saved to files under ~/App_Data directory. Either copy these files to live server, or move texts in them to relevant files under ~/Scripts/site/texts.
 
