@@ -88,7 +88,7 @@ Please put [MinSelectLevel(SelectLevel.List)] on your view fields in YourDetailR
 
 ## Permissions
 
-** My page is not shown in navigation: **
+**My page is not shown in navigation:**
 
 Page access permissions are read from *PageAuthorize* attribute on *Index* action of *XYZPage.cs* file, which is your MVC page controller. Make sure you set this to a permission user has.
 
