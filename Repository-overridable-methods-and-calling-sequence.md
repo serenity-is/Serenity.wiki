@@ -43,7 +43,7 @@ Calling sequence of the overiddable methods:
 1. protected override void **AfterSave()**
 1. protected override void **HandleDisplayOrder(bool afterSave)**
 1. protected override void PerformAuditing()
-1. protected override void **OnReturn()**  // Last called
+1. protected override void **OnReturn()** // Last called
 
 
 # DELETE HANDLER 
@@ -67,17 +67,17 @@ Properties:
 
 Calling sequence of the overiddable methods:
 
-1. protected override IEnumerable<IDeleteBehavior> GetBehaviors()
-1. protected override void ValidatePermissions()
-1. protected override void LoadEntity()
-1. protected override void PrepareQuery(SqlQuery query)
-1. protected override void ValidateRequest()
-1. protected override void OnBeforeDelete()
-1. protected override void ExecuteDelete()
-1. protected override void InvalidateCacheOnCommit()
-1. protected override void OnAfterDelete()
-1. protected override void DoAudit()
-1. protected override void OnReturn()            
+1. protected override IEnumerable<IDeleteBehavior> **GetBehaviors()**
+1. protected override void **ValidatePermissions()**
+1. protected override void **LoadEntity()**
+1. protected override void **PrepareQuery(SqlQuery query)**
+1. protected override void **ValidateRequest()**
+1. protected override void **OnBeforeDelete()**
+1. protected override void **ExecuteDelete()**
+1. protected override void **InvalidateCacheOnCommit()**
+1. protected override void **OnAfterDelete()**
+1. protected override void **DoAudit()**
+1. protected override void **OnReturn()**  // Last called
 
 
 # RETRIVE HANDLER 
@@ -112,4 +112,50 @@ Calling sequence of the overiddable methods:
 1. protected override void **SelectField(SqlQuery query, Field field)** // This method is called for each field
 1. protected override void **OnBeforeExecuteQuery()**
 1. protected override void **OnAfterExecuteQuery()**
-1. protected override void **OnReturn()**
+1. protected override void **OnReturn()** // Last called
+
+
+# LIST HANDLER 
+**MyListHandler : ListRequestHandler<MyRow>**
+
+Properties:
+
+    protected static IEnumerable<IListBehavior> cachedBehaviors;
+    protected IEnumerable<IListBehavior> behaviors;
+    protected TListRequest Request;
+    protected TListResponse Response;
+    protected TRow Row;
+
+    public ListRequestHandler();
+
+    public IDbConnection Connection { get; }
+    public SqlQuery Query { get; }
+    public IDictionary<string, object> StateBag { get; }
+
+    public TListResponse Process(IDbConnection connection, TListRequest request);
+
+Calling sequence of the overiddable methods:
+
+1. protected override IEnumerable<IListBehavior> **GetBehaviors()**
+1. protected override void **ValidateRequest()**
+1. protected override void **ValidatePermissions()**
+1. protected override SqlQuery **CreateQuery()**
+1. protected override void **PrepareQuery(SqlQuery query)**
+1. protected override void **SelectFields(SqlQuery query)**
+1. protected override bool **AllowSelectField(Field field)** // This method is called for each field
+1. protected override bool **ShouldSelectField(Field field)** // This method is called for each field
+1. protected override void **SelectField(SqlQuery query, Field field)** // This method is called for each field
+1. protected override void **ApplyKeyOrder(SqlQuery query)**
+1. protected override void **ApplyContainsText(SqlQuery query, string containsText)**
+1. protected override void **ApplySort(SqlQuery query)**
+1. protected override void **ApplySortBy(SqlQuery query, SortBy sortBy)**
+1. protected override void **ApplyFilters(SqlQuery query)**
+1. protected override void **ApplyEqualityFilter(SqlQuery query)**
+1. protected override void **ApplyCriteria(SqlQuery query)**
+1. protected override void **ApplyIncludeDeletedFilter(SqlQuery query)**
+1. protected override void **OnBeforeExecuteQuery()**
+1. protected override MyRow **ProcessEntity(MyRow row)** // Once per record
+1. protected override void **OnAfterExecuteQuery()**
+1. protected override void **OnReturn()** // Last called
+
+ 
