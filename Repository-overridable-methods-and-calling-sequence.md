@@ -42,7 +42,7 @@ Calling sequence of the overiddable methods:
 1. protected override void **InvalidateCacheOnCommit()**
 1. protected override void **AfterSave()**
 1. protected override void **HandleDisplayOrder(bool afterSave)**
-1. protected override void PerformAuditing()
+1. protected override void **PerformAuditing()**
 1. protected override void **OnReturn()** // Last called
 
 
