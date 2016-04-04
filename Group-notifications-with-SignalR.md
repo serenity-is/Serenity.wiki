@@ -235,6 +235,10 @@ A brief explanation of the code:
 
 * **Notifications** is a database view that collect the event to notify. Every time the notifier execute a query on such view and compare the result with the previous one (that is stored in the static DataTable "dtPreviousNotifications").
 
+* **globalNotification** is the client side javascript method the will be called from the hub.
+
+* **NotificationComparer** is a simple implementation of IEqualityComparer<DataRow>
+
 ## Register the BackgroundNotifier
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
 
