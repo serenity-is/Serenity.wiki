@@ -137,7 +137,6 @@ Now we need a timer to periodically polling for new "event" to be notify:
                             // notify every new tickets to the assigned support group
                             foreach (DataRow tmpDR in drArrayNewNotifications)
                             {
-                                //_notificationHub.Clients.Groups(g).globalNotification("test OWNER: new ticket " + tmpDR["CaseId"].ToString());
                                 _notificationHub.Clients.Groups(g).globalNotification("New ticket in Inbox" + (Convert.IsDBNull(tmpDR["SiteName"]) ? "." : " from site " + tmpDR["SiteName"].ToString() + "."));
                                 log.Debug("Successfully notified ticket " + tmpDR["CaseId"].ToString() + " to group " + g.First() + ".");
                             }
@@ -145,13 +144,6 @@ Now we need a timer to periodically polling for new "event" to be notify:
                     }
                     // clear status
                     dtPreviousNotifications = dtNotifications;
-    
-                    // notify all users
-                    //_notificationHub.Clients.All.globalNotification("[" + DateTime.Now.ToString() + "] My Tickets: " + myTicketCounter);
-                    // notify single users by UserId
-                    //_notificationHub.Clients.User("1").globalNotification("test ADMIN by UserId");
-                    // notify single users by Username
-                    //_notificationHub.Clients.User("admin").globalNotification("test ADMIN by Username");
                 }
                 catch (Exception ex)
                 {
@@ -175,3 +167,10 @@ Now we need a timer to periodically polling for new "event" to be notify:
             }
         }
     }
+
+## Register the BackgroundNotifier
+The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
+
+    HostingEnvironment.RegisterObject(new BackgroundNotifier());
+
+
