@@ -1,4 +1,4 @@
-## Overview
+# Overview
 Hello everyone,
 today I will (try to) explain a very basic implementation of a notification system based on [SignalR](http://www.asp.net/signalr).
 I used the Serenity template to implement a ticketing environment (kind of) and obviously I had the necessity to notify the users when a ticket is created/updated/resolved and so on.
@@ -9,7 +9,7 @@ Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evang
 
 For all these reasons, I am obviuosly open to suggestions and (constructive) criticism.
 
-## NotificationHub (Hub)
+# NotificationHub (Hub)
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
 
 So here is my implementation of the Hub:
@@ -84,7 +84,36 @@ In order to register the SignalR Hub in our application, we need an "OWIN Startu
 		}
 	}
 
-## BackgroundNotifier (IRegisteredObject)
+### Notify a single user (referenced by Serenity Username)
+If you need to send a message to a specific single user, you can do that (in the BackgroundNotifier class) with the following piece of code:
+
+    _notificationHub.Clients.User("admin").globalNotification("this is a message");
+
+### Notify a single user (referenced by Serenity UserId)
+This one is a bit more complicated. Suppose that in the BackgroundNotifier you have the information about the UserId (1 for example), but you have to tell SignalR something like _notificationHub.Clients.User("admin") and we are out of the "Serenity Authorization" context, so we cannot ask to Serenity to translate such information for us.
+Obviously you can query the database and translate such information, but another cleaner approach is to register a custom IUserIdProvider:
+
+    using Microsoft.AspNet.SignalR;
+    using Serenity;
+    
+    namespace eService.Notifications
+    {
+        public class CustomUserIdProvider : IUserIdProvider
+        {
+            public string GetUserId(IRequest request)
+            {
+                var userId = string.Empty;
+                if (Authorization.IsLoggedIn)
+                {
+                    userId = Authorization.UserDefinition.Id;
+                }
+                return userId;
+            }
+        }
+    }
+
+
+# BackgroundNotifier (IRegisteredObject)
 Now we need a timer to periodically polling for new "event" to be notify:
 
     using myApp.Notification.Hubs;
@@ -199,4 +228,3 @@ Now we need a timer to periodically polling for new "event" to be notify:
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
 
     HostingEnvironment.RegisterObject(new BackgroundNotifier());
-
