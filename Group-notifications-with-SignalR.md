@@ -240,3 +240,23 @@ A brief explanation of the code:
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
 
     HostingEnvironment.RegisterObject(new BackgroundNotifier());
+
+# Client Side hook (_LayoutHead.cshtml)
+So the last thing to do is to implement the "globalNotification" method client side:
+
+    <script src="~/Scripts/jquery.signalR-2.2.0.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script>
+        $(function () {
+            var hub = $.connection.notificationHub;
+    
+            $.connection.hub.start();
+    
+            hub.client.globalNotification = function (notification) {
+                var to = {};
+                to.timeOut = 60000;
+                to.closeButton = true;
+                Q.notifySuccess(notification, '', to);
+            };
+        });
+    </script>
