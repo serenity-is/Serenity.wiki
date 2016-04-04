@@ -7,7 +7,7 @@ I'm trying to contextualize my specific implementation only to give you a better
 
 Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evangelist, but I decided to share part of my work with the community in order to thank (and help) Volkan Ceylan for the kind and precious support the he gave me in the last two month.
 
-For all these reasons, I am obviuosly open to suggestions and (constructive) criticism.
+For all these reasons, I am obviously open to suggestions and (constructive) criticism.
 
 # NotificationHub (Hub)
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
@@ -42,7 +42,7 @@ So here is my implementation of the Hub:
                     }
                     foreach (var userSupportGroup in userSupportGroups)
                     {
-                        Groups.Add(Context.ConnectionId, userSupportGroup.SupportGroupId.ToString());
+                        Groups.Add(Context.ConnectionId, userSupportGroup.GroupId.ToString());
                     }
                 }
                 return base.OnConnected();
@@ -169,7 +169,7 @@ Now we need a timer to periodically polling for new "event" to be notified:
                     sqlConnection = new SqlConnection(SqlConnections.GetConnectionString("Default").ConnectionString);
                     sqlConnection.Open();
                     DataTable dtNotifications = new DataTable();
-                    SqlCommand sqlCmdNotifications = new SqlCommand("SELECT SupportGroupId,CaseId,SiteName FROM Notifications ORDER BY SupportGroupId,CaseId", sqlConnection);
+                    SqlCommand sqlCmdNotifications = new SqlCommand("SELECT GroupId,TicketId,SiteName FROM Notifications ORDER BY GroupId,TicketId", sqlConnection);
                     SqlDataAdapter sqlDaNotifications = new SqlDataAdapter(sqlCmdNotifications);
                     sqlDaNotifications.Fill(dtNotifications);
     
@@ -179,12 +179,12 @@ Now we need a timer to periodically polling for new "event" to be notified:
                         return;
                     }
     
-                    DataTable dtNotificationsDistinctSupportGroup = dtNotifications.DefaultView.ToTable(true, "SupportGroupId");
+                    DataTable dtNotificationsDistinctSupportGroup = dtNotifications.DefaultView.ToTable(true, "GroupId");
     
                     foreach (DataRow drNotificationsDistinctSupportGroup in dtNotificationsDistinctSupportGroup.Rows)
                     {
-                        DataRow[] drArrayPreviousNotifications = dtPreviousNotifications.Select("SupportGroupId = " + drNotificationsDistinctSupportGroup["SupportGroupId"]);
-                        DataRow[] drArrayNotifications = dtNotifications.Select("SupportGroupId = " + drNotificationsDistinctSupportGroup["SupportGroupId"]);
+                        DataRow[] drArrayPreviousNotifications = dtPreviousNotifications.Select("GroupId = " + drNotificationsDistinctSupportGroup["GroupId"]);
+                        DataRow[] drArrayNotifications = dtNotifications.Select("GroupId = " + drNotificationsDistinctSupportGroup["GroupId"]);
     
                         var drArrayNewNotifications = drArrayNotifications.Except(drArrayPreviousNotifications, new NotificationComparer());
     
@@ -192,12 +192,12 @@ Now we need a timer to periodically polling for new "event" to be notified:
                         {
                             // it will always be a single element list
                             List<string> g = new List<string>();
-                            g.Add(drNotificationsDistinctSupportGroup["SupportGroupId"].ToString());
+                            g.Add(drNotificationsDistinctSupportGroup["GroupId"].ToString());
                             // notify every new tickets to the assigned support group
                             foreach (DataRow tmpDR in drArrayNewNotifications)
                             {
                                 _notificationHub.Clients.Groups(g).globalNotification("New ticket in Inbox" + (Convert.IsDBNull(tmpDR["SiteName"]) ? "." : " from site " + tmpDR["SiteName"].ToString() + "."));
-                                log.Debug("Successfully notified ticket " + tmpDR["CaseId"].ToString() + " to group " + g.First() + ".");
+                                log.Debug("Successfully notified ticket " + tmpDR["TicketId"].ToString() + " to group " + g.First() + ".");
                             }
                         }
                     }
@@ -234,7 +234,6 @@ A brief explanation of the code:
     <add key="NotificationsIntervalMsec" value="10000"/>
 
 * **Notifications** is a database view that collect the event to notify. Every time the notifier execute a query on such view and compare the result with the previous one (that is stored in the static DataTable "dtPreviousNotifications").
-
 
 ## Register the BackgroundNotifier
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
