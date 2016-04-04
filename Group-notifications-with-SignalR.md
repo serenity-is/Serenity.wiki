@@ -56,7 +56,7 @@ For each support group we create a new group and we add the reference of the cli
 We don't have to worry about duplicate connections/groups not even to remove the disconnected users because these things are already handled by SignalR.
 Note that although the standard behaviour of SignalR prevent duplicate notifications to the same user because at a given time a user can only have one and only one ConnectionId, this is not true if the user access your application from different client (or even just different browser), but in that case SignalR will send the notification(s) to every "client" which is exactly what we want to achieve.
 
-The mapping between users and group is also in the database, but this way I have the mapping only of the "online" users.
+The mapping between users and group is also in the database, but this way we have the mapping only of the "online" users.
 
 ## Registering the SignalR Hub
 In order to register the SignalR Hub in our application, we need an "OWIN Startup class":
@@ -87,10 +87,10 @@ In order to register the SignalR Hub in our application, we need an "OWIN Startu
 ### Notify a single user (referenced by Serenity Username)
 If you need to send a message to a specific single user, you can do that (in the BackgroundNotifier class) with the following piece of code:
 
-    _notificationHub.Clients.User("admin").globalNotification("this is a message");
+    _notificationHub.Clients.User("admin").globalNotification("this is a notification");
 
 ### Notify a single user (referenced by Serenity UserId)
-This one is a bit more complicated. Suppose that in the BackgroundNotifier you have the information about the UserId (1 for example), but you have to tell SignalR something like _notificationHub.Clients.User("admin") and we are out of the "Serenity Authorization" context, so we cannot ask to Serenity to translate such information for us.
+This one is a bit more complicated. Suppose that in the BackgroundNotifier you have the information about the UserId (1 for example), but you have to tell SignalR something like "_notificationHub.Clients.User("admin")" and we are out of the "Serenity Authorization" context, so we cannot ask to Serenity to translate such information for us.
 Obviously you can query the database and translate such information, but another cleaner approach is to register a custom IUserIdProvider:
 
     using Microsoft.AspNet.SignalR;
@@ -112,6 +112,9 @@ Obviously you can query the database and translate such information, but another
         }
     }
 
+By uncommenting the register directive in the Startup class we can eventually use the UserId to send notification in the following way:
+
+    _notificationHub.Clients.User("1").globalNotification("this is a notification");
 
 # BackgroundNotifier (IRegisteredObject)
 Now we need a timer to periodically polling for new "event" to be notify:
