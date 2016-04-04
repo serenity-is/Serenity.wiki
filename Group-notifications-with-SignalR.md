@@ -263,3 +263,5 @@ So the last thing to do is to implement the "globalNotification" method client s
             };
         });
     </script>
+
+This code should be put in an external file and included in the template.
