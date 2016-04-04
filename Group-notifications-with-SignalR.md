@@ -6,6 +6,7 @@ Every ticket belongs to a specific support group and therefore the notifications
 I'm trying to contextualize my specific implementation only to give you a better understanding, but it can be obviously adjusted to your needs.
 
 Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evangelist, but I decided to share part of my work with the community in order to thank (and help) Volkan Ceylan for the kind and precious support the he gave me in the last two month.
+
 For all these reasons, I am obviuosly open to suggestions and (constructive) criticism.
 
 ## NotificationHub (Hub)
@@ -56,6 +57,32 @@ We don't have to worry about duplicate connections/groups not even to remove the
 Note that although the standard behaviour of SignalR prevent duplicate notifications to the same user because at a given time a user can only have one and only one ConnectionId, this is not true if the user access your application from different client (or even just different browser), but in that case SignalR will send the notification(s) to every "client" which is exactly what we want to achieve.
 
 The mapping between users and group is also in the database, but this way I have the mapping only of the "online" users.
+
+## Registering the SignalR Hub
+In order to register the SignalR Hub in our application, we need an "OWIN Startup class":
+
+	using Owin;
+	using Microsoft.Owin;
+	using Microsoft.AspNet.SignalR;
+	
+	[assembly: OwinStartup(typeof(eService.Notifications.Startup))]
+	
+	namespace eService.Notifications
+	{
+		public class Startup
+		{
+			public void Configuration(IAppBuilder app)
+			{
+				var idProvider = new CustomUserIdProvider();
+	
+				// to send notifications to single users by UserId instead of by Username
+				//GlobalHost.DependencyResolver.Register(typeof(IUserIdProvider), () => idProvider);
+	
+				// Any connection or hub wire up and configuration should go here
+				app.MapSignalR();
+			}
+		}
+	}
 
 ## BackgroundNotifier (IRegisteredObject)
 Now we need a timer to periodically polling for new "event" to be notify:
@@ -172,5 +199,4 @@ Now we need a timer to periodically polling for new "event" to be notify:
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
 
     HostingEnvironment.RegisterObject(new BackgroundNotifier());
-
 
