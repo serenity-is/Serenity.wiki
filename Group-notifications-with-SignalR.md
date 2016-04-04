@@ -65,9 +65,9 @@ In order to register the SignalR Hub in our application, we need an "OWIN Startu
 	using Microsoft.Owin;
 	using Microsoft.AspNet.SignalR;
 	
-	[assembly: OwinStartup(typeof(eService.Notifications.Startup))]
+	[assembly: OwinStartup(typeof(myApp.Notifications.Startup))]
 	
-	namespace eService.Notifications
+	namespace myApp.Notifications
 	{
 		public class Startup
 		{
@@ -96,7 +96,7 @@ Obviously we can query the database and translate such information (I mean UserI
     using Microsoft.AspNet.SignalR;
     using Serenity;
     
-    namespace eService.Notifications
+    namespace myApp.Notifications
     {
         public class CustomUserIdProvider : IUserIdProvider
         {
