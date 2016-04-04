@@ -3,7 +3,7 @@ Hello everyone,
 today I will (try to) explain a very basic implementation of a notification system based on [SignalR](http://www.asp.net/signalr).
 I used the Serenity template to implement a ticketing environment (kind of) and obviously I had the necessity to notify the users when a ticket is created/updated/resolved and so on.
 Every ticket belongs to a specific support group and therefore the notifications should be sent only to such group.
-I'm trying to contextualize my specific implementation only to gie you a better understanding, but it can be obviously customized to your needs.
+I'm trying to contextualize my specific implementation only to give you a better understanding, but it can be obviously adjusted to your needs.
 
 ## Hub
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
