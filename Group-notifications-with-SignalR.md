@@ -5,10 +5,10 @@ I used the Serenity template to implement a ticketing environment (kind of) and 
 Every ticket belongs to a specific support group and therefore the notifications should be sent only to such group.
 I'm trying to contextualize my specific implementation only to give you a better understanding, but it can be obviously adjusted to your needs.
 
-Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evangelist, but I decided to share part of my work with the community in order to thank and help Volkan Ceylan for the kind and precious support the he gave me in the last two month.
+Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evangelist, but I decided to share part of my work with the community in order to thank (and help) Volkan Ceylan for the kind and precious support the he gave me in the last two month.
 For all these reasons, I am obviuosly open to suggestions and (constructive) criticism.
 
-## Hub
+## NotificationHub (Hub)
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
 
 So here is my implementation of the Hub:
@@ -55,4 +55,123 @@ For each support group we create a new group and we add the reference of the cli
 We don't have to worry about duplicate connections/groups not even to remove the disconnected users because these things are already handled by SignalR.
 Note that although the standard behaviour of SignalR prevent duplicate notifications to the same user because at a given time a user can only have one and only one ConnectionId, this is not true if the user access your application from different client (or even just different browser), but in that case SignalR will send the notification(s) to every "client" which is exactly what we want to achieve.
 
-## TBD
+The mapping between users and group is also in the database, but this way I have the mapping only of the "online" users.
+
+## BackgroundNotifier (IRegisteredObject)
+Now we need a timer to periodically polling for new "event" to be notify:
+
+    using myApp.Notification.Hubs;
+    using Microsoft.AspNet.SignalR;
+    using Serenity.Data;
+    using System;
+    using System.Data;
+    using System.Data.SqlClient;
+    using System.Threading;
+    using System.Web.Hosting;
+    using System.Linq;
+    using System.Collections.Generic;
+    using log4net;
+    using System.Configuration;
+    
+    namespace myApp.Notifications
+    {
+        public class BackgroundNotifier : IRegisteredObject
+        {
+            static readonly ILog log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+    
+            private readonly IHubContext _notificationHub;
+            private Timer _timer;
+            private static DataTable dtPreviousNotifications;
+    
+            public BackgroundNotifier()
+            {
+                _notificationHub = GlobalHost.ConnectionManager.GetHubContext<NotificationHub>();
+    
+                StartTimer();
+            }
+            private void StartTimer()
+            {
+                var delayStartby = 5000;
+                var repeatEvery = 10000;
+    
+                int parsedInterval;
+                if (int.TryParse(ConfigurationManager.AppSettings["NotificationsIntervalMsec"], out parsedInterval))
+                {
+                    repeatEvery = parsedInterval;
+                }
+    
+                _timer = new Timer(BroadcastNotificationToClients, null, delayStartby, repeatEvery);
+            }
+            private void BroadcastNotificationToClients(object state)
+            {
+                SqlConnection sqlConnection = null;
+                try
+                {
+                    sqlConnection = new SqlConnection(SqlConnections.GetConnectionString("Default").ConnectionString);
+                    sqlConnection.Open();
+                    DataTable dtNotifications = new DataTable();
+                    SqlCommand sqlCmdNotifications = new SqlCommand("SELECT SupportGroupId,CaseId,SiteName FROM Notifications ORDER BY SupportGroupId,CaseId", sqlConnection);
+                    SqlDataAdapter sqlDaNotifications = new SqlDataAdapter(sqlCmdNotifications);
+                    sqlDaNotifications.Fill(dtNotifications);
+    
+                    if (dtPreviousNotifications == null)
+                    {
+                        dtPreviousNotifications = dtNotifications;
+                        return;
+                    }
+    
+                    DataTable dtNotificationsDistinctSupportGroup = dtNotifications.DefaultView.ToTable(true, "SupportGroupId");
+    
+                    foreach (DataRow drNotificationsDistinctSupportGroup in dtNotificationsDistinctSupportGroup.Rows)
+                    {
+                        DataRow[] drArrayPreviousNotifications = dtPreviousNotifications.Select("SupportGroupId = " + drNotificationsDistinctSupportGroup["SupportGroupId"]);
+                        DataRow[] drArrayNotifications = dtNotifications.Select("SupportGroupId = " + drNotificationsDistinctSupportGroup["SupportGroupId"]);
+    
+                        var drArrayNewNotifications = drArrayNotifications.Except(drArrayPreviousNotifications, new NotificationComparer());
+    
+                        if (drArrayNewNotifications.Count() > 0)
+                        {
+                            // it will always be a single element list
+                            List<string> g = new List<string>();
+                            g.Add(drNotificationsDistinctSupportGroup["SupportGroupId"].ToString());
+                            // notify every new tickets to the assigned support group
+                            foreach (DataRow tmpDR in drArrayNewNotifications)
+                            {
+                                //_notificationHub.Clients.Groups(g).globalNotification("test OWNER: new ticket " + tmpDR["CaseId"].ToString());
+                                _notificationHub.Clients.Groups(g).globalNotification("New ticket in Inbox" + (Convert.IsDBNull(tmpDR["SiteName"]) ? "." : " from site " + tmpDR["SiteName"].ToString() + "."));
+                                log.Debug("Successfully notified ticket " + tmpDR["CaseId"].ToString() + " to group " + g.First() + ".");
+                            }
+                        }
+                    }
+                    // clear status
+                    dtPreviousNotifications = dtNotifications;
+    
+                    // notify all users
+                    //_notificationHub.Clients.All.globalNotification("[" + DateTime.Now.ToString() + "] My Tickets: " + myTicketCounter);
+                    // notify single users by UserId
+                    //_notificationHub.Clients.User("1").globalNotification("test ADMIN by UserId");
+                    // notify single users by Username
+                    //_notificationHub.Clients.User("admin").globalNotification("test ADMIN by Username");
+                }
+                catch (Exception ex)
+                {
+                    log.Error("Unable to send notifications.", ex);
+                }
+                finally
+                {
+                    if (sqlConnection != null)
+                    {
+                        sqlConnection.Close();
+                    }
+                }
+    
+            }
+    
+            public void Stop(bool immediate)
+            {
+                _timer.Dispose();
+    
+                HostingEnvironment.UnregisterObject(this);
+            }
+        }
+    }
