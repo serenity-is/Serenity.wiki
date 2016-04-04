@@ -91,7 +91,7 @@ If you need to send a message to a specific single user, you can do that (in the
 
 ### Notify a single user (referenced by Serenity UserId)
 This one is a bit more complicated. Suppose that in the BackgroundNotifier you have the information about the UserId (1 for example), but you have to tell SignalR something like "_notificationHub.Clients.User("admin")" and we are out of the "Serenity Authorization" context, so we cannot ask to Serenity to translate such information for us.
-Obviously you can query the database and translate such information, but another cleaner approach is to register a custom IUserIdProvider:
+Obviously we can query the database and translate such information (I mean UserId 1 to Username "admin"), but another cleaner approach is to register a custom IUserIdProvider that allow us to collect user information using the property/field that we prefer:
 
     using Microsoft.AspNet.SignalR;
     using Serenity;
@@ -117,7 +117,7 @@ By uncommenting the register directive in the Startup class we can eventually us
     _notificationHub.Clients.User("1").globalNotification("this is a notification");
 
 # BackgroundNotifier (IRegisteredObject)
-Now we need a timer to periodically polling for new "event" to be notify:
+Now we need a timer to periodically polling for new "event" to be notified:
 
     using myApp.Notification.Hubs;
     using Microsoft.AspNet.SignalR;
@@ -226,6 +226,15 @@ Now we need a timer to periodically polling for new "event" to be notify:
             }
         }
     }
+
+A brief explanation of the code:
+
+* **NotificationsIntervalMsec** is a key on the web config:
+
+    <add key="NotificationsIntervalMsec" value="10000"/>
+
+* **Notifications** is a database view that collect the event to notify. Every time the notifier execute a query on such view and compare the result with the previous one (that is stored in the static DataTable "dtPreviousNotifications").
+
 
 ## Register the BackgroundNotifier
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
