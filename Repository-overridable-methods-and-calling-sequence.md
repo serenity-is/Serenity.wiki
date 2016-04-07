@@ -3,6 +3,7 @@
 
 Properties:
 
+```cs
      protected static IEnumerable<ISaveBehavior> cachedBehaviors;
      protected IEnumerable<ISaveBehavior> behaviors;
 
@@ -19,6 +20,7 @@ Properties:
      public IUnitOfWork UnitOfWork { get; protected set; }
 
      public TSaveResponse Process(IUnitOfWork unitOfWork, TSaveRequest request, SaveRequestType requestType = SaveRequestType.Auto);
+```
 
 Calling sequence of the overiddable methods:
 
@@ -51,6 +53,7 @@ Calling sequence of the overiddable methods:
 
 Properties:
 
+```cs
      protected static IEnumerable<IDeleteBehavior> cachedBehaviors;
      protected IEnumerable<IDeleteBehavior> behaviors;
      protected TDeleteRequest Request;
@@ -64,6 +67,7 @@ Properties:
      public IUnitOfWork UnitOfWork { get; protected set; }
 
      public TDeleteResponse Process(IUnitOfWork unitOfWork, TDeleteRequest request);
+```
 
 Calling sequence of the overiddable methods:
 
@@ -85,6 +89,7 @@ Calling sequence of the overiddable methods:
 
 Properties:
 
+```cs
     protected static IEnumerable<IRetrieveBehavior> cachedBehaviors;
     protected IEnumerable<IRetrieveBehavior> behaviors;
     protected TRetrieveRequest Request;
@@ -98,6 +103,7 @@ Properties:
     public IDictionary<string, object> StateBag { get; }
 
     public TRetrieveResponse Process(IDbConnection connection, TRetrieveRequest request);
+```
 
 Calling sequence of the overiddable methods:
 
@@ -120,6 +126,7 @@ Calling sequence of the overiddable methods:
 
 Properties:
 
+```cs
     protected static IEnumerable<IListBehavior> cachedBehaviors;
     protected IEnumerable<IListBehavior> behaviors;
     protected TListRequest Request;
@@ -133,6 +140,7 @@ Properties:
     public IDictionary<string, object> StateBag { get; }
 
     public TListResponse Process(IDbConnection connection, TListRequest request);
+```
 
 Calling sequence of the overiddable methods:
 
