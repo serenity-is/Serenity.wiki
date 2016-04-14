@@ -4,7 +4,7 @@
 
 ***
 
-### Show/hide programmatically a message below a field in dialog
+### Show/hide programmatically a message below a field in a dialog
 
     private jQueryObject customDiv = J("<div style='text-align:center;color:red'>MY_CUSTOM_TEXT</div>");
     // show
