@@ -34,6 +34,21 @@
 
 ***
 
+## Attributes in \Serenity.Core\ComponentModel\Extensibility\
+
+* [BaseRegistrarAttribute](BaseRegistrarAttribute [Extensibility])
+* [ColumnsScriptAttribute](ColumnsScriptAttribute [Extensibility])
+* [DataScriptAttribute](DataScriptAttribute [Extensibility])
+* [DynamicScriptAttribute](DynamicScriptAttribute [Extensibility])
+* [EnumKeyAttribute](EnumKeyAttribute [Extensibility])
+* [FormScriptAttribute](FormScriptAttribute [Extensibility])
+* [LookupScriptAttribute](LookupScriptAttribute [Extensibility])
+* [NestedLocalTextsAttribute](NestedLocalTextsAttribute [Extensibility])
+* [ScriptRegistrarAttribute](ScriptRegistrarAttribute [Extensibility])
+* [SelfAssemblyAttribute](SelfAssemblyAttribute [Extensibility])
+
+***
+
 ## Attributes in \Serenity.Data\Mapping\
 
 * [AutoIncrementAttribute](AutoIncrementAttribute [Mapping])
