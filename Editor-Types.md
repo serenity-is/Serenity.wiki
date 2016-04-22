@@ -10,11 +10,11 @@ A list of all editor types found in the Serenity Platform. If you know of any ed
 ### Description
 This editor is used to create a calendar style to pick a date that is then entered into a text box. It also uses a clock to the right side used to pick the time of entry. 
 
-![Clock to the right side](http://imageshack.com/a/img921/9283/St7Y8u.png)
+![Clock to the right side](https://v24uaw.by3302.livefilestore.com/y3mC5hdJytAwkYYt1zRwb-0ZWltBfBB55SijSTH28GE4e5j3Efz8xvjdwZAj7N8-uEhNw2TrPngvhqoRBkrE30fz5NIMPbS3Y_Ymnm5DZ0mSVw3egdG9CCuLlH3Zksa2qy4SHueXQ_9IOVCCIjv9mhrmOnVF1M9EWp9X3TMRePHzn4?width=833&height=37&cropmode=none)
 
 Clicking on clock image, the editor sets current time
 
-![Set current time](http://imageshack.com/a/img921/561/VWtmaL.png)
+![Set current time](https://v27j3w.by3302.livefilestore.com/y3m4pI4CAUeb0-hh-BRjfScl_3E8VRmIfbWOA0CKxBfIRV0_UyXk-_Pthorxm0vBRLSHT6SVdw5t7Ouy64ZB-WC2ajYfkP7TH6N1i6Lh1SFFUO7_nEJ5brNNtbfYLWQzIE0u9aITixQYlU9tY8MBY3lr2fhWyQwM2OMyzEJ1qoODn8?width=240&height=80&cropmode=none)
 
 ### Implementation
 ```cs
@@ -58,7 +58,7 @@ public class DateTimeEditorAttribute : CustomEditorAttribute
 ```cs
 [DateTimeEditor(IntervalMinutes = 15)]
 ```
-![Interval Minutes](http://imageshack.com/a/img922/7905/Eyi15x.png)
+![Interval Minutes](https://v25kva.by3302.livefilestore.com/y3mwWC95o38vuoNocg6lxphMCRDXBNLmU-ZQUo4G2pVqR0ZCXYENwt-7kfd8VxihuKtJ_UYTInpSFXfzxHK5LJcorfVTujoDb0wKekuOzAZntfADbuUrb7dCmzR3XrrRvtd0ngaL--3ipiz14Hf-I0jvJ0GlGsih768KS30paic77k?width=171&height=151&cropmode=none)
 
 * **StartHour** and **EndHour** seting the time at the beginning and end of the list. The parameter are integer. 
 
@@ -73,7 +73,7 @@ public class DateTimeEditorAttribute : CustomEditorAttribute
 ### Description
 This editor is used to create a description style text box used in entering descriptions.
 
-![Text area editor](http://imageshack.com/a/img924/3348/F7NsSO.png)
+![Text area editor](https://kmy4ga.by3302.livefilestore.com/y3m9V0D1F3nebMxbYAELwlhGD4Hz4vyElhsFnf30rsST4t-J4lrwkgldYehStcAahTuGRJZxugntRq5leLs_IfyLPcsXC2eabfxLNtACfIfkfMz6ziUx2LVXgWvDYEZCxPE3c7KtzSdiPVBJ4IjDWBPZEhjvNejUkWk477cp_XB8Mk?width=868&height=127&cropmode=none)
 
 ### Implementation
 ```cs
@@ -102,7 +102,7 @@ public class TextAreaEditorAttribute : CustomEditorAttribute
 ### Description
 This editor is used to create a WYSIWYG  in which content (text and graphics) onscreen during editing appears in a form closely corresponding to its appearance when printed or displayed as a finished product.
 
-![HTML content editor](http://imageshack.com/a/img923/1879/Ego4c2.png)
+![HTML content editor](https://kmxt9q.by3302.livefilestore.com/y3mlsJrdgbbJ9h17X01qgRpv3TLCsJzpp0CbXiVU8MaGd8GSvpUY3vwApV6x3TDfG4XLqLB_GvchAzjue4pxUWJgfILRDjMsyODqyFhprAxXpNntZGirKyfE7cq9jRA2eUDZ2c3lE0W51iqq0SjSGJ1zjtnl0dKAbVhnrRsk3z_2-c?width=828&height=273&cropmode=none)
 
 ### Implementation
 ```cs
