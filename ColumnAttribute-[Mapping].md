@@ -53,3 +53,5 @@ These brackets are converted to dialect specific quotes (double quote, backtick 
 before running queries.
 But, if you only target one type of database, you may prefer using quotes specific to
 that database type.
+
+See also: [TableNameAttribute](TableNameAttribute [Mapping])
