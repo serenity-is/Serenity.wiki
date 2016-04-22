@@ -30,3 +30,31 @@ public enum FieldFlags
 An ordinary table field has Insertable, Updatable and Trim flags set by default which corresponds to Default combination flag.
 
 See also: [SetFieldFlagsAttribute](SetFieldFlagsAttribute [Mapping])
+
+***
+
+### Insertable Flag
+
+Insertable flag controls if the field is editable in new record mode. **By default, all ordinary fields are considered to be insertable**.
+
+Some fields might not be insertable in database table, e.g. identity columns shouldn't have this flags set.
+
+When a field doesn't have this flag, it won't be editable in forms in new record mode. This is also validated in services at repository level.
+
+Sometimes, there might be internal fields that are perfectly valid in SQL INSERT statements, but shouldn't be edited in forms. One example might be a **InsertedByUserId which should be set on service level, and not by end user**. If we would let end user to edit it in forms, this would be a security hole. Such fields shouldn't have Insertable flag set too.
+
+> This means field flags don't have to match database table settings.
+
+
+### Updatable Flag
+This flag is just like Insertable flag, but controls edit record mode in forms and update operations in services. **By default, all ordinary fields are considered to be updatable**.
+
+### Trim Flag
+This flag is only meaningful for string typed fields and **controls whether their value should be trimmed before save**. All string fields have this flag on by default. 
+
+When a field value is empty string or whitespace only, it is trimmed to null.
+
+### TrimToEmpty Flag
+Use this flag if you prefer to trim string fields to empty string instead of null.
+
+When a field value is null or whitespace only, it is trimmed to empty string.
