@@ -49,6 +49,56 @@
 
 ***
 
+## Attributes in \Serenity.Core\ComponentModel\Permission\
+
+* [DeletePermissionAttribute](DeletePermissionAttribute [Permission])
+* [ModifyPermissionAttribute](ModifyPermissionAttribute [Permission])
+* [PermissionAttributeBase](PermissionAttributeBase [Permission])
+* [ReadPermissionAttribute](ReadPermissionAttribute [Permission])
+* [RegisterPermissionKeyAttribute](RegisterPermissionKeyAttribute [Permission])
+* [RequiredPermissionAttribute](RequiredPermissionAttribute [Permission])
+* [UpdatePermissionAttribute](UpdatePermissionAttribute [Permission])
+
+***
+
+## Attributes in \Serenity.Core\ComponentModel\PropertyGrid\
+
+* [BasedOnRowAttribute](BasedOnRowAttribute [PropertyGrid])
+* [CssClassAttribute](CssClassAttribute [PropertyGrid])
+* [HideOnInsertAttribute](HideOnInsertAttribute [PropertyGrid])
+* [HideOnUpdateAttribute](HideOnUpdateAttribute [PropertyGrid])
+* [HintAttribute](HintAttribute [PropertyGrid])
+* [IgnoreAttribute](IgnoreAttribute [PropertyGrid])
+* [MaxLengthAttribute](MaxLengthAttribute [PropertyGrid])
+* [OneWayAttribute](OneWayAttribute [PropertyGrid])
+* [PlaceholderAttribute](PlaceholderAttribute [PropertyGrid])
+* [RequiredAttribute](RequiredAttribute [PropertyGrid])
+* [ResizableAttribute](ResizableAttribute [PropertyGrid])
+* [SortOrderAttribute](SortOrderAttribute [PropertyGrid])
+
+#### ...\PropertyGrid\Editing\
+* [CustomEditorAttribute](CustomEditorAttribute [PropertyGrid])
+* [EditorOptionAttribute](EditorOptionAttribute [PropertyGrid])
+* [EditorTypeAttribute](EditorTypeAttribute [PropertyGrid])
+
+***
+
+## Attributes in \Serenity.Core\ComponentModel\Upload\
+
+* [FileUploadEditorAttribute](FileUploadEditorAttribute [Upload])
+* [ImageUploadEditorAttribute](ImageUploadEditorAttribute [Upload])
+* [MultipleFileUploadEditorAttribute](MultipleFileUploadEditorAttribute [Upload])
+* [MultipleImageUploadEditorAttribute](MultipleImageUploadEditorAttribute [Upload])
+
+***
+
+## Attributes in \Serenity.Core\Interface\
+
+* [SettingKeyAttribute](SettingKeyAttribute [Interface])
+* [SettingScopeAttribute](SettingScopeAttribute [Interface])
+
+***
+
 ## Attributes in \Serenity.Data\Mapping\
 
 * [AutoIncrementAttribute](AutoIncrementAttribute [Mapping])
