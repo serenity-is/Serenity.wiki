@@ -38,17 +38,17 @@ public class OrderForm
 
 ### Parameters
 ```cs
-    public class DateTimeEditorAttribute : CustomEditorAttribute
-    {
-        public DateTimeEditorAttribute();
+public class DateTimeEditorAttribute : CustomEditorAttribute
+{
+   public DateTimeEditorAttribute();
 
-        public int EndHour { get; set; }
-        public int IntervalMinutes { get; set; }
-        public DateTime MaxValue { get; set; }
-        public DateTime MinValue { get; set; }
-        public bool SqlMinMax { get; set; }
-        public int StartHour { get; set; }
-    }
+   public int EndHour { get; set; }
+   public int IntervalMinutes { get; set; }
+   public DateTime MaxValue { get; set; }
+   public DateTime MinValue { get; set; }
+   public bool SqlMinMax { get; set; }
+   public int StartHour { get; set; }
+}
 ```
 
 * **MaxValue** and **MinValue** appears to be invalid parameters for attribute_.
@@ -69,15 +69,34 @@ public class OrderForm
 * **SqlMinMax** {To-Do}
 
 
-## TextAreaEditior
+## TextAreaEditor
 ### Description
 This editor is used to create a description style text box used in entering descriptions.
 
+![Text area editor](http://imageshack.com/a/img924/3348/F7NsSO.png)
+
 ### Implementation
-{To-Do: Insert image of XYZRow.cs}
+```cs
+[BasedOnRow(typeof(Entities.OrderRow))]
+public class OrderForm
+{
+   [TextAreaEditor(Cols = 1, Rows = 4)]
+   public String ShipName { get; set; }
+```
 
 ### Parameters
-{To-Do: Insert Parameters}
+```cs
+public class TextAreaEditorAttribute : CustomEditorAttribute
+{
+   public TextAreaEditorAttribute();
+
+   public int Cols { get; set; }
+   public int Rows { get; set; }
+}
+```
+
+* **Rows** The parameter sets the height, in rows, of the text area control
+* **Cols** {To-Do}
 
 ## HtmlContentEditor
 ### Description
