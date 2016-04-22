@@ -64,3 +64,12 @@ Use this flag to set fields as not nullable. **By default, this flag is set for 
 
 When a field is not nullable, its corresponding label in forms has a red asterisk and they are required to be entered.
 
+### Required Flag
+This is a combination of Default and NotNullable flags.
+
+It has no relation to [RequiredAttribute](RequiredAttribute [PropertyGrid]) attribute which controls validation in forms.
+
+### PrimaryKey Flag (see [PrimaryKeyAttribute](PrimaryKeyAttribute [Mapping]))
+Set this for primary key fields in table.
+Primary key fields are selected on Key column selection mode in List and Retrieve request handlers.
+[PrimaryKey](PrimaryKeyAttribute [Mapping]) attribute sets this flag ON.
