@@ -45,3 +45,5 @@ FROM [My Customers] T0
 ```
 
 > Again, prefer brackets for database compability
+
+See also: [ColumnAttribute](ColumnAttribute [Mapping])
