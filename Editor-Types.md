@@ -8,14 +8,55 @@ A list of all editor types found in the Serenity Platform. If you know of any ed
 
 ## DateTimeEditor
 ### Description
-This editor is used to create a calendar style to pick a date that is then entered into a text box. It also uses a clock to the right side used to pick the time of entry.
-{To-Do: Insert image}
+This editor is used to create a calendar style to pick a date that is then entered into a text box. It also uses a clock to the right side used to pick the time of entry. 
+
+![Clock to the right side](http://imageshack.com/a/img921/9283/St7Y8u.png)
+
+Clicking on clock image, the editor sets current time
+
+![Set current time](http://imageshack.com/a/img921/561/VWtmaL.png)
 
 ### Implementation
-{To-Do: Insert image of XYZRow.cs}
+```cs
+[BasedOnRow(typeof(Entities.OrderRow))]
+public class OrderForm
+{
+   [DateTimeEditor]
+   public DateTime OrderDate { get; set; }
+```
+
+Use DefaultValue("now") to set the current date time when add new record.
+
+```cs
+[BasedOnRow(typeof(Entities.OrderRow))]
+public class OrderForm
+{
+   [DefaultValue("now"), DateTimeEditor]
+   public DateTime OrderDate { get; set; }
+```
+
 
 ### Parameters
-{To-Do: Insert Parameters}
+```cs
+    public class DateTimeEditorAttribute : CustomEditorAttribute
+    {
+        public DateTimeEditorAttribute();
+
+        public int EndHour { get; set; }
+        public int IntervalMinutes { get; set; }
+        public DateTime MaxValue { get; set; }
+        public DateTime MinValue { get; set; }
+        public bool SqlMinMax { get; set; }
+        public int StartHour { get; set; }
+    }
+```
+
+_The MaxValue and MinValue appears to be invalid parameters for attribute_.
+
+The IntervalMinutes parameter sets the step among the proposed times. The default value is 5 minutes. For example, IntervalMinutes = 15
+ 
+![Interval Minutes](http://imageshack.com/a/img922/7905/Eyi15x.png)
+
 
 ## TextAreaEditior
 ### Description
