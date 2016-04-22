@@ -102,8 +102,27 @@ public class TextAreaEditorAttribute : CustomEditorAttribute
 ### Description
 This editor is used to create a WYSIWYG  in which content (text and graphics) onscreen during editing appears in a form closely corresponding to its appearance when printed or displayed as a finished product.
 
+![HTML content editor](http://imageshack.com/a/img923/1879/Ego4c2.png)
+
 ### Implementation
-{To-Do: Insert image of XYZRow.cs}
+```cs
+[BasedOnRow(typeof(Entities.OrderRow))]
+public class OrderForm
+{
+   [HtmlContentEditor(Cols = 1, Rows = 4)]
+   public String ShipName { get; set; }
+```
 
 ### Parameters
-{To-Do: Insert Parameters}
+```cs
+    public class HtmlContentEditorAttribute : CustomEditorAttribute
+    {
+        public HtmlContentEditorAttribute();
+
+        public int Cols { get; set; }
+        public int Rows { get; set; }
+    }
+```
+
+* **Rows** The parameter sets the height, in rows, of the HTML editor control
+* **Cols** {To-Do}
