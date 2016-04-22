@@ -1,5 +1,7 @@
 (from the official guide)
 
+[**namespace:** Serenity.Data.Mapping] - [**assembly:** Serenity.Data]
+
 ```cs
 public SetFieldFlagsAttribute(FieldFlags add, FieldFlags remove = FieldFlags.Internal);
 ```
