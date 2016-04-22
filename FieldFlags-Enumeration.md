@@ -33,7 +33,7 @@ See also: [SetFieldFlagsAttribute](SetFieldFlagsAttribute [Mapping])
 
 ***
 
-### Insertable Flag
+### Insertable Flag (see [InsertableAttribute](InsertableAttribute [Common]))
 
 Insertable flag controls if the field is editable in new record mode. **By default, all ordinary fields are considered to be insertable**.
 
@@ -46,7 +46,7 @@ Sometimes, there might be internal fields that are perfectly valid in SQL INSERT
 > This means field flags don't have to match database table settings.
 
 
-### Updatable Flag
+### Updatable Flag (see [UpdatableAttribute](UpdatableAttribute [Common]))
 This flag is just like Insertable flag, but controls edit record mode in forms and update operations in services. **By default, all ordinary fields are considered to be updatable**.
 
 ### Trim Flag
@@ -58,3 +58,9 @@ When a field value is empty string or whitespace only, it is trimmed to null.
 Use this flag if you prefer to trim string fields to empty string instead of null.
 
 When a field value is null or whitespace only, it is trimmed to empty string.
+
+### NotNull Flag (see [NotNullAttribute](NotNullAttribute [Mapping]))
+Use this flag to set fields as not nullable. **By default, this flag is set for fields that are not nullable in database**, using NotNull attribute. 
+
+When a field is not nullable, its corresponding label in forms has a red asterisk and they are required to be entered.
+
