@@ -51,11 +51,22 @@ public class OrderForm
     }
 ```
 
-_The MaxValue and MinValue appears to be invalid parameters for attribute_.
+* **MaxValue** and **MinValue** appears to be invalid parameters for attribute_.
 
-The IntervalMinutes parameter sets the step among the proposed times. The default value is 5 minutes. For example, IntervalMinutes = 15
+* **IntervalMinutes** parameter sets the step among the proposed times. The default value is 5 minutes. For example, IntervalMinutes = 15
  
+```cs
+[DateTimeEditor(IntervalMinutes = 15)]
+```
 ![Interval Minutes](http://imageshack.com/a/img922/7905/Eyi15x.png)
+
+* **StartHour** and **EndHour** seting the time at the beginning and end of the list. The parameter are integer. 
+
+```cs
+[DateTimeEditor(StartHour = 12, EndHour = 15)]
+```
+
+* **SqlMinMax** {To-Do}
 
 
 ## TextAreaEditior
