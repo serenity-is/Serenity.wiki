@@ -80,3 +80,10 @@ Set this for fields that are auto incremented on server side, e.g. identity colu
 ### Identity Flag (see [IdentityAttribute](IdentityAttribute [Mapping]))
 Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator.
 
+### Foreign Flag
+This flag is set for foreign view fields, that are originating from other tables through a join.
+
+It is automatically set for fields with [expressions](ExpressionAttributes [Mapping]) containing table aliases other than T0.
+
+For example, if a field has an attribute like [Expression("jCountry.CountryName")] it will have this flag.
+> This has no relation to ForeignKey attribute
