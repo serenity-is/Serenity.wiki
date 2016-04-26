@@ -73,3 +73,8 @@ It has no relation to [RequiredAttribute](RequiredAttribute [PropertyGrid]) attr
 Set this for primary key fields in table.
 Primary key fields are selected on Key column selection mode in List and Retrieve request handlers.
 [PrimaryKey](PrimaryKeyAttribute [Mapping]) attribute sets this flag ON.
+
+### AutoIncrement Flag (see [AutoIncrementAttribute](AutoIncrementAttribute [Mapping]))
+Set this for fields that are auto incremented on server side, e.g. identity columns, or columns
+using a generator.
+
