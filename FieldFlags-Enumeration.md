@@ -75,6 +75,8 @@ Primary key fields are selected on Key column selection mode in List and Retriev
 [PrimaryKey](PrimaryKeyAttribute [Mapping]) attribute sets this flag ON.
 
 ### AutoIncrement Flag (see [AutoIncrementAttribute](AutoIncrementAttribute [Mapping]))
-Set this for fields that are auto incremented on server side, e.g. identity columns, or columns
-using a generator.
+Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator.
+
+### Identity Flag (see [IdentityAttribute](IdentityAttribute [Mapping]))
+Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator.
 
