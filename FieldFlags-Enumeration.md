@@ -87,3 +87,13 @@ It is automatically set for fields with [expressions](ExpressionAttribute-%5BMap
 
 For example, if a field has an attribute like [Expression("jCountry.CountryName")] it will have this flag.
 > This has no relation to ForeignKey attribute
+
+### Calculated Flag
+If a field has an expression involving more than one field or some mathematical operations, it will have this flag.
+
+This could also be set for fields that are calculated on SQL server side. 
+
+### ClientSide Flag (see  [ClientSide](ClientSide [Mapping]))
+Corresponds to an unmapped field in Serenity entities. They don't have a corresponding field in database table.
+
+These kinds of fields can be used for temporary calculation, storage and transfer on client and service layers.
