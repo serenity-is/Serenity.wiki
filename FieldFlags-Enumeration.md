@@ -93,7 +93,20 @@ If a field has an expression involving more than one field or some mathematical 
 
 This could also be set for fields that are calculated on SQL server side. 
 
-### ClientSide Flag (see  [ClientSide Attribute](ClientSideAttribute [Mapping]))
+### ClientSide Flag (see [ClientSideAttribute](ClientSideAttribute [Mapping]))
 Corresponds to an unmapped field in Serenity entities. They don't have a corresponding field in database table.
 
 These kinds of fields can be used for temporary calculation, storage and transfer on client and service layers.
+
+### Reflective Flag
+This is used for an advanced form of unmapped fields, where they don't have a storage of their own in row, but reflects value of another field in a different form. For example, a field that displays absolute value of a integer field that can be negative.
+
+This should only be used in rare cases for such unmapped fields.
+
+### DenyFiltering Flag
+If set, denies filtering operations on a sensitive field. This can be useful for secret fields like PasswordHash, that shouldn't be allowed to be selected or filtered by client side.
+
+### Unique Flag (see [UniqueAttribute](UniqueAttribute [Mapping]))
+When a field has this flag, its value is checked against existing values in database to be unique.
+
+You can turn on this flag with Unique attribute and **determine if this constraint should be checked on service level (before the check in database level to avoid cryptic constraint errors)**.
