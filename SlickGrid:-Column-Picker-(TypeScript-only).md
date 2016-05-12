@@ -30,8 +30,12 @@ Such file will be something like this:
 
     @Html.Script("~/Scripts/SlickGrid/Controls/slick.columnpicker.js")
 
+
 And here it is the final result:
+
 ![image](https://cloud.githubusercontent.com/assets/17425690/15229440/5e89741c-1891-11e6-8be3-8e442d091d2b.png)
 
+
+That's all folks!
 
 
