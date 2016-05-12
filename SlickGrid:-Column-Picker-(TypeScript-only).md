@@ -4,7 +4,7 @@
 
 Here we go:
 
-1) add slick.columnpicker.d.ts file in Scripts\typings\slickgrid folder (you have to create the last level).
+**1)** Add slick.columnpicker.d.ts file in Scripts\typings\slickgrid folder (you have to create the last level).
 
 Such file will be something like this:
 
@@ -18,7 +18,7 @@ Such file will be something like this:
         }
     }
 
-2) in your xyzGrid.ts override the createSlickGrid() method in the following way:
+**2)** Override the createSlickGrid() method (in your xyzGrid.ts) in the following way:
 
     protected createSlickGrid(): Slick.Grid {
         let grid = super.createSlickGrid();
@@ -26,7 +26,7 @@ Such file will be something like this:
         return grid;
     }
 
-3) add the following instruction in your _LayoutHead.cshtml (just before your MyProject.Web.js line):
+**3)** Add the following instruction in your _LayoutHead.cshtml (just before your MyProject.Web.js line):
 
     @Html.Script("~/Scripts/SlickGrid/Controls/slick.columnpicker.js")
 
