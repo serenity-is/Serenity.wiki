@@ -1,4 +1,4 @@
-# Enalbe/Disable a control programmatically (from xyzDialog)
+### Enable/Disable a control programmatically (from xyzDialog)
 
 Saltarelle version:
 ```cs
@@ -20,6 +20,21 @@ TypeScript version:
             if (this.form.EnableField.value == 2)
                 // Set read only to false for a field
                 Serenity.EditorUtils.setReadOnly(this.form.TestField, false);
+        }
+   );
+```
+
+### Enable/Disable a control anche lookup change selection
+TypeScript version:
+```cs
+    constructor() {
+        super();
+
+        // Add change event to lookup field
+        this.form.LookUpField.ChangeSelect2(e =>
+        {
+            // Set read only to true for a field
+            Serenity.EditorUtils.setReadOnly(this.form.TestField, true);
         }
    );
 ```
