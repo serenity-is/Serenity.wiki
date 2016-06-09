@@ -1,4 +1,4 @@
-# Disable a Select2 control programmatically (from xyzDialog)
+# Enalbe/Disable a control programmatically (from xyzDialog)
 
 Saltarelle version:
 ```cs
