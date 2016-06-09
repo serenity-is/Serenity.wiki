@@ -9,6 +9,8 @@ Start here:
 * [Serenity Attributes](Serenity Attributes)
 * [Editor Types](Editor Types)
 
+* [Form and Dialog](Form and Dialog)
+
 * [FAQ](Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
