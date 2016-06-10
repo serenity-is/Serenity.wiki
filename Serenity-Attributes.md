@@ -4,6 +4,7 @@
 * [InsertableAttribute](InsertableAttribute [Common])
 * [ScriptIncludeAttribute](ScriptIncludeAttribute [Common])
 * [UpdatableAttribute](UpdatableAttribute [Common])
+* [ReadOnlyAttribute](ReadOnlyAttribute [Common])
 * [VisibleAttribute](VisibleAttribute [Common])
 
 ***
