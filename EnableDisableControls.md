@@ -38,3 +38,30 @@ TypeScript version:
         }
    );
 ```
+
+### Enable/Disable a control with attribute in XYZForm.cs
+
+For make a field readonly use the [ReadOnlyAttribute](ReadOnlyAttribute [Common]).
+
+```cs
+    [FormScript("Test.Test_Table")]
+    [BasedOnRow(typeof(Entities.Test_TableRow))]
+    public class Test_TableRow
+    {
+        [ReadOnly(true)]
+        public String MyField { get; set; }
+
+```
+
+If you want to ensure that a field is read-only only in update mode (and editable in insert mode), use the attribute [UpdatableAttribute](UpdatableAttribute [Common]).
+In this way when the Form is open in insert mode (new) field is editable. When the Form is open in edit mode, the field is read-only.
+
+```cs
+    [FormScript("Test.Test_Table")]
+    [BasedOnRow(typeof(Entities.Test_TableRow))]
+    public class Test_TableRow
+    {
+        [Updatable(false)]
+        public String MyField { get; set; }
+
+```
