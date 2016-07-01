@@ -1,12 +1,13 @@
 ## Attributes in \Serenity.Core\ComponentModel\Common\
 
 * [HiddenAttribute](HiddenAttribute [Common])
+* [HideOnInsertAttribute](HideOnInsertAttribute [Common])
+* [HideOnUpdateAttribute](HideOnUpdateAttribute [Common])
 * [InsertableAttribute](InsertableAttribute [Common])
 * [ScriptIncludeAttribute](ScriptIncludeAttribute [Common])
 * [UpdatableAttribute](UpdatableAttribute [Common])
 * [ReadOnlyAttribute](ReadOnlyAttribute [Common])
 * [VisibleAttribute](VisibleAttribute [Common])
-
 ***
 
 ## Attributes in \Serenity.Core\ComponentModel\Columns\
@@ -66,8 +67,6 @@
 
 * [BasedOnRowAttribute](BasedOnRowAttribute [PropertyGrid])
 * [CssClassAttribute](CssClassAttribute [PropertyGrid])
-* [HideOnInsertAttribute](HideOnInsertAttribute [PropertyGrid])
-* [HideOnUpdateAttribute](HideOnUpdateAttribute [PropertyGrid])
 * [HintAttribute](HintAttribute [PropertyGrid])
 * [IgnoreAttribute](IgnoreAttribute [PropertyGrid])
 * [MaxLengthAttribute](MaxLengthAttribute [PropertyGrid])
