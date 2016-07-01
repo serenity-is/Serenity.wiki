@@ -8,6 +8,7 @@
 * [UpdatableAttribute](UpdatableAttribute [Common])
 * [ReadOnlyAttribute](ReadOnlyAttribute [Common])
 * [VisibleAttribute](VisibleAttribute [Common])
+
 ***
 
 ## Attributes in \Serenity.Core\ComponentModel\Columns\
