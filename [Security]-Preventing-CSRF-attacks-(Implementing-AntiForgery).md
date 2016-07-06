@@ -77,7 +77,7 @@ namespace MultiTenancy
 }
 ```
 
-Add the "ValidateJsonAntiForgeryToken" attribute to the POST login method of the Account controller:
+Finally, add the "ValidateJsonAntiForgeryToken" attribute to the POST login method of the Account controller:
 
 ```c#     
         [HttpPost, JsonFilter]
