@@ -90,4 +90,4 @@ Add the "ValidateJsonAntiForgeryToken" attribute to the POST login method of the
             });
           }
 ```
-These same simple steps should be applied to the other submit forms (such as the signup form).
+These same simple steps should be applied to the other submit forms (such as the SignUp and ChangePassword forms).
