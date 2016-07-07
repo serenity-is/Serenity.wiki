@@ -393,4 +393,5 @@ For example: Do not need to log logging field like InsertUserId, InsertDate, Upd
 ```
 
 #Output
-Here is the screenshot of the audit log
+All changes are logged in json format. Here is the screenshot of the audit log -
+![Audit Log Output](http://demo.tranzol.in/HappyAuditing.png)
