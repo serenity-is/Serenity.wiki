@@ -5,7 +5,7 @@ I was having a requirement to generate report for work done by user on daily bas
 ## Database Script
 Here are the script for SQL Server
 **Table - AuditLog**
-```
+```SQL
 CREATE TABLE [dbo].[AuditLog](
 	[Id] [bigint] IDENTITY(1,1) NOT NULL,
 	[UserId] [int] NOT NULL,
@@ -27,7 +27,7 @@ GO
 ```
 
 **Stored Procedure - Common_AuditLog**
-```
+```SQL
 CREATE PROCEDURE [dbo].[Common_AuditLog]
 	 @UserId                  INT
     ,@UserName				  VARCHAR(50)
@@ -66,7 +66,7 @@ GO
 ```
 
 Class : AuditBehavior.cs
-```
+```C#
 using Serenity.ComponentModel;
 using Serenity.Data;
 using Serenity.Data.Mapping;
@@ -364,7 +364,7 @@ namespace Tranzol.Modules.Common.BaseClass
 2. Rename 'Tranzol' to your project name in following using statement to fix compilation error
    ```using Tranzol.Administration;```
 3. Inherit your RowClass with interface IAuditLog. This will automatically pic the identity column to have insert in audit log.
-```
+```c#
 [ConnectionKey("Default"), DisplayName("Users"), InstanceName("User"), TwoLevelCached]
     [ModifyPermission(Administration.PermissionKeys.Security)]
     [LookupScript("Administration.User")]
@@ -382,7 +382,7 @@ namespace Tranzol.Modules.Common.BaseClass
 
 5. If you want not to log any field in audit then use IgnoreAuditLog attribute on the field.
 For example: Do not need to log logging field like InsertUserId, InsertDate, UpdateUserId, UpdateDate because that will already tracked by audit table.
-```
+```c#
  [NotNull, Insertable(false), Updatable(false), IgnoreAuditLog]
         [ForeignKey("[dbo].[Users]", "Id"), LeftJoin("jCreatedByUserDetails"), TextualField("CreatedByUserName")]
         public Int32? InsertUserId
