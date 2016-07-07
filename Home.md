@@ -13,8 +13,13 @@ Start here:
 
 * [FAQ](Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
+* [Troubleshooting](Troubleshooting)
 
 # How to contribution and tutorials
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
-* [Troubleshooting](Troubleshooting)
-
+* [Adding Excel Export](Adding Excel Export)
+* [Audit Log for Insert, Update and Delete using Single Table.](Audit Log for Insert, Update and Delete using Single Table.)
+* [Customizing the Login Screen](Customizing the Login Screen)
+* [Group notifications with SignalR](Group notifications with SignalR)
+* [LinkingSetRelation Explanation   by jsbUSMC](LinkingSetRelation Explanation   by jsbUSMC)
+* [Loading default data in a PropertyPanel with form](Loading default data in a PropertyPanel with form)
