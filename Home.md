@@ -15,7 +15,7 @@ Start here:
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
 
-# How to contribution and tutorials
+# How do - contributions and tutorials
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
 * [Adding Excel Export](Adding Excel Export)
 * [Audit Log for Insert, Update and Delete using Single Table.](Audit Log for Insert, Update and Delete using Single Table.)
@@ -23,3 +23,4 @@ Start here:
 * [Group notifications with SignalR](Group notifications with SignalR)
 * [LinkingSetRelation Explanation   by jsbUSMC](LinkingSetRelation Explanation   by jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading default data in a PropertyPanel with form)
+* [SlickGrid Column Picker (TypeScript only)](SlickGrid Column Picker (TypeScript only))
