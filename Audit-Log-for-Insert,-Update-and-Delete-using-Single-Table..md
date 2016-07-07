@@ -1,5 +1,5 @@
 # Background
-I was having a requirement to generate report for work done by user on daily basis and the details of actions (Insert/Update/Delete) by user. Initially i was using ICaptureLogRow but i have so many table and i have to create a copy of each main table and a log class for each module. My table's columns also changed frequently so maintaining log table and log class was becoming pain for me. So i created custom behaviour to log all changes in single table.
+I was having a requirement to generate report for work done by user on daily basis and the details of actions (Insert/Update/Delete) by user. Initially i was using ICaptureLogRow but i have so many table and i have to create a copy of each main table and a log class for each module. My table's columns also changed frequently so maintaining log table and log class was becoming pain for me and this was getting complicated to generated report for work done by user on daily basis. So i created custom behaviour to log all changes in single table.
 
 # Implementation
 ## Database Script
