@@ -15,7 +15,7 @@ In xyzGrid.ts add
             buttons.push(myProject.Common.ExcelExportHelper.createToolButton({
                 grid: this,
                 onViewSubmit: () => this.onViewSubmit(),
-                service: 'myModule/myTableNamespace/ListExcel',
+                service: myTableService.baseUrl + '/ListExcel',
                 separator: true,
                 hint: "This is the Hint",
                 title:"This is the Title"
