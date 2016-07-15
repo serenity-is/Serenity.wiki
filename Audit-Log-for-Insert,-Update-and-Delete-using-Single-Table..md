@@ -178,14 +178,14 @@ namespace Tranzol.Modules.Common.BaseClass
                     var currValue = ((Decimal?)propInfo.GetValue(CurrentRow));
                     var oldValue  = ((Decimal?)propInfo.GetValue(OldRow));
                     if ((currValue.HasValue || oldValue.HasValue) && (Convert.ToDecimal(currValue) - Convert.ToDecimal(oldValue)) != 0)
-                        audiDataList.Add(new UpdateField { F = propInfo.Name, O = (oldValue.HasValue ? oldValue.Value.ToString() : "<empty>"), V = (currValue.HasValue ? currValue.Value.ToString() : "<empty>") });
+                        audiDataList.Add(new UpdateField { F = propInfo.Name, V = (oldValue.HasValue ? oldValue.Value.ToString() : "<empty>"), O = (currValue.HasValue ? currValue.Value.ToString() : "<empty>") });
                 }
                 else
                 {
                     var currValue = Convert.ToString(propInfo.GetValue(CurrentRow));
                     var oldValue = Convert.ToString(propInfo.GetValue(OldRow));
                     if (currValue != oldValue)
-                        audiDataList.Add(new UpdateField { F = propInfo.Name, O = (oldValue.IsNullOrEmpty() ? "<empty>" : oldValue), V = (currValue.IsNullOrEmpty() ? "<empty>" : currValue) });
+                        audiDataList.Add(new UpdateField { F = propInfo.Name, V = (oldValue.IsNullOrEmpty() ? "<empty>" : oldValue), O = (currValue.IsNullOrEmpty() ? "<empty>" : currValue) });
                 }
             }
             //return auditLog;
