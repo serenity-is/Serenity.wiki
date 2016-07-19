@@ -1,5 +1,7 @@
 ### Enable/Disable a control programmatically (from xyzDialog)
 
+**Code sample:** in [Serene/BasicSamples/Dialogs/ReadOnlyDialog](https://github.com/volkanceylan/Serene/tree/master/Serene/Serene.Web/Modules/BasicSamples/Dialogs/ReadOnlyDialog)
+
 Saltarelle version:
 ```cs
     EditorUtils.SetReadOnly(form.MyField, true)
