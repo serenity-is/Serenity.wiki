@@ -1,6 +1,6 @@
 [**namespace:** Serenity.ComponentModel] - [**assembly:** Serenity.Core]
 
-This attribute con be used to make invisible a field only when you are in Insert Mode.
+This attribute con be used to make invisible a field only when you are in **Insert Mode**.
 
 The field is not visible, but accessible from script side.
 
