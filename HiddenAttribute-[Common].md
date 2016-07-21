@@ -2,7 +2,7 @@
 
 This attribute con be used to make invisible a field. This attribute is applicable on entity row, colunms or form level.
 
-The field is not visible, but accessible from from script side.
+The field is not visible, but accessible from script side.
 
 ```cs
 // This hiddent the field in column and in form
