@@ -1,6 +1,6 @@
 [**namespace:** Serenity.ComponentModel] - [**assembly:** Serenity.Core]
 
-This attribute con be used to make a a field updatable or not. This attribute is applicable on entity row, colunms or form level.
+This attribute con be used to make a field updatable or not. This attribute is applicable on entity row, colunms or form level.
 
 It the field is Updatable(false) the field will be updated only in insert mode.
 
@@ -23,6 +23,7 @@ public class XYZForm
 ```
 
 See also: 
+* [Flags Enumeration - Updatable flag](FieldFlags-Enumeration#updatable-flag-see-updatableattribute)
 * [VisibleAttribute](VisibleAttribute [Common])
 * [HideOnInsertAttribute](HideOnInsertAttribute [Common])
 * [HideOnUpdateAttribute](HideOnUpdateAttribute [Common])
