@@ -26,7 +26,7 @@ TypeScript version:
    );
 ```
 
-### Enable/Disable a control anche lookup change selection
+### Enable/Disable a control and lookup change selection
 TypeScript version:
 ```cs
     constructor() {
