@@ -25,4 +25,4 @@ Start here:
 * [Loading default data in a PropertyPanel with form](Loading default data in a PropertyPanel with form)
 * [SlickGrid Column Picker (TypeScript only)](SlickGrid Column Picker (TypeScript only))
 * [Split button dropdowns in toolbar grid](SplitButton dropdowns)
-* [User image at login](User image at login)
+* [User image at login (by edson)](User image at login)
