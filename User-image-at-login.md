@@ -1,6 +1,6 @@
 How to inser an image login, by **edson**. See issue [1168](https://github.com/volkanceylan/Serenity/issues/1168)
 
-To obatain an result same this
+To get a result like this:
 
 ![](https://cloud.githubusercontent.com/assets/62490/18618647/59ceecb4-7dc1-11e6-8874-876f199eb77a.png)
 
