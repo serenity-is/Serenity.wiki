@@ -1,6 +1,6 @@
 [**namespace:** Serenity.ComponentModel] - [**assembly:** Serenity.Core]
 
-This attribute con be used to make visible or invisible a field. This attribute is applicable on entity row, colunms or form level.
+This attribute can be used to make visible or invisible a field. This attribute is applicable on entity row, colunms or form level.
 
 ```cs
 // This make invisible the field in column and in form
