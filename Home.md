@@ -15,7 +15,7 @@ Start here:
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
 
-# How do - contributions and tutorials
+# How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
 * [Adding Excel Export](Adding Excel Export)
 * [Audit Log for Insert, Update and Delete using Single Table.](Audit Log for Insert, Update and Delete using Single Table.)
