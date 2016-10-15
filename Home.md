@@ -1,19 +1,25 @@
 # Welcome to the Serenity wiki!
-This wiki is a community driven project to assist in the shared knowledge of the Serenity Platform. Here you can find just about any information you would like to, from friendly how-tos to a list of items that can be found in the platfrom. Keep in mind that this wiki is still in the early stages of creation so not all information can be found here. 
+This wiki is a community-driven project to assist in the shared knowledge of the Serenity Platform. Here you can find just about any information you would like to, from friendly how-tos to a list of items that can be found in the platform. Keep in mind that this wiki is still in the early stages of creation so not all information can be found here. 
 
 If you have something you would like to share feel free to create a page and share it with the community!
 
 Start here:
-
 * [FieldFlags Enumeration](FieldFlags-Enumeration)
 * [Serenity Attributes](Serenity Attributes)
 * [Editor Types](Editor Types)
-
 * [Form and Dialog](Form and Dialog)
-
 * [FAQ](Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
+
+# Contribution Guide
+When creating a tutorial or how-to, kindly include as many of the following info as possible:
+* Compatible Serenity/Serene Version/s:
+* Modules/Filenames Concerned:
+* Instructions/Step-by-step:
+* Warnings/Important Notes:
+* Examples (Code snippets):
+* Sources/Referenced Issues/Credits:
 
 # How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
