@@ -40,7 +40,7 @@ What's happening behind the scenes is for every employee you select from the dro
 These attributes must be placed on a List field in your EntityRow class, and in your RowFields class you have to define that field as: 
 
 ```cs 
-    public CustomClassField<List<Int32>> FieldName;
+    public ListField<List<Int32>> FieldName;
 ```
 
 I hope this helps clear up some confusion for you.
