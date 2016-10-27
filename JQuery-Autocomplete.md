@@ -4,8 +4,8 @@ This is meant to get you started using autocomplete and is not meant to be best 
 
 1. Within Modules folder, create another folder "ADLookup"
 
-    namespace your.namespace
-    {
+        namespace your.namespace
+        {
         using My.ActiveDirectory;
         using System.Collections.Generic;
         using System.Web.Mvc;
