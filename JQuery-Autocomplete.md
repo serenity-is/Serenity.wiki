@@ -32,6 +32,8 @@ This is meant to get you started using autocomplete and is not meant to be best 
 
 2. Add in xxxxDialog.ts and xxxxEditorDialog.ts
 
+        constructor() {
+            super();
             $('[name=EmpNum]').autocomplete({
                 minLength: 6,
                 autoFocus: true,
@@ -67,7 +69,7 @@ This is meant to get you started using autocomplete and is not meant to be best 
                     //parse string adprop and assign it to your fields by name
                     return false;
                 });
-
+        }//end constructor
 3. My ADUser class look like this but you can implement your own
 
 	    using System.Collections.Generic;
