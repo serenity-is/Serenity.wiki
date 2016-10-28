@@ -30,6 +30,9 @@ Such file will be something like this:
 
     @Html.Script("~/Scripts/SlickGrid/Controls/slick.columnpicker.js")
 
+**4)** Add the following instruction in your _LayoutHead.cshtml (just after your slick.grid.css line):
+
+    @Html.Stylesheet("~/Content/slick.columnpicker.css")
 
 And here it is the final result:
 
