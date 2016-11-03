@@ -68,3 +68,6 @@
 
 				}
 			}
+
+
+6. Rebuild and Transform T4 Templates again for good measure.
