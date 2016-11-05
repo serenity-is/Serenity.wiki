@@ -62,13 +62,23 @@ This is just a direct copy of Ramveer Singh awesome [Audit Log](https://github.c
 							
 							if (handler.IsCreate)
 							{
-								NewRowEmailProcess(handler.Row);
 								
+								IUnitOfWork uow = handler.UnitOfWork;
+                                                                uow.OnCommit += () => {
+                                                                   // send e-mail for this task now, this method will only
+                                                                   // be called if transaction commits successfully
+                                                                   NewRowEmailProcess(handler.Row);
+                                                                };								
 							}
 
 							if (handler.IsUpdate)
 							{
-								UpdatedRowEmailProcess(handler.Row, handler.Old);
+								IUnitOfWork uow = handler.UnitOfWork;
+                                                                uow.OnCommit += () => {
+                                                                   // send e-mail for this task now, this method will only
+                                                                   // be called if transaction commits successfully
+                                                                   UpdatedRowEmailProcess(handler.Row, handler.Old);
+                                                                };
 								
 							}
 
