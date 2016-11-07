@@ -142,7 +142,7 @@ namespace myProject.myImportHelper
 
             //....//
 
-              case entryType.myCustomType:
+              case entryType.hertz:
                             {
                                 var val1 = Convert.ToString(val);
                                 if (val1 == "50")
