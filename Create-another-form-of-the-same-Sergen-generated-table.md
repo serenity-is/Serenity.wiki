@@ -4,7 +4,7 @@
 
 2. In xxxSecondForm.cs, rename the class and the form script to the same:
         
-        [FormScript("xxxDB.xxxApproval")]
+        [FormScript("xxxDB.xxxSecond")]
         public class xxxSecondForm
         //You can delete fields or include other fields as necessary.
 
