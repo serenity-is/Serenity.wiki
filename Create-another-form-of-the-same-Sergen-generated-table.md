@@ -13,7 +13,7 @@
             
         //change the three lines to the new one as shown below
         export class xxxxDialog extends Serenity.EntityDialog<xxxRow, any> { //original
-        export class xxxApprovalDialog extends Serenity.EntityDialog<xxxRow, any> { //new
+        export class xxxSecondDialog extends Serenity.EntityDialog<xxxRow, any> { //new
 
         protected getFormKey() { return xxxForm.formKey; }//original
         protected getFormKey() { return xxxSecondForm.formKey; }//new
