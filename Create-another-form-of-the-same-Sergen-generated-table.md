@@ -71,3 +71,5 @@
 
 
 6. Rebuild and Transform T4 Templates again for good measure.
+
+Note: If you get a 500 internal server error when you try to update and it looks like it's not connecting to the service endpoint.  Check the naming of your fields, make sure they are correct.
