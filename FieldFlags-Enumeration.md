@@ -35,6 +35,9 @@ See also: [SetFieldFlagsAttribute](SetFieldFlagsAttribute [Mapping])
 
 ***
 
+### None and Internal Flag
+No flags set. Internal fields are equal to no flags set.
+
 ### Insertable Flag (see [InsertableAttribute](InsertableAttribute [Common]))
 
 Insertable flag controls if the field is editable in new record mode. **By default, all ordinary fields are considered to be insertable**.
@@ -47,29 +50,14 @@ Sometimes, there might be internal fields that are perfectly valid in SQL INSERT
 
 > This means field flags don't have to match database table settings.
 
-
 ### Updatable Flag (see [UpdatableAttribute](UpdatableAttribute [Common]))
 This flag is just like Insertable flag, but controls edit record mode in forms and update operations in services. **By default, all ordinary fields are considered to be updatable**.
-
-### Trim Flag
-This flag is only meaningful for string typed fields and **controls whether their value should be trimmed before save**. All string fields have this flag on by default. 
-
-When a field value is empty string or whitespace only, it is trimmed to null.
-
-### TrimToEmpty Flag
-Use this flag if you prefer to trim string fields to empty string instead of null.
-
-When a field value is null or whitespace only, it is trimmed to empty string.
+Server side calculated fields (like identity) shouldn't have this flag.
 
 ### NotNull Flag (see [NotNullAttribute](NotNullAttribute [Mapping]))
 Use this flag to set fields as not nullable. **By default, this flag is set for fields that are not nullable in database**, using NotNull attribute. 
 
 When a field is not nullable, its corresponding label in forms has a red asterisk and they are required to be entered.
-
-### Required Flag
-This is a combination of Default and NotNullable flags.
-
-It has no relation to [RequiredAttribute](RequiredAttribute [PropertyGrid]) attribute which controls validation in forms.
 
 ### PrimaryKey Flag (see [PrimaryKeyAttribute](PrimaryKeyAttribute [Mapping]))
 Set this for primary key fields in table.
@@ -80,7 +68,7 @@ Primary key fields are selected on Key column selection mode in List and Retriev
 Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator.
 
 ### Identity Flag (see [IdentityAttribute](IdentityAttribute [Mapping]))
-Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator.
+Set this for fields that are auto incremented on server side, e.g. identity columns, or columns using a generator. This is also primary key.
 
 ### Foreign Flag
 This flag is set for foreign view fields, that are originating from other tables through a join.
@@ -95,6 +83,11 @@ If a field has an expression involving more than one field or some mathematical 
 
 This could also be set for fields that are calculated on SQL server side. 
 
+### Reflective Flag
+This is used for an advanced form of unmapped fields, where they don't have a storage of their own in row, but reflects value of another field in a different form. For example, a field that displays absolute value of a integer field that can be negative.
+
+This should only be used in rare cases for such unmapped fields.
+
 ### ClientSide Flag (see [ClientSideAttribute](ClientSideAttribute [Mapping]))
 **OBSOLETE**: Use NotMapped instead.
 
@@ -102,13 +95,32 @@ Corresponds to an unmapped field in Serenity entities. They don't have a corresp
 
 These kinds of fields can be used for temporary calculation, storage and transfer on client and service layers.
 
-### Reflective Flag
-This is used for an advanced form of unmapped fields, where they don't have a storage of their own in row, but reflects value of another field in a different form. For example, a field that displays absolute value of a integer field that can be negative.
+### NotMapped Flag (see [NotMappedAttribute](NotMappedAttribute [Mapping]))
+Property which is not mapped to a SQL field / expression.
 
-This should only be used in rare cases for such unmapped fields.
+### Trim Flag
+This flag is only meaningful for string typed fields and **controls whether their value should be trimmed before save**. All string fields have this flag on by default. 
+
+When a field value is empty string or whitespace only, it is trimmed to null.
+
+### Default Flag
+These are default flags unless specified otherwise. Insertable, updatable and nullable and trimmed (to null).
+
+### Required Flag
+This is a combination of Default and NotNullable flags.
+
+It has no relation to [RequiredAttribute](RequiredAttribute [PropertyGrid]) attribute which controls validation in forms.
 
 ### DenyFiltering Flag
 If set, denies filtering operations on a sensitive field. This can be useful for secret fields like PasswordHash, that shouldn't be allowed to be selected or filtered by client side.
+
+### TrimToEmpty Flag
+Use this flag if you prefer to trim string fields to empty string instead of null.
+
+When a field value is null or whitespace only, it is trimmed to empty string.
+
+### Deny Filtering
+Deny filtering on this field.
 
 ### Unique Flag (see [UniqueAttribute](UniqueAttribute [Mapping]))
 When a field has this flag, its value is checked against existing values in database to be unique.
