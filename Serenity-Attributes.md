@@ -18,7 +18,6 @@
 
 #### ...\Columns\Alignment\
 * [AlignCenterAttribute](AlignCenterAttribute [Columns])
-* [AlignmentAttribute](AlignmentAttribute [Columns])
 * [AlignRightAttribute](AlignRightAttribute [Columns])
 
 #### ...\Columns\Filtering\
