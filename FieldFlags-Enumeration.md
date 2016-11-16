@@ -8,22 +8,24 @@ Serenity has a set of field flags that controls field behavior.
 public enum FieldFlags
 {
    None = 0,
+   Internal = 0,
    Insertable = 1,
    Updatable = 2,
    NotNull = 4,
    PrimaryKey = 8,
    AutoIncrement = 16,
+   Identity = 28,
    Foreign = 32,
    Calculated = 64,
    Reflective = 128,
    ClientSide = 256,
+   NotMapped = 256,
    Trim = 512,
-   TrimToEmpty = 512 + 1024,
+   Default = 515,
+   Required = 519,
+   TrimToEmpty = 1536,
    DenyFiltering = 2048,
-   Unique = 4096,
-   Default = Insertable | Updatable | Trim,
-   Required = Default | NotNull,
-   Identity = PrimaryKey | AutoIncrement | NotNull
+   Unique = 4096
 }
 ```
 
@@ -94,6 +96,7 @@ If a field has an expression involving more than one field or some mathematical 
 This could also be set for fields that are calculated on SQL server side. 
 
 ### ClientSide Flag (see [ClientSideAttribute](ClientSideAttribute [Mapping]))
+OBSOLETE: Use NotMapped instead.
 Corresponds to an unmapped field in Serenity entities. They don't have a corresponding field in database table.
 
 These kinds of fields can be used for temporary calculation, storage and transfer on client and service layers.
