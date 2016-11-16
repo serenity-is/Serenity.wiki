@@ -2,6 +2,8 @@
 
 [**namespace:** Serenity.Data.Mapping] - [**assembly:** Serenity.Data]
 
+**OBSOLETE**: Use NotMapped instead.
+
 Corresponds to an unmapped field in Serenity entities. They don't have a corresponding field in database table.
 
 These kinds of fields can be used for temporary calculation, storage and transfer on client and service layers.
