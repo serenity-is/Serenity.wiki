@@ -1,4 +1,6 @@
-I've created a remake of the current Excel Import from the Basic Samples. I've essentially taken the existing setup and re-wrote it to achieve the following: 
+I've created a remake of the current Excel Import from the Basic Samples (here: https://github.com/volkanceylan/Serene/tree/master/Serene/Serene.Web/Modules/BasicSamples/Grids/ProductExcelImport)
+
+I've essentially taken the existing setup and re-wrote it to achieve the following: 
 
 *  One single xyzEndpoint.cs file to manage all importable columns for the table
 *  Re-usable entry manager to ensure imported data is managed appropriately
@@ -13,6 +15,7 @@ NOTE: Currently, if you use an exported file, the date field may be in the wrong
 
 First we have a myExcelImportHelper.cs file I created that manages most of the repetitive tasks we will be using. See the in code comments for details on what each section does. I've also added in the commentary how to handle custom entry types such as enum's or other custom entries that cant be explicitly casted. 
 
+```cs
 namespace myProject.myImportHelper
 {
     using OfficeOpenXml;    
@@ -217,12 +220,13 @@ namespace myProject.myImportHelper
         }
     }
 }
-
+```
 
 ***
 
 Next, lets create the xyzDialog.ts. Here you have the same file from the basic sample but we add "Q.reloadLookup("xyzLookupscript")" for each lookup script that will be needing to be refreshed on the cache during import. You'll want to create one of these for each table you will be importing, updating the reloadLookup command according to each table. 
 
+```cs
 namespace myProject.BasicSamples {
 
     @Serenity.Decorators.registerClass()
@@ -281,7 +285,7 @@ namespace myProject.BasicSamples {
         }
     }
 }
-
+```
 
 
 ***
@@ -289,6 +293,7 @@ namespace myProject.BasicSamples {
 Lastly the xyzEndpoint.cs file would be specific to the table you intend to import to. You'd generate one of these for each table and then you'd handle the importing fields accordingly. You'll need to handle only the fields that would ever be expected to be imported. The endpoint file will handle the fields as either a standard entry, a joint field, or ignore it if it doesn't exist in the import file.  
 
 
+```cs
 namespace myProject.BasicSamples.Endpoints
 {
     using Northwind.Entities;
@@ -607,7 +612,7 @@ namespace myProject.BasicSamples.Endpoints
         }        
     }
 }
-
+```
 
 
 ***
