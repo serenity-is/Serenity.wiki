@@ -35,3 +35,4 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [SlickGrid Column Picker (TypeScript only)](SlickGrid Column Picker (TypeScript only))
 * [Split button dropdowns in toolbar grid](SplitButton dropdowns)
 * [User image at login (by edson)](User image at login)
+* [Bootstrap Switch plugin](Bootstrap Switch plugin)
