@@ -627,3 +627,5 @@ Take note, this currently lets you have full control of which fields you want to
 ***
 
 I'm pretty certain that this can be simplified further so I welcome any commentary that may help best improve on this. I'd also like to note that I purposely set the code to read the data header and row in a separate instance so that it can be replaced with any other form of data table other than excel. I'll leave that part to those that wish to explore on it. 
+
+See also: [Adding Excel Export](Adding Excel Export)
