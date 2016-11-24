@@ -24,6 +24,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
 # How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
 * [Adding Excel Export](Adding Excel Export)
+* [Add Excel Import   column mapping & import field type handling](Add Excel Import   column mapping & import field type handling)
 * [Audit Log for Insert, Update and Delete using Single Table.](Audit Log for Insert, Update and Delete using Single Table.)
 * [Customizing the Login Screen](Customizing the Login Screen)
 * [Group notifications with SignalR](Group notifications with SignalR)
