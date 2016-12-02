@@ -26,7 +26,7 @@ public class CustomerRow : Row
    }
 ```
 
-Here we specified that Cities table should be assigned alias `c` when joined, and its join type should be `LEFT JOIN`. The join `ON` expression is determined as `c.[Id] == T0`. `[CountryId]` with some help from [ForeignKeyAttribute](ForeignKeyAttribute [Mapping]) attribute.
+Here we specified that Cities table should be assigned alias `c` when joined, and its join type should be `LEFT JOIN`. The join `ON` expression is determined as `c.[Id] == T0`. `[CityId]` with some help from [ForeignKeyAttribute](ForeignKeyAttribute [Mapping]) attribute.
 
 > LEFT JOIN is preferred as it allows to retrieve all records from _left_ table, _Customers_, even if they don't have a CityId set.
 
