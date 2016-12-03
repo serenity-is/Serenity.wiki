@@ -1,4 +1,5 @@
 * [Enable/Disable Controls](EnableDisableControls)
+* [MySQL Connection Timeout](MySQL-Connection-Timeout-on-Northwind-Database-creation-during-site-initialization.) 
 
 ### Show/hide programmatically a message below a field in a dialog
 
