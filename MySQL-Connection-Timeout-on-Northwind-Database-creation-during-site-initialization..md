@@ -8,6 +8,8 @@ Goto your folder named:
 Find the file named 
 > SiteInitialization.Migrations.cs
 
+You will see code that looks like this:
+
 
 `                var runner = new RunnerContext(announcer)`
                 `{`
