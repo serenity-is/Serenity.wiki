@@ -13,6 +13,8 @@ using System.Collections.Generic;
 using Serenity.Navigation;
 using Serenity.Data;
 using Serenity.Services;
+using Serene.Northwind.Repositories;
+using Serene.Northwind.Pages;
 
 [assembly: NavigationMenu(7900, "Basic Samples", icon: "icon-magic-wand")]
 
@@ -28,14 +30,68 @@ public class DynamicNavigationSample : INavigationItemSource
         // Add product categories as dynamic navigation items for demo purpose
         using (var connection = SqlConnections.NewByKey("Northwind"))
         {
-            // Get top 9 product categories
-            var categories = new Serene.Northwind.Repositories.CategoryRepository().List(connection, new ListRequest { Take = 9 }).Entities;            
+            var categories = new CategoryRepository().List(connection, new ListRequest()).Entities;            
             foreach (var category in categories)
-                items.Add(new NavigationLinkAttribute(7970, "Basic Samples/Dynamic Navigation/" + category.CategoryName,
-                    typeof(Serene.Northwind.Pages.CategoryController), icon: "icon-folder-alt"));
+                items.Add(new NavigationLinkAttribute(7970, "Basic Samples/Dynamic Navigation/" + 
+                    category.CategoryName.Replace("/", ", "),
+                    typeof(CategoryController), icon: "icon-folder-alt"));
         }
 
         return items;
     }
 }
 ```
+Here is the result  
+![categoriesasdynamicnavigationitems](https://cloud.githubusercontent.com/assets/22109882/20913997/c924e0de-bbae-11e6-8f70-85604914827c.PNG)
+
+## Examples 2. Add organization structure to the navigation
+This example show how to add dynamic hierarchy navigation items. Modify the file \Modules\Organization\OrganizationNavigation.cs as bellow to filter contacts by business units with a tree menu
+
+```c#
+using System.Collections.Generic;
+using Serenity.Navigation;
+using Serenity.Services;
+using Organization = Serene.Organization.Pages;
+using Serene.Organization.Repositories;
+
+[assembly: NavigationMenu(8000, "Organization", icon: "fa-sitemap")]
+[assembly: NavigationLink(8000, "Organization/Business Units", typeof(Organization.BusinessUnitController), icon: "fa-sitemap")]
+[assembly: NavigationMenu(8000, "Organization/Contacts", icon: "fa-address-book")]
+[assembly: NavigationLink(8000, "Organization/Contacts/All Contacts", typeof(Organization.ContactController))]
+
+public class ContactsByBusinessUnit : INavigationItemSource
+{
+    public List<NavigationItemAttribute> GetItems()
+    {
+        var items = new List<NavigationItemAttribute>();
+
+        using (var connection = Serenity.Data.SqlConnections.NewByKey("Default"))
+        {
+            var businessUnits = new BusinessUnitRepository().List(connection,  new ListRequest()).Entities;
+            foreach (var unit in businessUnits)
+            {
+                string path = unit.Name;
+
+                // Recursively get path
+                var currentUnit = unit;
+                while (currentUnit.ParentUnitId != null)
+                {
+                    currentUnit = businessUnits.Find(y => y.UnitId == currentUnit.ParentUnitId);
+                    path = currentUnit.Name + "/" + path;
+                }
+                path = "Organization/Contacts/" + path;
+                                
+                // If has no child, add navigation link, else add navigation menu
+                if (businessUnits.FindAll(x => x.ParentUnitId == unit.UnitId).Count == 0)
+                    items.Add(new NavigationLinkAttribute(8000, path, "Organization/Contact/Index?UnitId=" + unit.UnitId, null));
+                else
+                    items.Add(new NavigationMenuAttribute(8000, path, icon: "icon-folder-alt"));
+            }
+        }
+
+        return items;
+    }
+}
+```
+
+![organizationstructureonnavigation](https://cloud.githubusercontent.com/assets/22109882/20914024/ff8e6348-bbae-11e6-82c0-1afb960d7b82.PNG)
