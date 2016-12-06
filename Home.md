@@ -36,3 +36,4 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [Split button dropdowns in toolbar grid](SplitButton dropdowns)
 * [User image at login (by edson)](User image at login)
 * [Bootstrap Switch plugin](Bootstrap Switch plugin)
+* [Dynamic navigation items (by Thanh Nguyen)](Dynamic navigation items)
