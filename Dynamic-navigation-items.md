@@ -19,27 +19,29 @@ using Serene.Northwind.Pages;
 [assembly: NavigationMenu(7900, "Basic Samples", icon: "icon-magic-wand")]
 
 public class DynamicNavigationSample : INavigationItemSource
-{
-    public List<NavigationItemAttribute> GetItems()
     {
-        var items = new List<NavigationItemAttribute>
+        public List<NavigationItemAttribute> GetItems()
         {
-            new NavigationMenuAttribute(7970, "Basic Samples/Dynamic Navigation", "icon-paper-plane")
-        };
+            var items = new List<NavigationItemAttribute>
+            {
+                new NavigationMenuAttribute(7970, "Basic Samples/Dynamic Navigation", "icon-paper-plane")
+            };
 
-        // Add product categories as dynamic navigation items for demo purpose
-        using (var connection = SqlConnections.NewByKey("Northwind"))
-        {
-            var categories = new CategoryRepository().List(connection, new ListRequest()).Entities;            
-            foreach (var category in categories)
-                items.Add(new NavigationLinkAttribute(7970, "Basic Samples/Dynamic Navigation/" + 
-                    category.CategoryName.Replace("/", ", "),
-                    typeof(CategoryController), icon: "icon-folder-alt"));
+            // Add product categories as dynamic navigation items for demo purpose
+            using (var connection = SqlConnections.NewByKey("Northwind"))
+            {
+                var categories = connection.List<CategoryRow>();
+                foreach (var category in categories)
+                    items.Add(new NavigationLinkAttribute(7970,
+                        path: "Basic Samples/Dynamic Navigation/" + category.CategoryName.Replace("/", "//"),
+                        url: "~/Northwind/Product?cat=" + category.CategoryID,
+                        permission: Northwind.PermissionKeys.General,
+                        icon: "icon-folder-alt"));
+            }
+
+            return items;
         }
-
-        return items;
     }
-}
 ```
 Here is the result  
 ![categoriesasdynamicnavigationitems](https://cloud.githubusercontent.com/assets/22109882/20913997/c924e0de-bbae-11e6-8f70-85604914827c.PNG)
