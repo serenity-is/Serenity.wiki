@@ -176,7 +176,8 @@ Serenity initializes field objects with reflection. Under medium trust, it can't
 
 
 ## Can't edit permissions
-I am unable to Edit Permissions for a user even though I am logged in as Admin. [Reported in issue #1599]
+I am unable to Edit Permissions for a user even though I am logged in as Admin. [Reported in issue #1599].
+
 The cause for this could be related to the version of the dot NET framework that is running on your web Server.
 
 When checking into your Exception Log you might find the following message information:
@@ -184,6 +185,8 @@ AmbiguousMatchException: Ambiguous match found.
 
 > An article in regards to this can be found here:
 https://github.com/Microsoft/dotnet-apiport/blob/master/docs/BreakingChanges/112%20Calling%20Attribute.GetCustomAttributes%20on%20an%20indexer%20property%20no%20longer%20throws%20AmbiguousMatchException.md
+
+[How to determine which dotNET frameworks are installed.](https://msdn.microsoft.com/en-us/library/hh925568(v=vs.110).aspx)
 
 Upgrade your web server dot NET platform to Version 4.6.2 and this issue should go away.
 
