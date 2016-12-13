@@ -173,3 +173,19 @@ Serenity initializes field objects with reflection. Under medium trust, it can't
 
 > ASP.NET has made Medium trust obsolete, and they won't fix any problems related to this anymore. See http://stackoverflow.com/questions/16849801/is-trying-to-develop-for-medium-trust-a-lost-cause
 > It is strongly recommended to change your hosting provider
+
+
+## Can't edit permissions
+I am unable to Edit Permissions for a user even though I am logged in as Admin. [Reported in issue #1599]
+The cause for this could be related to the version of the dot NET framework that is running on your web Server.
+
+When checking into your Exception Log you might find the following message information:
+AmbiguousMatchException: Ambiguous match found.
+
+> An article in regards to this can be found here:
+https://github.com/Microsoft/dotnet-apiport/blob/master/docs/BreakingChanges/112%20Calling%20Attribute.GetCustomAttributes%20on%20an%20indexer%20property%20no%20longer%20throws%20AmbiguousMatchException.md
+
+Upgrade your web server dot NET platform to Version 4.6.2 and this issue should go away.
+
+If you continue to have the error:
+You might try putting try catch in ProcessAttributes method in UserPermissionsRepository and log the information for the error to determine the root cause. 
