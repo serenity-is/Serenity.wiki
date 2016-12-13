@@ -1,5 +1,6 @@
 * [Enable/Disable Controls](EnableDisableControls)
 * [MySQL Connection Timeout](MySQL-Connection-Timeout-on-Northwind-Database-creation-during-site-initialization.) 
+* [Adding Sort Order](Defining-a-Sort-Order.)
 
 ### Show/hide programmatically a message below a field in a dialog
 
