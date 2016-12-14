@@ -13,6 +13,10 @@ Start here:
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
 
+# Issue Reporting Guide
+Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following instructions:
+* [Issue Guidelines](Issue Guidelines)
+
 # Contribution Guide
 When creating a tutorial or how-to, kindly include as many of the following info as possible:
 * Compatible Serenity/Serene Version/s:
