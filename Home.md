@@ -3,7 +3,7 @@ This wiki is a community-driven project to assist in the shared knowledge of the
 
 If you have something you would like to share feel free to create a page and share it with the community!
 
-Start here:
+# Getting Started
 * [FieldFlags Enumeration](FieldFlags-Enumeration)
 * [Serenity Attributes](Serenity Attributes)
 * [Editor Types](Editor Types)
