@@ -1,2 +1,2 @@
-[Frequently-Asked-Questions]
-[Troubleshooting]
+[Frequently Asked Questions](Frequently-Asked-Questions.md)
+[Troubleshooting](Troubleshooting.md)
