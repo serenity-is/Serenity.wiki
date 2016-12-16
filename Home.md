@@ -12,6 +12,8 @@ Start here:
 * [FAQ](Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](Troubleshooting)
+ * [Blank Login Page after publishing to Web Server](https://github.com/volkanceylan/Serenity/wiki/Blank-Login-Page-After-Publishing-to-Web-Server.-%3A-Uncaught-ReferenceError%3A-jQuery-is-not-defined.)
+
 
 # Issue Reporting Guide
 Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following instructions:
