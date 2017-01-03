@@ -1,4 +1,4 @@
-## This Samples a way to personalize te Layout a bit
+## This Samples a way to personalize the Layout a bit
 
 * To create notification icons you can edit the _Layout.cshtml and change it to (example):
 ![image](https://cloud.githubusercontent.com/assets/10889019/20648000/154d0c66-b493-11e6-89d4-cf899cb1abba.png)
