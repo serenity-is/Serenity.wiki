@@ -16,9 +16,9 @@ If you have something you would like to share feel free to create a page and sha
 
 
 # Issue Reporting Guide
-Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following instructions:
+Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following:
 * [Issue Guidelines](Issue Guidelines)
-You can also seek guidance in Slack channel: [Serenity Slack Team](https://serenityplatform.slack.com)
+* You can also seek guidance in Slack channel: [Serenity Slack Team](https://serenityplatform.slack.com)
 Self-invite at: [https://serenityslackinvitation.herokuapp.com] (https://serenityslackinvitation.herokuapp.com)
 
 # Contribution Guide
