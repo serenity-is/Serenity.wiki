@@ -1,6 +1,6 @@
 
 * Lookups Attribute
- * LookupInclue
+ * [LookupIncludeAttribute](LookupIncludeAttribute [Mapping])
  * LookupScript
  * LoockupEditor
 * RowLookupScript<TRow> 
