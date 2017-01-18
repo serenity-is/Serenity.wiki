@@ -88,3 +88,51 @@ Then just use it:
 [TextAreaColumnFormatter ]
 public String SomeTextAreaField { get; set; }
 ````
+
+
+
+## 3) Generic Use for styling
+You can also have css styling... But just for quick demo. 
+
+````
+namespace Serene3 {
+
+    @Serenity.Decorators.registerFormatter()
+    export class TestFormatter implements Slick.Formatter {
+
+        format(ctx: Slick.FormatterContext) {
+
+            if ((ctx.value == null || String(ctx.value).length == 0)) {
+                return ctx.value;
+            }
+
+
+
+            var testNumber: number = ctx.value;
+
+            if (testNumber < 20)
+                return "<div style='height:100%; background-color: #ffd5c0;'>" + testNumber + '</div>';
+
+            return "<div style='height:100%;  background-color:#00a68f;'>" + testNumber + '</div>';
+
+        }
+
+
+
+    }
+}
+````
+Use it
+````
+[Width(80), AlignRight, TestFormatter]
+public Decimal UnitPrice { get; set; }
+
+[Width(80), AlignRight, TestFormatter]
+public Int16 UnitsInStock { get; set; }
+[Width(80), AlignRight, TestFormatter]
+public Int16 UnitsOnOrder { get; set; }
+````
+
+
+Which produces for example:
+![](https://i.imgsafe.org/fee140c2d3.png)
