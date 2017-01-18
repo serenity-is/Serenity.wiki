@@ -95,7 +95,7 @@ public String SomeTextAreaField { get; set; }
 You can also have css styling... But just for quick demo. 
 
 ````
-namespace Serene3 {
+namespace yourProject {
 
     @Serenity.Decorators.registerFormatter()
     export class TestFormatter implements Slick.Formatter {
@@ -129,6 +129,7 @@ public Decimal UnitPrice { get; set; }
 
 [Width(80), AlignRight, TestFormatter]
 public Int16 UnitsInStock { get; set; }
+
 [Width(80), AlignRight, TestFormatter]
 public Int16 UnitsOnOrder { get; set; }
 ````
