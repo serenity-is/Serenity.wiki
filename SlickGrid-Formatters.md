@@ -92,8 +92,8 @@ public String SomeTextAreaField { get; set; }
 
 
 ## 3) Generic Use for styling
-You can also have css styling... But just for quick demo. 
-For example:
+You can also have css styling... Just for quick demo. 
+Let's see an example:
 ![](https://i.imgsafe.org/fee140c2d3.png)
 
 ````
