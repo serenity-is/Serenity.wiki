@@ -36,3 +36,16 @@ Attribute definition:
         public string Permission { get; set; }
     }
 ```
+
+Use:
+
+```cs
+    [LookupScript("Northwind.Employee")]
+    public sealed class EmployeeRow : Row, IIdRow, INameRow
+    {
+        [...]
+```
+
+See also: 
+* [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid])
+* [LookupIncludeAttribute](LookupIncludeAttribute [Mapping])
