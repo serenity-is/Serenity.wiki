@@ -17,6 +17,8 @@ Attribute definition:
     }
 ```
 
+Use:
+
 As sou seen if you use the constructor with lookupType parameter, see also the [LookupScriptAttribute](LookupScriptAttribute [Extensibility]).
 
 This editor gets data from the specified table and makes them available in a dropdown list.
