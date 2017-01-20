@@ -6,6 +6,7 @@ A lookup table is intended as a table that acts as a list of element that you ca
  * [LookupScriptAttribute](LookupScriptAttribute [Extensibility])
  * [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid])
  * [LookupIncludeAttribute](LookupIncludeAttribute [Mapping])
- * LookupFiltering
+ * [LookupFilteringAttribute](LookupFilteringAttribute [Columns])
+
 * RowLookupScript<TRow> 
  * Customize RowLookupScript
