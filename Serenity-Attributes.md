@@ -27,6 +27,7 @@
 * [FilteringTypeAttribute](FilteringTypeAttribute [Columns])
 * [FilterOnlyAttribute](FilterOnlyAttribute [Columns])
 * [NotFilterableAttribute](NotFilterableAttribute [Columns])
+* [LookupFilteringAttribute](LookupFilteringAttribute [Columns])
 
 #### ...\Columns\Formatting\
 * [CustomFormatterAttribute](CustomFormatterAttribute [Columns])
