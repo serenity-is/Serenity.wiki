@@ -80,7 +80,8 @@
 * [CustomEditorAttribute](CustomEditorAttribute [PropertyGrid])
 * [EditorOptionAttribute](EditorOptionAttribute [PropertyGrid])
 * [EditorTypeAttribute](EditorTypeAttribute [PropertyGrid])
-
+* [LookupEditorBaseAttribute](LookupEditorBaseAttribute [PropertyGrid])
+* [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid])
 ***
 
 ## Attributes in \Serenity.Core\ComponentModel\Upload\
