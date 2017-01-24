@@ -54,13 +54,11 @@ All you need to do then is replace the **myField** with the field you wish to us
 
 _**Explanation**_: 
 
-categoryToggler: 
+_categoryToggler_: 
 
 **myField** will be checked whether it's null or empty. If it is null or empty, it will default to hiding the category and anything within it. If it is not null, it'll trigger the selected category to be shown. 
 
 **myCategoryTitle** is checked against all the category-title tags to see which one we want, then it takes the parent so that it can use the full div for the category as the container to hide/show.
 
-hideCategory:
-Only reason for hideCategory is to more easily and cleanly hide the category on dialog open. 
+**_hideCategory: Only reason for hideCategory is to more easily and cleanly hide the category on dialog open. _**
 
-**myCategoryTitle** is taken and then used to hide the chosen category. 
