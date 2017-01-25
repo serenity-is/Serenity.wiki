@@ -9,8 +9,8 @@ Add this to the xyzDialog.cs
 
             if (this.isNew()) { //we only want the fields hidden when the entry is new. 
 
-                var catOne = 'myCategoryTitle';                                
-                this.categoryToggler(this.form.AddressLogId, catOne);
+                this.categoryToggler(this.form.myTriggerField, 'myCategoryTitle');
+
             }
         }
 
