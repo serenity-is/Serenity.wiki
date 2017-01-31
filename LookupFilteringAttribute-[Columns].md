@@ -49,7 +49,7 @@ If not provided, IdField defaults to the current field.
 ````
 You can see the results as in:
 
-**QuickFilters**
+**QuickFilters** (Note: You still need to write the QuickFilter Attribute to enable quickfiltering for the field)
 ![](https://i.imgsafe.org/0127a9f6f9.png)
 
 
