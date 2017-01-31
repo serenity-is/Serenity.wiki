@@ -1,6 +1,7 @@
 [**namespace:** Serenity.Data.ComponentModel] - [**assembly:** Serenity.Core]
 
-This attribute can be used to change a basic matching for filtering. It affects both QuickFilter or the Edit Filter extension. It is still based on a [LookupScriptAttribute](LookupScriptAttribute [Extensibility]) or on a [Custom RowLookupScript](Customize RowLookupScript). It is useful when you don't need a LookupEditor in your form or if it is a dynamically Custom LookupScript based on an editable string field you want to filter.
+This attribute can be used to change a basic matching for filtering. It affects both QuickFilter or the Edit Filter extension. It is still based on a [LookupScriptAttribute](LookupScriptAttribute [Extensibility]) or on a [Custom RowLookupScript](Customize RowLookupScript). It is useful when you don't need a LookupEditor in your form or if it is a dynamically Custom LookupScript based on an editable string field you want to filter. Actually, you'll be good just using [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid]), if you don't use the IdField Property from LookupFiltering.
+So, this is not so useful as LookupEditor already covers it.
 
 **Attribute definition:**
 ````
@@ -31,6 +32,10 @@ public partial class LookupFilteringAttribute : CustomFilteringAttribute
 ````
 
 **Usage:**
+Without using the property IdField, it behaves just like [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid]) would for filtering. The IdField will match the field you provided from your current row to the selected value from the LookupEditor, by adding an equality or a criteria, depending on the filter.
+
+If not provided, IdField defaults to the current field.
+
 
 ````
         [...]
