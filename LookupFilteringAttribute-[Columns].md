@@ -1,6 +1,6 @@
 [**namespace:** Serenity.Data.ComponentModel] - [**assembly:** Serenity.Core]
 
-This attribute can be used to change a basic matching for filtering. It affects both QuickFilter or the Edit Filter extension. It is still based on a [LookupScriptAttribute](LookupScriptAttribute [Extensibility]) or on a Custom LookupScript. It is useful when you don't need a LookupEditor in your form or if it is a dynamically Custom LookupScript based on a text field you want to filter.
+This attribute can be used to change a basic matching for filtering. It affects both QuickFilter or the Edit Filter extension. It is still based on a [LookupScriptAttribute](LookupScriptAttribute [Extensibility]) or on a Custom LookupScript. It is useful when you don't need a LookupEditor in your form or if it is a dynamically Custom LookupScript based on a string field you want to filter.
 
 **Attribute definition:**
 ````
@@ -55,7 +55,7 @@ You can see the results as in:
 
 
 
-**From a StringEditor**
+**Data From a StringEditor**
 
 ![](https://i.imgsafe.org/0127e095ed.png)
 
