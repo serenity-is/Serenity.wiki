@@ -17,7 +17,7 @@ Module-specific files: Built to specifically manage your modules' need.
 myModuleImportDialog.ts
 myModuleExcelImportEndpoint.cs
 
-You can find all these files in: https://github.com/sayuga/SerenityTutorials/tree/master/SerenityImport
+You can find all these files in: https://github.com/sayuga/SerenityTutorials/tree/master/SerenityExcelImport
 
 ***
 
