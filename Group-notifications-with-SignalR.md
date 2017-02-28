@@ -15,7 +15,7 @@ For all these reasons, I am obviously open to suggestions and (constructive) cri
 * `Owin` - (distinct from `Microsoft.Owin`)
 * `Microsoft.Owin` - used to register the Hub
 * `Microsoft.Owin.Host.SystemWeb` - useful for breakpoints for app.MapSignalR
-* `Microsoft.Owin.Security` - important for `~/signalr/hubs` to be created in cshtml view
+* `Microsoft.Owin.Security` - important for `~/signalr/hubs` route to be registered to be used in cshtml view
 
 # NotificationHub (Hub)
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
