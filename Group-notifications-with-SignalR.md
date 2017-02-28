@@ -9,6 +9,14 @@ Before starting, remember that I'm not (and do not pretend to be) a MVC/C# evang
 
 For all these reasons, I am obviously open to suggestions and (constructive) criticism.
 
+## Nuget Packages used
+* `Microsoft.AspNet.SignalR`
+* `log4net` - logging class from Apache, optional
+* `Owin` - (distinct from `Microsoft.Owin`)
+* `Microsoft.Owin` - used to register the Hub
+* `Microsoft.Owin.Host.SystemWeb` - useful for breakpoints for app.MapSignalR
+* `Microsoft.Owin.Security` - important for `~/signalr/hubs` to be created in cshtml view
+
 # NotificationHub (Hub)
 The Hub class is the core of SignalR: just to know, every client that connects to your application will be "registered" in the Hub.
 
@@ -242,7 +250,7 @@ A brief explanation of the code:
 ## Register the BackgroundNotifier
 The BackgroundNotifier class needs to be registered/instantiated, so in your Application_Start method (Global.asax.cs) add the following line of code:
 
-    HostingEnvironment.RegisterObject(new BackgroundNotifier());
+    System.Web.Hosting.HostingEnvironment.RegisterObject(new BackgroundNotifier());
 
 # Client Side hook (_LayoutHead.cshtml)
 So the last thing to do is to implement the "globalNotification" method client side:
@@ -265,3 +273,4 @@ So the last thing to do is to implement the "globalNotification" method client s
     </script>
 
 This code should be put in an external file and included in the template.
+If `<script src="~/signalr/hubs"></script>` reports a 404, you may be missing a reference to `Microsoft.Owin.Security` dll.
