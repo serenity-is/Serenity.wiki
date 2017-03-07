@@ -34,6 +34,7 @@ namespace MyProject {
         }
 
         public setEditValue(source: any, property: Serenity.PropertyItem): void {
+            if (this.element.hasClass('required')) this.element.removeClass('required');
             this.element.bootstrapSwitch('state', source[property.name]);
         }
 
@@ -74,15 +75,6 @@ public Boolean? Discontinued
 {
     get { return Fields.Discontinued[this]; }
     set { Fields.Discontinued[this] = value; }
-}
-```
-
-For set:
-
-```ts
-public setEditValue(source: any, property: Serenity.PropertyItem): void {
-        if (this.element.hasClass('required')) this.element.removeClass('required');
-        this.element.bootstrapSwitch('state', source[property.name]);
 }
 ```
 
