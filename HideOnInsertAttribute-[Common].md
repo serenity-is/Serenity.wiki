@@ -15,6 +15,6 @@ public class XYZForm
 ```
 
 See also: 
-* [HideOnUpdateAttribute](HideOnUpdateAttribute [Common])
-* [HiddenAttribute](HiddenAttribute [Common])
-* [VisibleAttribute](VisibleAttribute [Common])
+* [HideOnUpdateAttribute](HideOnUpdateAttribute-%5BCommon%5D)
+* [HiddenAttribute](HiddenAttribute-%5BCommon%5D)
+* [VisibleAttribute](VisibleAttribute-%5BCommon%5D)
