@@ -1,10 +1,10 @@
 In this section there are topics related to handling Form and Dialog
 
-* [Binding read-only with another control](ReadOnly Binding Utils)
+* [Binding read-only with another control](ReadOnly-Binding-Utils)
 
 * [Enable/Disable Controls](EnableDisableControls)
-* [Messages and DialogBoxes](DialogMessages and DialogBoxes)
-* [Chart in dialog](Chart in dialog)
+* [Messages and DialogBoxes](DialogMessages-and-DialogBoxes)
+* [Chart in dialog](Chart-in-dialog)
 * [Cloneable Entity Dialog](CloneableEntityDialog)
 * [Default Values in Dialog](DefaultValuesInNewDialog)
 * [Get Inserted Record Id](GetInsertedRecordId)
