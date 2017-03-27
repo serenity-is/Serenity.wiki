@@ -25,4 +25,4 @@ Use
 ```
 
 See also: 
-* [AlignRightAttribute](AlignRightAttribute [Columns])
+* [AlignRightAttribute](AlignRightAttribute-%5BColumns%5D)
