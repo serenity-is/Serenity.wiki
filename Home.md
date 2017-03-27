@@ -32,7 +32,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * Sources/Referenced Issues/Credits:
 
 # How to's - (contributions and tutorials)
-* [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
+* [[Security] Preventing CSRF attacks (Implementing AntiForgery)](%5BSecurity%5D-Preventing-CSRF-attacks-(Implementing-AntiForgery))
 * Excel
     * [Adding Excel Export](Adding-Excel-Export)
     * [Add Excel Import column mapping & import field type handling](Excel-Import-Extended---Column-Mapping-and-Import-Value-Type-Handling)
