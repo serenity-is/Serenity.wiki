@@ -47,5 +47,5 @@ Use:
 ```
 
 See also: 
-* [LookupEditorAttribute](LookupEditorAttribute [PropertyGrid])
-* [LookupIncludeAttribute](LookupIncludeAttribute [Mapping])
+* [LookupEditorAttribute](LookupEditorAttribute-%5BPropertyGrid%5D)
+* [LookupIncludeAttribute](LookupIncludeAttribute-%5BMapping%5D)
