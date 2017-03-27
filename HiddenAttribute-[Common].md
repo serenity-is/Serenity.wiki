@@ -40,6 +40,6 @@ public class CustomerForm
 ```
 
 See also: 
-* [VisibleAttribute](VisibleAttribute [Common])
-* [HideOnInsertAttribute](HideOnInsertAttribute [Common])
-* [HideOnUpdateAttribute](HideOnUpdateAttribute [Common])
+* [VisibleAttribute](VisibleAttribute-%5BCommon%5D)
+* [HideOnInsertAttribute](HideOnInsertAttribute-%5BCommon%5D)
+* [HideOnUpdateAttribute](HideOnUpdateAttribute-%5BCommon%5D)
