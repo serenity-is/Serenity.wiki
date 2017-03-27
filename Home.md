@@ -41,7 +41,10 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [Group notifications with SignalR](Group-notifications-with-SignalR)
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
-* [SlickGrid Column Picker (TypeScript only)](SlickGrid-Column-Picker-(TypeScript-only))
+* SlickGrid
+    * [SlickGrid Column Picker (TypeScript only)](SlickGrid-Column-Picker-(TypeScript-only))
+    * [SlickGrid AutoColumn resize](Slickgrid-AutoColumn-resize)
+    * [SlickGrid Formatters](SlickGrid-Formatters)
 * [Split button dropdowns in toolbar grid](SplitButton-dropdowns)
 * [User image at login (by edson)](User-image-at-login)
 * [Bootstrap Switch plugin](Bootstrap-Switch-plugin)
