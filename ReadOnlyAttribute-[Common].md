@@ -12,5 +12,5 @@ public class XYZForm
 ```
 
 See also: 
-* [InsertableAttribute](InsertableAttribute [Common])
-* [UpdatableAttribute](UpdatableAttribute [Common])
+* [InsertableAttribute](InsertableAttribute-%5BCommon%5D)
+* [UpdatableAttribute](UpdatableAttribute-%5BCommon%5D)
