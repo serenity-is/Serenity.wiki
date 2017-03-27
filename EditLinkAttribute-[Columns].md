@@ -46,4 +46,4 @@ Use for open another dialog
 ```
 
 See also: 
-* [UrlFormatter](UrlFormatter [Formatting])
+* [UrlFormatter](UrlFormatter-%5BFormatting%5D)
