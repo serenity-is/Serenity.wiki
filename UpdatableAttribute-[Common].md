@@ -24,7 +24,7 @@ public class XYZForm
 
 See also: 
 * [Flags Enumeration - Updatable flag](FieldFlags-Enumeration#updatable-flag-see-updatableattribute)
-* [InsertableAttribute](InsertableAttribute [Common])
-* [VisibleAttribute](VisibleAttribute [Common])
-* [HideOnInsertAttribute](HideOnInsertAttribute [Common])
-* [HideOnUpdateAttribute](HideOnUpdateAttribute [Common])
+* [InsertableAttribute](InsertableAttribute-%5BCommon%5D)
+* [VisibleAttribute](VisibleAttribute-%5BCommon%5D)
+* [HideOnInsertAttribute](HideOnInsertAttribute-%5BCommon%5D)
+* [HideOnUpdateAttribute](HideOnUpdateAttribute-%5BCommon%5D)
