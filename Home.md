@@ -5,9 +5,9 @@ If you have something you would like to share feel free to create a page and sha
 
 # Getting Started
 * [FieldFlags Enumeration](FieldFlags-Enumeration)
-* [Serenity Attributes](Serenity Attributes)
-* [Editor Types](Editor Types)
-* [Form and Dialog](Form and Dialog)
+* [Serenity Attributes](Serenity-Attributes)
+* [Editor Types](Editor-Types)
+* [Form and Dialog](Form-and-Dialog)
 * [Lookups](Lookups)
 * [FAQ](Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
