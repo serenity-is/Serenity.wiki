@@ -17,7 +17,7 @@ If you have something you would like to share feel free to create a page and sha
 
 # Issue Reporting Guide
 Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following:
-* [Issue Guidelines](Issue Guidelines)
+* [Issue Guidelines](Issue-Guidelines)
 * You can also seek guidance in Slack team: [https://serenityplatform.slack.com](https://serenityplatform.slack.com).
 
 Self-invite at: [https://serenityslackinvitation.herokuapp.com] (https://serenityslackinvitation.herokuapp.com)
@@ -34,8 +34,8 @@ When creating a tutorial or how-to, kindly include as many of the following info
 # How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)]([Security] Preventing CSRF attacks (Implementing AntiForgery))
 * Excel
-* [Adding Excel Export](Adding Excel Export)
-* [Add Excel Import column mapping & import field type handling](Add Excel Import   column mapping & import field type handling)
+    * [Adding Excel Export](Adding-Excel-Export)
+    * [Add Excel Import column mapping & import field type handling](Excel-Import---Extended:-Column-Mapping-and-Import-Value-Type-Handling)
 * [Audit Log for Insert, Update and Delete using Single Table.](Audit Log for Insert, Update and Delete using Single Table.)
 * [Customizing the Login Screen](Customizing the Login Screen)
 * [Group notifications with SignalR](Group notifications with SignalR)
