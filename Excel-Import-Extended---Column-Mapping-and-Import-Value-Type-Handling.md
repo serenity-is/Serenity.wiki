@@ -2,6 +2,7 @@
 
 I'm updating the original entry I did for the Excel Import Extension. I've re-written it in a much better and concise format. 
 
+**Please note you'll have to have completed the original Import Excel Sample from serenity to fully implement this extension**
 
 ***
 
@@ -105,39 +106,40 @@ To update the enum, just add the field you wish to create to the list like with 
 
 You can then update the myImportEntry by adding the case to the switch
 
- public static object myImportEntry(List<object> myVal, List<string> myErrors, List<string> expectedHeader, int row, entryType myType, IDbConnection myConnection)
-        {
-            object myField = null;
-            object val = myVal[0];
-            try
-            {
-                switch (myType)
-                {
-                    case entryType.String:
-                        myField = Convert.ToString(val);
-                        break;
-                    case entryType.Decimal:
-                        myField = Convert.ToDecimal(val);
-                        break;
-                    case entryType.newEnumVal :
-                        myField =""; //handle incoming value. Example: oneValJoin(myConnection, myErrors, row, expectedHeader[0], val);
-                        break;                
-                    default:
-                        myField = null;
-                        break;
-                }
-                return myField;
-            }
-            catch (Exception e)
-            {
-                foreach (string exh in expectedHeader)
-                {
-                    myErrors.Add(exh + " on row " + row + " had a Exception : " + e.Message);
-                }
 
-                return myField;
-            }
-        }
+ `public static object myImportEntry(List<object> myVal, List<string> myErrors, List<string> expectedHeader, int row, entryType myType, IDbConnection myConnection)`
+        `{`
+            `object myField = null;`
+            `object val = myVal[0];`
+            `try`
+            `{`
+                `switch (myType)`
+                `{`
+                    `case entryType.String:`
+                        `myField = Convert.ToString(val);`
+                        `break;`
+                    `case entryType.Decimal:`
+                        `myField = Convert.ToDecimal(val);`
+                        `break;`
+                    `case entryType.newEnumVal :`
+                        `myField =""; //handle incoming value. Example: oneValJoin(myConnection, myErrors, row, expectedHeader[0], val);`
+                        `break;                `
+                    `default:`
+                        `myField = null;`
+                        `break;`
+                `}`
+                `return myField;`
+            `}`
+            `catch (Exception e)`
+            `{`
+                `foreach (string exh in expectedHeader)`
+                `{`
+                    `myErrors.Add(exh + " on row " + row + " had a Exception : " + e.Message);`
+                `}`
+
+                `return myField;`
+            `}`
+        `}`
 
 You'll notice that the myVals and the expectedHeaders are lists. This is so that you can use it for one or many values depending on the needs of your handler. 
 ***
