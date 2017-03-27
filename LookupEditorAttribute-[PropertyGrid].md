@@ -41,5 +41,5 @@ This editor gets data from the specified table and makes them available in a dro
 ![](https://y8vypq.by3302.livefilestore.com/y3m8HSjBsqsr9v7_-Oc6AMdZGqu77r9d3Hl70Ld48r4bWABSAqQeIzFjzdWsD-Wk_FMGAjP3zcm9jiQ3RLJcB3jHOfhxTqEp4z-EH97WrzOoZuddMfwC5Fud_2pVa9835riE54O37DYUtJqld1Uub9B8WAVKbO7FliTBGoPSM5x4oY?width=813&height=289&cropmode=none)
 
 See also: 
-* [LookupScriptAttribute](LookupScriptAttribute [Extensibility])
-* [LookupIncludeAttribute](LookupIncludeAttribute [Mapping])
+* [LookupScriptAttribute](LookupScriptAttribute-%5BExtensibility%5D)
+* [LookupIncludeAttribute](LookupIncludeAttribute-%5BMapping%5D)
