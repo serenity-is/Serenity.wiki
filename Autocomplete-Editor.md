@@ -89,9 +89,9 @@ I couldn't figure out how to do it without using the hidden field since the opti
                         url: "../services/adlookup/autocompleteuserlookup",
                         type: "GET",
                         dataType: "json",
-                        data: { term: request.term, fieldlist: "{" + this.plastname + "}" },
+                        data: { term: request.term},
                         success: function (data) {
-                            response($.map(data, function (item) {//data needs to be array of objects
+                            response($.map(data, function (item) {
                                 return {
                                     label: item.LastName + ", " + item.FirstName + " (" + item.Title + ")", value: item
                                 };
@@ -107,10 +107,7 @@ I couldn't figure out how to do it without using the hidden field since the opti
                     event.preventDefault();
                     return false;
                 },
-                // messages: {
-                //    noResults: '',
-                //    results: function (resultsCount) { }
-                //}
+
             })
                 .on('autocompleteselect', function (e, ui) { //fill in data after it had been selected
                     var t = $(this),
