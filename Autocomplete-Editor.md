@@ -6,19 +6,16 @@ I couldn't figure out how to do it without using the hidden field since the opti
 1. Added below to your shared folder, compiled and transfrom template
 2. Need to create an express field called "FieldList" in your row class
 3. In your row class add to our field for lookup:
-    EmployeeLookupEditor(Pfieldlistname ="FieldList", Pempnum  = "fieldname1", Pfirstname = "fieldname2", Pfullname = "fieldname3", Plastname = "fieldname4", Prank = "fieldname5",Pusername = "fieldname6")
+      EmployeeLookupEditor(Pfieldlistname ="FieldList", Pempnum  = "fieldname1", Pfirstname = "fieldname2", Pfullname = 
+      "fieldname3", Plastname = "fieldname4", Prank = "fieldname5",Pusername = "fieldname6")
 4. Test
 5. It would be better if I didn't need to save json strng to the "FieldList"
 
-
-
-
-
-    namespace Your.NameSpace{
+           namespace Your.NameSpace{
    
-    //need to have an empty field to store list of field name for the autocomplete results
-    @Serenity.Decorators.registerEditor()
-    export class EmployeeLookupEditor extends Serenity.StringEditor {
+          //need to have an empty field to store list of field name for the autocomplete results
+          @Serenity.Decorators.registerEditor()
+          export class EmployeeLookupEditor extends Serenity.StringEditor {
         //these are set via the row when user use decorator
         @Serenity.Decorators.option()
         public plastname: string;
