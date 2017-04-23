@@ -1,15 +1,13 @@
-Below is a working autocomplete lookup editor to be use in the row class. I had to use a hidden express field called "FieldList" to store the list of option decorators as json string.  The json string specify the field names corresponding to what I need to update within autocomplete selection.
+Below is a working autocomplete lookup editor to be use in the row class. The json string specify the field names corresponding to what you need to update within autocomplete selection.
 
-I couldn't figure out how to do it without using the hidden field since the option decorator returns "undefined" within the constructor where the autocomplete is bound.  In addition, within "autocompleteselect", the option decorator values are unavailable to be used.  If you can figure out how I can use the option decorator bind the autocomplete is bound and not have to use the temp json string, it would be a lot better.
+Within "autocompleteselect", the option decorator values are unavailable to be used.  I had to use the data attribute of input control to store a json object string in input.data and then retrieve it within the autocompleteselect.  The json string has the name of the fields to update when user make a selection.
 
 
-1. Added below to your shared folder, compiled and transfrom template
-2. Need to create an express field called "FieldList" in your row class
+1. Added below to your shared folder, compiled and transform template
 3. In your row class add to our field for lookup:
-      EmployeeLookupEditor(Pfieldlistname ="FieldList", Pempnum  = "fieldname1", Pfirstname = "fieldname2", Pfullname = 
+      EmployeeLookupEditor(Pempnum  = "fieldname1", Pfirstname = "fieldname2", Pfullname = 
       "fieldname3", Plastname = "fieldname4", Prank = "fieldname5",Pusername = "fieldname6")
 4. Test
-5. It would be better if I didn't need to save json strng to the "FieldList"
 
            namespace Your.NameSpace{
    
@@ -29,8 +27,6 @@ I couldn't figure out how to do it without using the hidden field since the opti
         public ptitle: string;
         @Serenity.Decorators.option()
         public pempnum: string;
-        @Serenity.Decorators.option()
-        public pfieldlistname: string;
 
         constructor(input: JQuery) {
             super(input);
@@ -68,8 +64,8 @@ I couldn't figure out how to do it without using the hidden field since the opti
                 var fields = { ln: this.plastname, fn: this.pfirstname, un: this.pusername, en: this.pempnum, fullname: this.pfullname, title: this.ptitle};
                 var fieldsstring = JSON.stringify(fields);
                 //save json string in hidden field
-                var fieldlist = this.pfieldlistname ? this.pfieldlistname : 'FieldList';
-               $('[name=' + fieldlist + ']').val(fieldsstring);
+                //save in same input.data field and retrieve it later in autocomplete
+                input.data('empkey', fieldsstring);
       
             });
 
@@ -118,22 +114,17 @@ I couldn't figure out how to do it without using the hidden field since the opti
 
                     if (value.UserName.length > 0) {
 
-                        //not to default field value otherwise it might overwrite the default fields without knowing
-                        //get json string from "FieldList"
-                        var fields = JSON.parse($('[name=FieldList]').val());
-                        var lastName = fields.ln;
-                        var firstName = fields.fn;
-                        var userName = fields.un;
-                        var fullName = fields.fullname;
-                        var title= fields.title;
-                        var empNum = fields.en;
+                        
+                        //get the option decorator as json object string we saved earlier
+                        var jsonData = input.data('empkey');
+                        var fields = JSON.parse(jsonData);
 
-                        $('[name=' + empNum + ']').val(value.EmpNum);
-                        $('[name=' + lastName + ']').val(value.LastName);
-                        $('[name=' + firstName + ']').val(value.FirstName);
-                        $('[name=' + userName + ']').val(value.UserName);
-                        $('[name=' + fullName + ']').val(value.LastName + ", " + value.FirstName);
-                        $('[name=' + title+ ']').val(value.JobTitle);
+                        $('[name=' + fields.en + ']').val(value.EmpNum);
+                        $('[name=' + fields.ln + ']').val(value.LastName);
+                        $('[name=' + fields.fn + ']').val(value.FirstName);
+                        $('[name=' + fields.un + ']').val(value.UserName);
+                        $('[name=' + fields.fullname + ']').val(value.LastName + ", " + value.FirstName);
+                        $('[name=' + fields.title + ']').val(value.JobTitle);
 
                     }
 
@@ -188,5 +179,5 @@ I couldn't figure out how to do it without using the hidden field since the opti
            
             return emplookup;
         }
-    }
-    }
+        }
+        }
