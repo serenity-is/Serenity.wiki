@@ -47,3 +47,4 @@ Use for open another dialog
 
 See also: 
 * [UrlFormatter](UrlFormatter-%5BFormatting%5D)
+* [VisibleAttribute](VisibleAttribute-%5BCommon%5D)
