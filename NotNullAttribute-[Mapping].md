@@ -7,7 +7,7 @@ It the field is NotNull the field will be NotNull.
 Use
 //...
 ```cs
-[DisplayName("Title"), Size(200), NotNull, QuickSearch]
+[DisplayName("Title"),NotNull]
 
 
 public String Title
