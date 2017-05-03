@@ -78,7 +78,7 @@ It is automatically set for fields with [expressions](ExpressionAttribute-%5BMap
 For example, if a field has an attribute like [Expression("jCountry.CountryName")] it will have this flag.
 > This has no relation to ForeignKey attribute
 
-### Calculated Flag
+### Calculated Flag (see [CalculatedAttribute](CalculatedAttribute-%5BMapping%5D))
 If a field has an expression involving more than one field or some mathematical operations, it will have this flag.
 
 This could also be set for fields that are calculated on SQL server side. 
