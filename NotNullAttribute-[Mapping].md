@@ -1,6 +1,6 @@
 [namespace: Serenity.ComponentModel] - [assembly: Serenity.Core]
 
-This attribute con be used to make a field NotNullor not. This attribute is applicable on entity row, colunms or form level.
+This attribute con be used to make a field NotNull. This attribute is applicable on entity row, colunms or form level.
 
 It the field is NotNull the field will be NotNull.
 
