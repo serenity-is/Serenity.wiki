@@ -6,7 +6,8 @@ It the field is NotNull the field will be NotNull.
 
 Use
 //...
-`[DisplayName("Title"), Size(200), NotNull, QuickSearch]
+```cs
+[DisplayName("Title"), Size(200), NotNull, QuickSearch]
 
 
 public String Title
@@ -15,4 +16,5 @@ get { return Fields.Title[this]; }
 set { Fields.Title[this] = value; }
 }
 
-`
+
+```
