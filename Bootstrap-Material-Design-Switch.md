@@ -1,7 +1,7 @@
 # [How To] Bootstrap Material Design Switch
 
 Just messing around Material Design to get rid of adminLTE classical design built in Serenity.
-Just an alternative to the Bootstrap Switch design, more simple, though, but with working ReadOnly for editor just like using BooleanEditor.
+Just an alternative to the [Bootstrap Switch design](Bootstrap-Switch-plugin) , more simple, though, but with working ReadOnly for editor just like using BooleanEditor.
 
 ### BooleanSwitchEditor
 ````
