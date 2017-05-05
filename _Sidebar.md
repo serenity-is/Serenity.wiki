@@ -25,4 +25,5 @@
 * [Split button dropdowns in toolbar grid](SplitButton-dropdowns)
 * [User image at login (by edson)](User-image-at-login)
 * [Bootstrap Switch plugin](Bootstrap-Switch-plugin)
+* [Bootstrap Material Design Editor](Bootstrap-Material-Design-Switch)
 * [Add dynamic navigation items (by Thanh Nguyen)](Dynamic-navigation-items)
