@@ -18,12 +18,13 @@ namespace YourProjectName {
 
         private _value: boolean;
         private _input: JQuery;
+        private _label: JQuery;
 
         constructor(container: JQuery, options: BooleanSwitchOptions) {
             super(container, options);
 
             if (!options.css) {
-                this.options.css = "label-warning";
+                this.options.css = "label-success";
             }
             var id = container.prop('id') + '_bsw';
             this._input = jQuery('<input type="checkbox"/>').prop('id', id);
@@ -32,13 +33,12 @@ namespace YourProjectName {
                     e.preventDefault();
             });
 
-            this._input.on('change', (e) => {
-                this.element.trigger('change');
-            });
+            
+            this._label = jQuery('<label/>').prop('for', id).addClass(this.options.css);
 
             container.removeClass('flexify');
             container.append(this._input);
-            container.append(jQuery('<label/>').prop('for', id).addClass(this.options.css));
+            container.append(this._label);
         }
 
 
@@ -74,6 +74,11 @@ namespace YourProjectName {
 
         public set value(data: boolean) {
             this._input.prop("checked", data)
+        }
+
+        public changeCss(className: string) {
+            if (className && className.length > 0)
+                this._label.removeClass(this.options.css).addClass(className);
         }
     }
     export interface BooleanSwitchOptions {
