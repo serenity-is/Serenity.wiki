@@ -29,7 +29,7 @@ namespace YourProjectName {
             var id = container.prop('id') + '_bsw';
             this._input = jQuery('<input type="checkbox"/>').prop('id', id);
             this._input.on('click', (e) => {
-                if (this._input.hasClass('readonly'))
+                if (this._input.hasClass('readonly') || this.element.hasClass('readonly'))
                     e.preventDefault();
             });
 
@@ -57,6 +57,7 @@ namespace YourProjectName {
             return this._input.hasClass(":readonly");
         }
 
+        //We could also do it by disabling input checkbox
         set_readOnly(value: boolean) {
             if (value) {
                 if (!this._input.hasClass("readonly"))
@@ -138,6 +139,10 @@ namespace YourProjectName {
 .s-BooleanSwitchEditor > input[type="checkbox"]:checked + label::after {
     background: inherit;
     left: 20px;
+}
+
+.s-BooleanSwitchEditor.readonly {
+    background-color: transparent;
 }
 ````
 
