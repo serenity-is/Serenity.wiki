@@ -144,6 +144,11 @@ namespace YourProjectName {
 .s-BooleanSwitchEditor.readonly {
     background-color: transparent;
 }
+
+.s-BooleanSwitchEditor.readonly > label {
+    cursor: not-allowed;
+}
+
 ````
 
 Use it in your XYZForm.cs
