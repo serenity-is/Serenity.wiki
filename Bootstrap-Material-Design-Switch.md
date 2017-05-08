@@ -158,4 +158,13 @@ Use it in your XYZForm.cs
 ````
 ![](https://image.ibb.co/n1xPT5/Capturar.png)
 
+* Some bootstrap default css for labeling:
+    * label-default
+    * label-success
+    * label-danger
+    * label-warning
+    * label-primary
+    * label-info
+
+
 Best regards
