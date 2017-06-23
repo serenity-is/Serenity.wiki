@@ -9,3 +9,6 @@
     customDiv.AppendTo(form.MyField.Element.Closest(".field"));
     // hide
     customDiv.Remove();
+
+### Finding information 
+You can use this [[custom google search engine|goo.gl/QNAQy4]] to look for information inside developer guide and github issues and wiki.
