@@ -206,6 +206,11 @@ protected createSlickGrid(): Slick.Grid {
             return grid;
         }
 ```
+4. Go to Views/Shared/_LayoutHead.cshtml and add the following 
+`
+@Html.Script("~/Scripts/SlickGrid/Plugins/slick.autocolumnsize.js")
+`
+
 
 **Credits:** Please note that the original Slickgrid plugin for autocolumnResize is from here: https://github.com/naresh-n/slickgrid-column-data-autosize. I just had to put in some workarrounds and fixes in order to make it work with current serenity Framework and typescript.
 
