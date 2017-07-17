@@ -1,4 +1,3 @@
-#  Cheat Sheet
 
 ***
 Below you'll find simple things that are worth knowing to make things easier. Small things, common question things that are always good to remember. 
