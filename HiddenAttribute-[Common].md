@@ -5,7 +5,7 @@ This attribute can be used to make a field invisible. This attribute is applicab
 The field is not visible, but accessible from script side.
 
 ```cs
-// This hiddent the field in column and in form
+// This will hide the field in column and in form
 public class CustomerRow : Row
 {
    [Hidden]
@@ -20,7 +20,7 @@ public class CustomerRow : Row
 or
 
 ```cs
-// This hiddent the field only in column 
+// This will hide the field only in column 
 public class CustomerColumns
 {
    [Hidden]
@@ -31,7 +31,7 @@ public class CustomerColumns
 or
 
 ```cs
-// This hiddent the field only in form
+// This will hide the field only in form
 public class CustomerForm
 {
    [Hidden]
