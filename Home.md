@@ -50,4 +50,5 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Split button dropdowns in toolbar grid](SplitButton-dropdowns)
     * [Bootstrap Switch plugin](Bootstrap-Switch-plugin)
     * [Bootstrap Material Switch Editor](Bootstrap-Material-Design-Switch)
+    * [Create Lookup Editor for code description tables](https://github.com/volkanceylan/Serenity/wiki/How-to-Create-Lookup-Editor-for-code-description-tables)
 * [Add dynamic navigation items (by Thanh Nguyen)](Dynamic-navigation-items)
