@@ -23,8 +23,8 @@ namespace MyNameSpace {
      {
          super(container, opt);
 
-         container.data("codeName", opt.codeName);
-         container.data("descrName", opt.descrName);
+         container.data("codeName", opt.codeFieldName);
+         container.data("descrName", opt.descrFieldName);
      }
 ```
 
@@ -108,7 +108,7 @@ To facilitate your use I than create another attribute in LookupCodeDescrAttribu
 Then use in Row or Form
 
 ```cs
-    [LookupCodeDescr(typeof(Modules.YourLookup), "MyCodeField", "MyDescrField"]
+    [LookupCodeDescr(typeof(Modules.YourLookup), "MyCodeField", "MyDescrField")]
 ```	
 
 Result
