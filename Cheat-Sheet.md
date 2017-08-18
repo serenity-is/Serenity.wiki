@@ -89,3 +89,61 @@ Examples:
 * Q.reloadLookup() - reloads the lookup script on the client side
 * Q.getLookup() - Gets the Lookup for a given key. 
 * Q.notifyWarning() [or Success/Info/Error] - Creates Toast notification alert. 
+
+
+
+***
+## Adding Active Delete (Delete/Undelete) to a Grid
+
+Being able to add active delete/undelete is simple. Add an "IsActve" Int16 field to the table you wish to use active delete on and then do the following:
+
+### on Row.Cs 
+
+```
+    [ConnectionKey("Default"), TableName("[tbl].[xyz]"), DisplayName("Entries"), InstanceName("Entry"), TwoLevelCached]
+    [ReadPermission("Administration:General"), ModifyPermission("Administration:General")]
+    public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDeletedRow //<---
+    {
+        //...
+        [NotNull, Insertable(false), Updatable(true)]
+        public Int16? IsActive //<---
+        {
+            get { return Fields.IsActive[this]; }
+            set { Fields.IsActive[this] = value; }
+        }
+
+        Int16Field IIsActiveRow.IsActiveField //<---
+        {
+            get { return Fields.IsActive; }
+        }        
+        //...
+    }
+```
+### On Repository.cs add
+```
+        public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
+        {
+            return new MyUndeleteHandler().Process(uow, request);
+        }
+        private class MyUndeleteHandler : UndeleteRequestHandler<MyRow> { }
+```
+### On Endpoint.cs add
+```
+        [HttpPost, AuthorizeDelete(typeof(MyRow))]
+        public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
+        {
+            return new MyRepository().Undelete(uow, request);
+        }
+```
+### On Grid.ts add
+```
+namespace FMCorpIntranet.Default {
+    
+    @Serenity.Decorators.registerClass()
+    export class EmployeesGrid extends Serenity.EntityGrid<EmployeesRow, any> {
+        protected getIsActiveProperty() { return EmployeesRow.isActiveProperty; } //<----
+        protected getColumnsKey() { return 'Default.Employees'; }
+        //....
+    }
+}
+```
