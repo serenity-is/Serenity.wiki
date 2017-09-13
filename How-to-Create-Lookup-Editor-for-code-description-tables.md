@@ -125,9 +125,9 @@ Full code of LKCodeDescr.ts :
 ```ts
 namespace MyNameSpace {
     @Serenity.Decorators.registerEditor()
-    export class SWLKCodeDescr extends Serenity.LookupEditorBase<SWLKCodeDescOptions, any> {
+    export class LKCodeDescr extends Serenity.LookupEditorBase<LKCodeDescOptions, any> {
 
-        constructor(container: JQuery, opt?: SWLKCodeDescOptions)
+        constructor(container: JQuery, opt?: LKCodeDescOptions)
         {
             super(container, opt);
 
@@ -176,7 +176,7 @@ namespace MyNameSpace {
         }
     }
 
-    export interface SWLKCodeDescOptions extends Serenity.LookupEditorOptions {
+    export interface LKCodeDescOptions extends Serenity.LookupEditorOptions {
         codeName: string;
         descrName: string;
     }
