@@ -44,6 +44,9 @@ In formatSelection, that return the string shown to the user on select2 after us
 
 ```ts
     protected myFormatSelection(item: Serenity.Select2Item): string {
+        if (item === undefined)
+            return null;
+
         var code = item.source[this.element.data("codeName")];
         var descr = item.source[this.element.data("descrName")];
 
@@ -116,3 +119,66 @@ Result
 ![](https://etlk8g.by3302.livefilestore.com/y4mRqRvoYpwwu9frODCltXtxSIVj5RYqZWfKwiol8ydBu7KaYwOr6jsltNe5ZOGBI2TbiQ-25lh74r5yJpTc8rAU_H2Lc4g57o284-lllDRkjgj3Vzk-yHn6tujyhyF6Gs2nYzcLDsLQUZMhvTkWXUy0-RJORjMVhR5qpOqRbQKFkgmxtx9CIt_CsOMpe7QNf3NW-oBTTaXzsJxT4rE6G_CIA?width=490&height=111&cropmode=none)
 
 ![](https://rkbixq.by3302.livefilestore.com/y4me50Kdt6ENdfX3NCFbyWGI7x7dLwLWhDGScdsQ6qfe8W_C9ZNBTwAbLNxv-ZGB1pcf0CoMPUcOU_lfRwDnTlmhKAmh0CWNWp4MzxnWtKJaZVpDAnbQqow-M-O5hY7OXJpvNUdChA5hWHdNX4j794xKaB0a9CfDVfkFgg5Pt3TjLHlkCkISlDY7h-3rdP11s52mnARoSUIpdQyau_hbeYfkQ?width=485&height=60&cropmode=none)
+
+
+Full code of LKCodeDescr.ts :
+```ts
+namespace MyNameSpace {
+    @Serenity.Decorators.registerEditor()
+    export class SWLKCodeDescr extends Serenity.LookupEditorBase<SWLKCodeDescOptions, any> {
+
+        constructor(container: JQuery, opt?: SWLKCodeDescOptions)
+        {
+            super(container, opt);
+
+            container.data("codeName", opt.codeName);
+            container.data("descrName", opt.descrName);
+        }
+
+        public getSelect2Options() {
+            var selec2Options = super.getSelect2Options();
+
+            selec2Options.formatResult = this.myFormatResult;
+            selec2Options.formatSelection = this.myFormatSelection;
+
+            return selec2Options;
+        }
+
+        protected myFormatSelection(item: Serenity.Select2Item): string {
+            if (item === undefined)
+                return null;
+
+            var code = item.source[this.element.data("codeName")];
+            var descr = item.source[this.element.data("descrName")];
+
+            var title = "Code: " + code;
+            title += " - " + descr;
+
+            return "<div title='" + title + "'><b>" + code + "</b>&nbsp;-&nbsp;" + descr + "</div>";
+        }
+
+        protected myFormatResult(item: Serenity.Select2Item) {
+            var code = item.source[this.element.data("codeName")];
+            var descr = item.source[this.element.data("descrName")];
+
+            var title = "Code: " + code;
+            title += " - " + descr;
+
+            var markup = '<div class="row">' +
+                '<div class="col-xs-2" style="white-space: nowrap"><b>' + code + "</b>" + "</div>" +
+                '<div class="col-xs-10"><small>' + descr + '</small></div>' +
+                '</div>';
+
+            // This for search on code and description
+            item.text = code + " " + descr;
+
+            return markup;
+        }
+    }
+
+    export interface SWLKCodeDescOptions extends Serenity.LookupEditorOptions {
+        codeName: string;
+        descrName: string;
+    }
+}
+```
