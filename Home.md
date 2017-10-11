@@ -41,7 +41,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
 * SlickGrid
-    * [SlickGrid Column Picker (TypeScript only)](SlickGrid-Column-Picker-(TypeScript-only))
+    * [SlickGrid Column Picker (by marcobisio)](SlickGrid-Column-Picker-(by-marcobisio))
     * [SlickGrid AutoColumn resize](Slickgrid-AutoColumn-resize)
     * [SlickGrid Formatters](SlickGrid-Formatters)
 * UI
