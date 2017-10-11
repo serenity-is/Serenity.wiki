@@ -20,7 +20,7 @@
 * [Group notifications with SignalR (by marcobisio)](Group-notifications-with-SignalR-(by-marcobisio))
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
-* [SlickGrid Column Picker (TypeScript only)](SlickGrid-Column-Picker-(TypeScript-only))
+* [SlickGrid Column Picker (by marcobisio)](SlickGrid-Column-Picker-(by-marcobisio))
 * [Slickgrid AutoColumn resize (TypeScript only)](Slickgrid-AutoColumn-resize)
 * [Split button dropdowns in toolbar grid](SplitButton-dropdowns)
 * [User image at login (by edson)](User-image-at-login)
