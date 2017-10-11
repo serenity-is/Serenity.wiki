@@ -37,7 +37,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Adding Excel Export](Adding-Excel-Export)
     * [Add Excel Import column mapping & import field type handling](Excel-Import-Extended---Column-Mapping-and-Import-Value-Type-Handling)
 * [Audit Log for Insert, Update and Delete using Single Table](Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
-* [Group notifications with SignalR](Group-notifications-with-SignalR)
+* [Group notifications with SignalR (by marcobisio)](Group-notifications-with-SignalR-(by-marcobisio))
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
 * SlickGrid
@@ -48,7 +48,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Customizing the Login Screen](Customizing-the-Login-Screen)
     * [User image at login (by edson)](User-image-at-login)
     * [Split button dropdowns in toolbar grid](SplitButton-dropdowns)
-    * [Bootstrap Switch plugin](Bootstrap-Switch-plugin)
+    * [Bootstrap Switch plugin (by marcobisio)](Bootstrap-Switch-plugin-(by-marcobisio))
     * [Bootstrap Material Switch Editor](Bootstrap-Material-Design-Switch)
     * [Create Lookup Editor for code description tables](https://github.com/volkanceylan/Serenity/wiki/How-to-Create-Lookup-Editor-for-code-description-tables)
 * [Add dynamic navigation items (by Thanh Nguyen)](Dynamic-navigation-items)
