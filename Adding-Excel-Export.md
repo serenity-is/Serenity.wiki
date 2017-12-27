@@ -1,5 +1,7 @@
 #Adding Excel Export (Basic): TypeScript
 
+[>>Implementation Youtube Video Found Here<<](https://youtu.be/qk1CRralnQQ)
+
 I have found Serenity as a huge help and wanted to return the favor with the little snippets of re-usable code that doesn't always get mentioned but that are useful too keep in a "toolbox" of sorts. 
 
 Adding an excel export to your table is simpler than you think. ReportHelper and ExcelExportHelper do most of the work for you when setting things up. You just need to add code in 2 places: xyzGrid.ts and xyzEndpoint.cs
