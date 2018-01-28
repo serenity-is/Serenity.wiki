@@ -21,6 +21,7 @@ namespace Serene_3_3_15.Migrations.NorthwindDB
 }
 ```
 # Add the column to OrderRow.cs
+It's important to add the field flag 'Calculated' attribute
 ```cs
 ...
     public sealed class OrderRow : Row, IIdRow, INameRow
