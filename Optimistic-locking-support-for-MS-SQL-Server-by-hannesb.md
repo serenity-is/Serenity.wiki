@@ -20,3 +20,21 @@ namespace Serene_3_3_15.Migrations.NorthwindDB
     }
 }
 ```
+# Add the column to OrderRow.cs
+```cs
+...
+    public sealed class OrderRow : Row, IIdRow, INameRow
+...
+        [DisplayName("Row Version"), NotNull, SetFieldFlags(FieldFlags.Calculated)]
+        public byte[] RowVersion
+        {
+            get { return Fields.RowVersion[this]; }
+            set { Fields.RowVersion[this] = value; }
+        }
+...
+        public class RowFields : RowFieldsBase
+        {
+...
+            public ByteArrayField RowVersion;
+...
+```
