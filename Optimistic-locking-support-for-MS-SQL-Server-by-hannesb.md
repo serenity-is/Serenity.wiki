@@ -150,3 +150,32 @@ namespace Serenity.Services
     }
 }
 ```
+## Add local texts
+```cs
+using Serenity;
+
+namespace Serene_3_3_15
+{
+    public static partial class Texts
+    {
+        public static partial class Validation
+        {
+            public static LocalText RowVersionFieldEmpty = "SaveRequestHandlerWithRowVersion: RowVersionField is empty! " +
+                "Possible cause: Not included in form as (hidden) field.";
+            public static LocalText IdUpdateNotSupported = "SaveRequestHandlerWithRowVersion: Updates of id field is not supported!";
+            public static LocalText RowVersionFieldChanged = "The record has been changed by another user! " +
+                "You have to close and reload the form without saving to see the changes!";
+        }
+    }
+}
+```
+## Include rowversion field as hidden field in orders form
+```cs
+...
+    public class OrderForm
+    {
+        [Tab("General")]
+        [Hidden]
+        public byte[] RowVersion { get; set; }
+...
+```
