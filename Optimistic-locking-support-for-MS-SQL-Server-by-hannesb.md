@@ -20,7 +20,17 @@ namespace Serene_3_3_15.Migrations.NorthwindDB
     }
 }
 ```
-# Add the column to OrderRow.cs
+# Define an interface class for tables with optimistic locking support
+```cs
+namespace Serenity.Data
+{
+    public interface IRowVersionRow : IEntity
+    {
+        IField RowVersionField { get; }
+    }
+}
+```
+# Add interface + rowversion column to OrderRow.cs
 It's important to add the 'Calculated' field flag
 ```cs
 ...
@@ -31,6 +41,11 @@ It's important to add the 'Calculated' field flag
         {
             get { return Fields.RowVersion[this]; }
             set { Fields.RowVersion[this] = value; }
+        }
+
+        IField IRowVersionRow.RowVersionField
+        {
+            get { return Fields.RowVersion; }
         }
 ...
         public class RowFields : RowFieldsBase
