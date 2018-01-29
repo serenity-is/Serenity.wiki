@@ -150,7 +150,15 @@ namespace Serenity.Services
     }
 }
 ```
-## Add local texts
+## Use the modified save handler in OrderRepository.cs, 
+```cs
+...
+    public class OrderRepository
+...
+        private class MySaveHandler : SaveRequestHandlerWithRowVersion<MyRow> { }
+...
+```
+## Add some local texts
 ```cs
 using Serenity;
 
@@ -175,7 +183,10 @@ namespace Serene_3_3_15
     public class OrderForm
     {
         [Tab("General")]
+        [Category("Order")]
+        public String CustomerID { get; set; }
         [Hidden]
         public byte[] RowVersion { get; set; }
 ...
 ```
+Thats it. To see how it works, open the web application twice, an load an arbitrary order with same id in each instance. Now change something in instance A, and save the changes. Try to do the same in instance B. You will get an error message like this:
