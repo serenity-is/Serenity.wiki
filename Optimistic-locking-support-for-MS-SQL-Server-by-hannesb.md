@@ -1,5 +1,3 @@
-***************** work in progress ***************
-
 The easiest way to implement optimistic locking or [Optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control) on a MS SQL Server table is to use a column with data type [ROWVERSION](https://docs.microsoft.com/sql/t-sql/data-types/rowversion-transact-sql).
 
 In this article, I will demonstrate how to add optimistic locking to the Northwind Orders table
