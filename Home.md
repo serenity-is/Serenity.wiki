@@ -52,4 +52,5 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Bootstrap Switch plugin (by marcobisio)](Bootstrap-Switch-plugin-(by-marcobisio))
     * [Bootstrap Material Switch Editor](Bootstrap-Material-Design-Switch)
     * [Create Lookup Editor for code description tables](https://github.com/volkanceylan/Serenity/wiki/How-to-Create-Lookup-Editor-for-code-description-tables)
-* [Add dynamic navigation items (by Thanh Nguyen)](Dynamic-navigation-items)
+    * [Add dynamic navigation items (by Thanh Nguyen)](Dynamic-navigation-items)
+    * [Create Bootstrap Color Picker editor](https://github.com/volkanceylan/Serenity/wiki/ColorPickerEditor-by-Estrusco)
