@@ -31,11 +31,9 @@ namespace YourNamespace {
 
             this.element.append(
                 "<script>" +
-                "$(function () {" +
                     "$('#" + divID + "').colorpicker({" +
                         "autoInputFallback: false" +
                     "});" +
-                "});" +
                 "</script>"
             );
         }
@@ -45,9 +43,11 @@ namespace YourNamespace {
         }
 
         public set value(value: string) {
-            var pick = this.element.data('colorpicker');
-            pick.color.setColor(value);
-            $('#clpkr' + this.uniqueName).val(pick.update());
+            if (value != undefined) {
+                var pick = this.element.data('colorpicker');
+                pick.color.setColor(value);
+                $('#clpkr' + this.uniqueName).val(pick.update());
+            }
         }
 
         public getEditValue(property, target) {
