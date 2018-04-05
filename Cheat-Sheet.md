@@ -6,7 +6,7 @@ Below you'll find simple things that are worth knowing to make things easier. Sm
 ***
 ## Change Starting Page
 
-To change the Starting Page, go to the xyzPage.cs you want to be your initial page and update the 'Route' attribute to [Route("~/")] on the Action Result. 
+To change the Starting Page, go to the `xyzPage.cs` you want to be your initial page and update the 'Route' attribute to `[Route("~/")]` on the Action Result. 
 
 ```
 [RoutePrefix("Dashboard"), Route("{action=index}")]
@@ -20,15 +20,15 @@ To change the Starting Page, go to the xyzPage.cs you want to be your initial pa
 ***
 ## Refresh Lookups on TypeScript
 
-When you do edits on typescript, you may need to refresh the lookups on the client Side. Just use: Q.reloadLookup("<LoookupKey>")
+When you do edits on typescript, you may need to refresh the lookups on the client Side. Just use: `Q.reloadLookup("<LoookupKey>")`
 
 _Retrieved from CustomerDialog.ts_
 ```
-        onSaveSuccess(response) {
-            super.onSaveSuccess(response);
+onSaveSuccess(response) {
+    super.onSaveSuccess(response);
 
-            Q.reloadLookup('Northwind.Customer');
-        }
+    Q.reloadLookup('Northwind.Customer');
+}
 ```
 
 ***
@@ -40,41 +40,41 @@ Need to add or remove a Button? Easy.
 ```
 protected getButtons(): Serenity.ToolButton[] {
 
-            var buttons = super.getButtons();
+    var buttons = super.getButtons();
 
-            //Remove a Button
-            buttons.splice(Q.indexOf(buttons, x => x.cssClass == "<Class of Button to remove> Example: 'add-button'"), 1);
+    //Remove a Button
+    buttons.splice(Q.indexOf(buttons, x => x.cssClass == "<Class of Button to remove> Example: 'add-button'"), 1);
 
-            //Add a Button
-            buttons.push({
-                title: "<title of Button>",
-                hint: "<Hover hint of button>",
-                cssClass: "<Css defined class of button> Example: 'add-note-button' ",
-                icon: "<Icon to use with button> Example:  'fa-hand-lizard-o'",
-                onClick: () => { /*Add Function Here */ }                                                 
-            })
+    //Add a Button
+    buttons.push({
+        title: "<title of Button>",
+        hint: "<Hover hint of button>",
+        cssClass: "<Css defined class of button> Example: 'add-note-button' ",
+        icon: "<Icon to use with button> Example:  'fa-hand-lizard-o'",
+        onClick: () => { /*Add Function Here */ }                                                 
+    })
 
-            return buttons;
-        }
+    return buttons;
+}
 ```
-### For Dialog.ts
+### For Dialog.ts:
 ```
 protected getToolbarButtons(): Serenity.ToolButton[] {
-            let buttons = super.getToolbarButtons();
+    let buttons = super.getToolbarButtons();
 
-            //Remove Button
-            buttons.splice(Q.indexOf(buttons, x => x.cssClass == "<Class of Button to remove> Example: 'save-and-close-button'"), 1);
+    //Remove Button
+    buttons.splice(Q.indexOf(buttons, x => x.cssClass == "<Class of Button to remove> Example: 'save-and-close-button'"), 1);
 
-            //Add a Button
-            buttons.push({
-                title: "<title of Button>",
-                hint: "<Hover hint of button>",
-                cssClass: "<Css defined class of button> Example: 'add-note-button' ",
-                icon: "<Icon to use with button> Example:  'fa-hand-lizard-o'",
-                onClick: () => { /*Add Function Here */ }
-            })
-            return buttons;
-        }           
+     //Add a Button
+     buttons.push({
+        title: "<title of Button>",
+        hint: "<Hover hint of button>",
+        cssClass: "<Css defined class of button> Example: 'add-note-button' ",
+        icon: "<Icon to use with button> Example:  'fa-hand-lizard-o'",
+        onClick: () => { /*Add Function Here */ }
+    })
+    return buttons;
+}           
 ```
 ***
 
@@ -90,51 +90,52 @@ Examples:
 * Q.getLookup() - Gets the Lookup for a given key. 
 * Q.notifyWarning() [or Success/Info/Error] - Creates Toast notification alert. 
 
-
-
 ***
 ## Adding Active Delete (Delete/Undelete) to a Grid
 
 Being able to add active delete/undelete is simple. Add an "IsActve" Int16 field to the table you wish to use active delete on and then do the following:
 
-### on Row.Cs 
+### On Row.cs add
 
 ```
-    [ConnectionKey("Default"), TableName("[tbl].[xyz]"), DisplayName("Entries"), InstanceName("Entry"), TwoLevelCached]
-    [ReadPermission("Administration:General"), ModifyPermission("Administration:General")]
-    public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDeletedRow //<---
+[ConnectionKey("Default"), TableName("[tbl].[xyz]"), DisplayName("Entries"), InstanceName("Entry"), TwoLevelCached]
+[ReadPermission("Administration:General"), ModifyPermission("Administration:General")]
+public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDeletedRow //<---
+{
+    //...
+    [NotNull, Insertable(false), Updatable(true)]
+    public Int16? IsActive //<---
     {
-        //...
-        [NotNull, Insertable(false), Updatable(true)]
-        public Int16? IsActive //<---
-        {
-            get { return Fields.IsActive[this]; }
-            set { Fields.IsActive[this] = value; }
-        }
-
-        Int16Field IIsActiveRow.IsActiveField //<---
-        {
-            get { return Fields.IsActive; }
-        }        
-        //...
+        get { return Fields.IsActive[this]; }
+        set { Fields.IsActive[this] = value; }
     }
+
+    Int16Field IIsActiveRow.IsActiveField //<---
+    {
+        get { return Fields.IsActive; }
+    }        
+    //...
+}
 ```
+
 ### On Repository.cs add
 ```
-        public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
-        {
-            return new MyUndeleteHandler().Process(uow, request);
-        }
-        private class MyUndeleteHandler : UndeleteRequestHandler<MyRow> { }
+public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
+{
+    return new MyUndeleteHandler().Process(uow, request);
+}
+private class MyUndeleteHandler : UndeleteRequestHandler<MyRow> { }
 ```
+
 ### On Endpoint.cs add
 ```
-        [HttpPost, AuthorizeDelete(typeof(MyRow))]
-        public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
-        {
-            return new MyRepository().Undelete(uow, request);
-        }
+[HttpPost, AuthorizeDelete(typeof(MyRow))]
+public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
+{
+    return new MyRepository().Undelete(uow, request);
+}
 ```
+
 ### On Grid.ts add
 ```
 namespace FMCorpIntranet.Default {
