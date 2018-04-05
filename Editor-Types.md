@@ -5,6 +5,9 @@ A list of all editor types found in the Serenity Platform. If you know of any ed
 * [DateTimeEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#datetimeeditor)
 * [TextAreaEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#textareaeditior)
 * [HtmlContentEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#HtmlContentEditor)
+* [EmailEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#emaileditor)
+* [PasswordEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#passwordeditor)
+* [DateYearEditor](https://github.com/volkanceylan/Serenity/wiki/Editor-Types#dateyeareditor)
 
 ## DateTimeEditor
 ### Description
@@ -25,7 +28,7 @@ public class OrderForm
    public DateTime OrderDate { get; set; }
 ```
 
-Use DefaultValue("now") to set the current date time when add new record.
+Use `DefaultValue("now")` to set the current date time when add new record.
 
 ```cs
 [BasedOnRow(typeof(Entities.OrderRow))]
@@ -100,9 +103,9 @@ public class TextAreaEditorAttribute : CustomEditorAttribute
 
 ## HtmlContentEditor
 ### Description
-This editor is used to create a WYSIWYG  in which content (text and graphics) onscreen during editing appears in a form closely corresponding to its appearance when printed or displayed as a finished product.
+This editor is used to create a WYSIWYG in which content (text and graphics) onscreen during editing appears in a form closely corresponding to its appearance when printed or displayed as a finished product.
 
-![HTML content editor](https://kmxt9q.by3302.livefilestore.com/y3mlsJrdgbbJ9h17X01qgRpv3TLCsJzpp0CbXiVU8MaGd8GSvpUY3vwApV6x3TDfG4XLqLB_GvchAzjue4pxUWJgfILRDjMsyODqyFhprAxXpNntZGirKyfE7cq9jRA2eUDZ2c3lE0W51iqq0SjSGJ1zjtnl0dKAbVhnrRsk3z_2-c?width=828&height=273&cropmode=none)
+![HTML content editor](https://cossey.gitbooks.io/serenity/content/assets/htmlcontent.png)
 
 ### Implementation
 ```cs
@@ -126,3 +129,83 @@ public class OrderForm
 
 * **Rows** The parameter sets the height, in rows, of the HTML editor control
 * **Cols** {To-Do}
+
+## EmailEditor
+### Description
+
+![EmailEditor](https://cossey.gitbooks.io/serenity/content/assets/email.png)
+
+The email editor consists of two texts boxes divided by an at (@) symbol. The second box is the domain part of the email address.
+
+### Implementation
+```cs
+[BasedOnRow(typeof(Entities.ExampleRow))]
+public class ExampleForm
+{
+    [EmailEditor()]
+    public String Email { get; set; }
+}
+```
+### Parameters
+| Option | Type | Description |
+| :--- | :--- | :--- |
+| Domain | string | Sets the default value of the domain portion of the email address \(second box\). |
+| ReadOnlyDomain | bool | Makes the domain portion of the email read only. |
+
+### Examples
+**Make an email editor accept only a particular email domain**
+![](https://cossey.gitbooks.io/serenity/content/assets/emaileditorlocked.png)
+
+```csharp
+[FormScript("ExampleForm")]
+[BasedOnRow(typeof(Entities.ExampleRow))]
+public class ExampleForm
+{
+    [EmailEditor(Domain = "lockeddomain.com", ReadOnlyDomain = true)]
+    public String Email { get; set; }
+}
+```
+
+## PasswordEditor
+### Description
+The password editor allows for text to be entered but masked in the form.
+
+![PasswordEditor](https://cossey.gitbooks.io/serenity/content/assets/passwordeditor.png)
+
+### Implementation
+```csharp
+[BasedOnRow(typeof(Entities.ExampleRow))]
+public class ExampleForm
+{
+    [PasswordEditor]
+    public String Password{ get; set; }
+}
+```
+
+### Parameters
+None
+
+## DateYearEditor
+### Description
+The year editor allows you to select a year from a drop down list.
+
+![DateYearEditor](https://cossey.gitbooks.io/serenity/content/assets/yeareditor.png)
+
+### Implementation
+```csharp
+[BasedOnRow(typeof(Entities.ExampleRow))]
+public class ExampleForm
+{
+    [DateYearEditor( MinYear = "2010", MaxYear = "2030")]
+    public String Year { get; set; }
+}
+
+```
+
+> You must specify the starting `MinYear` and ending `MaxYear` range otherwise the drop down will be empty.
+
+### Parameters
+| Option | Type | Description |
+| :--- | :--- | :--- |
+| MinYear | String | The minimum year to display in the editor. |
+| MaxYear | String | The maximum year to display in the editor. |
