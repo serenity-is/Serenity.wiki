@@ -1,4 +1,10 @@
 Hi, everyone. So, as Serenity relies on the SlickGrid to show your Data, I thought of putting all formatters here.
+* [Currency Formatter](/SlickGrid-Formatters#1-currency-formatter---thanks-to-simeondd-see-issue-1077)
+* [TextArea Formatter](/SlickGrid-Formatters#2-textarea-new-lines-formatter---see-issue-1229)
+* [Generic Styling](/SlickGrid-Formatters#3-generic-use-for-styling)
+* [Percentage Formatter](/SlickGrid-Formatters#4-percentage-formatter---thanks-to-stewartcossey)
+
+***
 
 ## 1) Currency Formatter - Thanks to [SimeonDD](https://github.com/SimeonDD) See Issue [#1077](https://github.com/volkanceylan/Serenity/issues/1077)
 ````
@@ -54,7 +60,7 @@ public Decimal Q2Budget { get; set; }
 public Decimal Q3Budget { get; set; }
 ````
 
-## 2) TextArea new lines Formatter - See issue [#1229](https://github.com/volkanceylan/Serenity/issues/1229)
+## 2) TextArea new lines Formatter - See issue [#1229]
 It's just to replicate new lines entered in TextArea Field to the column on Grid and reproduce it to the exported PDF
 
 ````
@@ -136,5 +142,56 @@ public Int16 UnitsInStock { get; set; }
 public Int16 UnitsOnOrder { get; set; }
 ````
 
+## 4) Percentage Formatter - Thanks to [StewartCossey](https://github.com/cossey)
+If you have fractional values in your databases that are used as percentages then this formatter will convert them - ie: the column value `0.1520` would be converted to the output `15.20%`.
+
+```cs
+namespace yourNamespace {
+
+    /**
+     * Format a Grid Column as a percentage.
+     */
+    @Serenity.Decorators.registerFormatter()
+    export class PercentageFormatter implements Slick.Formatter {
+
+        @Serenity.Decorators.option()
+        public cultureName: string;
+
+        @Serenity.Decorators.option()
+        public decimalPlaces: number;
+
+        format(ctx: Slick.FormatterContext) {
+
+            if (!Q.isValue(ctx.value)) {
+                ctx.value = 0;
+            }
+
+            this.cultureName = Q.coalesce(this.cultureName, 'en-NZ');
+            this.decimalPlaces = Q.coalesce(this.decimalPlaces, 2);
+
+            var formatter = new Intl.NumberFormat(this.cultureName, {
+                style: 'percent',
+                minimumFractionDigits: this.decimalPlaces,
+            });
+
+            //use the above formatter to return the reformatted value
+            var percentValue = formatter.format(Number(ctx.value));
+            return percentValue;
+        }
 
 
+
+    }
+}
+```
+There are two options for this formatter, the culture formatting for the percentage (default en-NZ) and the percentage decimal places (default 2).
+
+Usage
+```cs
+    [BasedOnRow(typeof(Entities.ProductExampleRow))]
+    public class ProductExampleColumns
+    {
+        [PercentageFormatter(DecimalPlaces = 3)]
+        public Decimal Discount { get; set; }
+    }
+```
