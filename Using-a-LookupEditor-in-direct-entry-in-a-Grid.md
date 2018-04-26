@@ -44,7 +44,7 @@ constructor(container: JQuery) {
    ...
    // interception of the onRender event
    this.slickGrid.onRender.subscribe(() => {
-      // call of the function that will bind the editors with the fields of the html page
+      // call of the function that will bind the editors with the fields (&lt;input&gt;) of the html page
       this.liaisonEditeurs();
    }
 }
@@ -84,7 +84,7 @@ protected getColumns() {
    // adding the field when producing the html code that will be later replaced when creating the editor (xxx.format)
    var loCtcTelIdf = Q.first(laColonnes, x => x.field === fld.CtctelIdfFkIdf);
    loCtcTelIdf.referenceFields = [fld.CtctelIdfFk];
-   loCtcTelIdf.format = ctx => { return '<input type="hidden" id="CtcTelIdf' + ctx.row + '" title="Indicatif" />'; };
+   loCtcTelIdf.format = ctx => { return '&lt;input type="hidden" id="CtcTelIdf' + ctx.row + '" title="Indicatif" /&gt;'; };
 
    return laColonnes;
 }
