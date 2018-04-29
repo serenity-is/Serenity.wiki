@@ -125,4 +125,8 @@ namespace MyProject.MyModule {
 
 I think on the same way you can use a DateEditor or DateTimeEditor...
 
-To see an example of the result in a dialog, see [issue #3508](https://github.com/volkanceylan/Serenity/issues/3508)
+Here is an example of the final result in a grid :
+
+![Example of grid in direct entry with LookupEditor](https://user-images.githubusercontent.com/17436539/39249143-4086c73c-489e-11e8-82a1-0bf74ac74df8.png)
+
+This Wiki page was created from [issue #3508](https://github.com/volkanceylan/Serenity/issues/3508)
