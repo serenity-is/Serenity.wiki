@@ -81,12 +81,13 @@ protected myFormatResult(item: Serenity.Select2Item) {
 
 After that, you have to transform T4 and get the LKCodeDescrAttribute.
 
-To facilitate your use I than create another attribute in LookupCodeDescrAttribute that extend LKCodeDescrAttribute
+To facilitate your use I than extended attribute (that is a partial class) with LKCodeDescrAttribute in a separated file
 
-```ts
-    public class LookupCodeDescrAttribute : LKCodeDescrAttribute
+```cs
+    public partial class LKCodeDescrAttribute : LKCodeDescrAttribute
     {
-        public LookupCodeDescrAttribute(Type lookupType, String codeFieldName, String descriptionFieldName)
+        public LKCodeDescrAttribute(Type lookupType, String codeFieldName, String descriptionFieldName)
+            : base(Key)
         {
             if (lookupType == null)
                 throw new ArgumentNullException("lookupType");
@@ -111,7 +112,7 @@ To facilitate your use I than create another attribute in LookupCodeDescrAttribu
 Then use in Row or Form
 
 ```cs
-    [LookupCodeDescr(typeof(Modules.YourLookup), "MyCodeField", "MyDescrField")]
+    [LKCodeDescr(typeof(Modules.YourLookup), "MyCodeField", "MyDescrField")]
 ```	
 
 Result
