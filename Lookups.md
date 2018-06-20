@@ -10,3 +10,5 @@ A lookup table is intended as a table that acts as a list of element that you ca
 
 * RowLookupScript<TRow> 
  * [Customize RowLookupScript](Customize-RowLookupScript)
+
+[TODO: Code description lookups](https://github.com/volkanceylan/Serenity/wiki/How-to-Create-Lookup-Editor-for-code-description-tables)
