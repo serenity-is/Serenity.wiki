@@ -199,12 +199,22 @@ declare namespace Slick {
 
 ```ts
 protected createSlickGrid(): Slick.Grid {
-            let grid = super.createSlickGrid();
-            let autoSize = new Slick.AutoColumnSize(true); // *** If you want to make it autoresize when grid is loaded, use: new Slick.AutoColumnSize(true);
-            grid.registerPlugin(autoSize);
+    let grid = super.createSlickGrid();
+    let autoSize = new Slick.AutoColumnSize(true); // *** If you want to make it autoresize when grid is loaded, use: new Slick.AutoColumnSize(true);
+    grid.registerPlugin(autoSize);
 
-            return grid;
-        }
+    return grid;
+}
+
+/**
+ * Resizes the columns after changes are made to the grid (ex. Column Picker)
+ */
+protected markupReady() {
+    super.markupReady();
+    if (this.autoSize != null) {
+        this.autoSize.resizeAllColumns();
+    }
+}
 ```
 4. Go to Views/Shared/_LayoutHead.cshtml and add the following 
 `
