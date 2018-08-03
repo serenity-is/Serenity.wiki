@@ -31,10 +31,11 @@ When creating a tutorial or how-to, kindly include as many of the following info
 
 # How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)](%5BSecurity%5D-Preventing-CSRF-attacks-(Implementing-AntiForgery))
+* [One application with different database per customer](https://github.com/volkanceylan/Serenity/wiki/One-application-with-different-database-per-customer)
 * Excel
     * [Adding Excel Export](Adding-Excel-Export)
     * [Add Excel Import column mapping & import field type handling](Excel-Import-Extended---Column-Mapping-and-Import-Value-Type-Handling)
-* [Audit Log for Insert, Update and Delete using Single Table](Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
+* [Audit Log for Insert, Update and Delete using Single Table](https://github.com/volkanceylan/Serenity/wiki/Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
 * [Group notifications with SignalR (by marcobisio)](Group-notifications-with-SignalR-(by-marcobisio))
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
