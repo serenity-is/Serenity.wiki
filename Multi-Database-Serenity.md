@@ -192,4 +192,4 @@ public partial class AccountController : Controller
 
 I've got a more improved scenario of this behaviour but in general it's like this:
 
-[![](http://img.youtube.com/vi/QI_hJbPLvdU/0.jpg)](http://www.youtube.com/watch?v=QI_hJbPLvdU "")
+[![](https://i.ytimg.com/vi/LsXTMb1H0qU/hqdefault.jpg)](https://youtu.be/LsXTMb1H0qU "")
