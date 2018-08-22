@@ -115,6 +115,13 @@ public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDelet
         get { return Fields.IsActive; }
     }        
     //...
+
+    public class RowFields : RowFieldsBase
+    {
+        //...
+        public Int16Field IsActive; //<---
+        //...
+    }
 }
 ```
 
