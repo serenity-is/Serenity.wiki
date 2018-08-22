@@ -93,7 +93,7 @@ Examples:
 ***
 ## Adding Active Delete (Delete/Undelete) to a Grid
 
-Being able to add active delete/undelete is simple. Add an "IsActve" Int16 field to the table you wish to use active delete on and then do the following:
+Being able to add active delete/undelete is simple. Add an "IsActive" Int16 field to the table you wish to use active delete on and then do the following:
 
 ### On Row.cs add
 
