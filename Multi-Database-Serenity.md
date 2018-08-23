@@ -1,4 +1,5 @@
-I've successfully done the multi-database change at logon screen:
+Sample of multi-database Serenity with change at logon screen:
+
 ![image](https://user-images.githubusercontent.com/10889019/44303346-8b929100-a336-11e8-92d5-0e9369ed6480.png)
 
 Using the following changes: 
