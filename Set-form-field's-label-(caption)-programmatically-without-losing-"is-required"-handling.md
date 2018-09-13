@@ -1,6 +1,6 @@
-Inspired by issue #941,
+Inspired by issue [#941](https://github.com/volkanceylan/Serenity/issues/941),
 
-I thought to generalize and fully automate this issue.
+I thought to generalize and fully automate this issue (this is to use within xyzDialog.ts).
 
 Here the code snippet for this:
 
