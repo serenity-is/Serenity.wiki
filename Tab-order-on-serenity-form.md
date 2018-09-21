@@ -15,3 +15,7 @@ private setTabIndexSelect2(element: JQuery, tabIndex: number) {
 }
 ```
 
+---
+Original issue:
+https://github.com/volkanceylan/Serenity/issues/3935
+
