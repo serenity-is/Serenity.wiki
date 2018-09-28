@@ -2,7 +2,7 @@
 
 Not full sized:
 ![gridfullsize-notfull](https://user-images.githubusercontent.com/2699447/46216108-637f5000-c32e-11e8-8ac4-fabc4b9702aa.png)
-
+-----
 
 Full-sized:
 ![gridfullsize-full](https://user-images.githubusercontent.com/2699447/46216368-ef917780-c32e-11e8-80c3-c7e8436f8a51.png)
