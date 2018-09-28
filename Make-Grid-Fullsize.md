@@ -1,4 +1,15 @@
-Credits for the hard work to this Wiki article goes to zKarp and this Issue xxx.
+**What you get:**
+
+Not full sized:
+![gridfullsize-notfull](https://user-images.githubusercontent.com/2699447/46216108-637f5000-c32e-11e8-8ac4-fabc4b9702aa.png)
+
+
+Full-sized:
+![gridfullsize-full](https://user-images.githubusercontent.com/2699447/46216368-ef917780-c32e-11e8-80c3-c7e8436f8a51.png)
+
+-----
+
+Credits for the hard work to this Wiki article goes to zKarp and this Issue https://github.com/volkanceylan/Serenity/issues/3391.
 
 Based on the version of zKarp, I have made a more Serenity Framework integrated version.
 
