@@ -36,7 +36,6 @@ For this, do the following:
 ```ts
 namespace <yourProject>.GridHelper {
     export function EnableFullSizeGrid() {
-        Q.initFullHeightGridPage($('#GridDiv'));
         $('#GridDiv .grid-title .title-text').append('<a href="#" id="panel-fullscreen" class="pull-right" role="button" title="Toggle fullscreen"><i class="glyphicon glyphicon-resize-full"></i></a>');
         $('#panel-fullscreen').click(function (e) {
             $('#GridDiv').toggleClass('fullscreen');
@@ -45,17 +44,9 @@ namespace <yourProject>.GridHelper {
     }
 }
 ```
-**(4) In the Modules where you want this feature to be added within the grid, do the following two steps:**
-
-**(4a) Within xyzGrid.ts, insert the following:**
+**(4) Within xyzGrid.ts, insert the following:**
 ```ts
     // *** Enable Full size grid resize ***
     <yourProject>.GridHelper.EnableFullSizeGrid();
 ```
-
-**(4b) Within xyzIndex.cshtml, remove the following line:**
-```js
-    Q.initFullHeightGridPage($('#GridDiv'));
-```
-
 With that, you can enable this feature on any grid you want and you don't have to write the full javascript code every time.
