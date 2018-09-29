@@ -2,6 +2,7 @@
 Within the basic building blocks series over time I will add all the little things which someone who just starts with Serenity Framework would have to spend a lot of time figuring it out him/herself.
 
 **What you get with this article:**
+
 You can insert at any sequential (vertical) position within your dialog any HTML you want.
 1. Either fully statically defined within xyzForm.cs
 2. Coming from the language translation files (e.g. site.texts.invariant.json)
