@@ -3,12 +3,12 @@ Within the basic building blocks series over time I will add all the little thin
 
 **What you get with this article:**
 
-From Client-Side, you can fetch a value out of a record of a table (different from the current entity) from the Database on the Server-Side.
+From Client-Side, you can request a value out of a record of a table (different from the current entity) from the Database on the Server-Side and transport it from server-side to client-side.
 
 ----------
 
 **Note:**
-But this can be used to transport any data from client-side to server-side and back
+this principle can be used to transport any data from client-side to server-side and retrieve an answer back to client-side
 
 ----------
 
@@ -79,8 +79,8 @@ GO
 
 **(6)** Modify your new GenericEndpoint.cs
 
-1. Remove all endpoints like Create, Update, delete, etc
-2. Change the endpoint type from ServiceEndpoint to Controller like this:
+1. **Remove** all endpoints like **Create, Update, delete**, etc
+2. **Change** the endpoint type **from ServiceEndpoint to Controller** like this:
 
 before:
 ```cs
@@ -90,9 +90,9 @@ after:
 ```cs
     public class GenericController : Controller
 ```
-Hint: This gives us a standard asp.net MVC controller which we can access with standard jQuery Ajax.
+**Hint:** This gives us a standard asp.net MVC controller which we can access with standard jQuery Ajax.
 
-Add the following endpoint within GenericEndpoint.cs:
+Add the following endpoint within **GenericEndpoint.cs**:
 ```cs
         [HttpPost]
         public ActionResult GetSettingValue(string SettingName)
@@ -102,11 +102,11 @@ Add the following endpoint within GenericEndpoint.cs:
             return Json(new { result = output }, JsonRequestBehavior.AllowGet);
         }
 ```
-Hint: There will be an error, showing that ManageSettings does not exist. That's correct for the moment as we will add this funtionality in a moment.
+**Hint:** There will be an error, showing that ManageSettings does not exist. That's correct for now as we will add this funtionality in a moment.
 
 **(7)** Create the ManageSettings class like this:
 
-1. Under /Common/Helpers/ create a new class file calles ManageSettings.cs with following content:
+1. Under /Common/Helpers/ create a new class file calles **ManageSettings.cs** with following content:
 ```cs
 using Serenity.Data;
 using System.Data;
@@ -140,12 +140,80 @@ namespace <your project>.Modules.Common.Helpers
 
 }
 ```
+**(8)** Create a client-side helper function which we can use anytime we want to retrieve a specific setting from the server-side.
+
+For this, do this:
+
+1. Under /Common/Helpers/ create a new Typescript file, called Settinghelper.ts with the following content:
+```ts
+namespace <your project>.SettingHelper {
+
+    export function GetsettingValue(SettingName: string) {
+
+        let myresult = "";
+        let ServiceEndpoint = "/services/" + <your Project>.Common.GenericService.baseUrl + "/GetSettingValue";
+
+        $.ajax({
+            type: "post",
+            dataType: "json",
+            async: false,
+            url: ServiceEndpoint,
+            data: { 'SettingName': SettingName } ,
+            success: function (response) {
+
+                if (response instanceof Object) {
+                    var json = response;
+                }
+                else {
+                    var json = $.parseJSON(response);
+                }
+
+                var output = json['result'];
+                myresult = output;
 
 
+            }.bind(this),
+            error: function (jqxhr, textStatus, error) {
+                var err = textStatus + ", " + error;
+                alert("Error! " + err);
+            }
 
+        });
 
+        return myresult;
+   
+    }
 
+}
+```
 
+**(9)** Call the Helper function within a button's click event from within xyzDialog.ts
 
+To retrieve the value of our setting "TestSetting1" on the client-side at the click of a button from within xyzDialog, add the following code to your xyzDialog.ts:
+```ts
+protected getToolbarButtons() {
+            var buttons = super.getToolbarButtons();
+			
+			// *** Create DemoFetch Button ***
+            buttons.push(
+                {
+                    title: "Setting Fetcher",
+                    cssClass: 'settingFetcher-button',
+                    onClick: () => {
 
-... TO BE CONTINUED shortly ...
+						let MySetting = "TestSetting1";
+                        let MySettingValue = SettingHelper.GetsettingValue(MySetting);
+                        
+                        Q.notifySuccess(MySetting + " has value of: " + MySettingValue);
+                    },
+                });
+				
+}
+```
+
+**Conclusion:** With this you can send a value (SettingName) from client-side to server-side and send a value from server-side back to client-side.
+
+-----------
+**Please note:** We didn't use Genericrepository.cs as for our demo this would be overkill. But if you have bigger actions on the server side to retrieve your data which you want to send back t othe client-side, consider to put them within GenericRepository.cs and call them from within GenericEndpoint.cs
+
+-----------
