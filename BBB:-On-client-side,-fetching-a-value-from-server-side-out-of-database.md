@@ -92,6 +92,54 @@ after:
 ```
 Hint: This gives us a standard asp.net MVC controller which we can access with standard jQuery Ajax.
 
+Add the following endpoint within GenericEndpoint.cs:
+```cs
+        [HttpPost]
+        public ActionResult GetSettingValue(string SettingName)
+        {
+            //String output = (ManageSettings.GetSettingValue(SettingName)).Replace(@"\","/");
+            String output = ManageSettings.GetSettingValue(SettingName);
+            return Json(new { result = output }, JsonRequestBehavior.AllowGet);
+        }
+```
+Hint: There will be an error, showing that ManageSettings does not exist. That's correct for the moment as we will add this funtionality in a moment.
+
+**(7)** Create the ManageSettings class like this:
+
+1. Under /Common/Helpers/ create a new class file calles ManageSettings.cs with following content:
+```cs
+using Serenity.Data;
+using System.Data;
+using System.Linq;
+
+using mySettingsRow = <your project>.<your Module>.Entities.SettingsRow;
+
+
+namespace <your project>.Modules.Common.Helpers
+{
+    public class ManageSettings
+    {
+     
+        public static string GetSettingValue(string SettingName)
+        {
+            var connection = SqlConnections.NewFor<mySettingsRow>();
+
+            var row = new mySettingsRow();
+            if (new SqlQuery().From(row)
+                .Select(mySettingsRow.Fields.SettingName, mySettingsRow.Fields.SettingValue)
+                .Where(mySettingsRow.Fields.SettingName == SettingName)
+                .GetSingle(connection))
+            {
+                return row.SettingValue;
+            }
+
+            return null;
+        }
+
+    }
+
+}
+```
 
 
 
