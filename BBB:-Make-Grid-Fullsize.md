@@ -1,4 +1,7 @@
-**What you get:**
+**Basic Building Blocks Series:**
+Within the basic building blocks series over time I will add all the little things which someone who just starts with Serenity Framework would have to spend a lot of time figuring it out him/herself.
+
+**What you get with this article:**
 
 Not full sized:
 ![gridfullsize-notfull](https://user-images.githubusercontent.com/2699447/46216108-637f5000-c32e-11e8-8ac4-fabc4b9702aa.png)
