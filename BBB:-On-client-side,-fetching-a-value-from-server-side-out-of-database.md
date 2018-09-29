@@ -14,7 +14,7 @@ But this can be used to transport any data from client-side to server-side and b
 
 For our example, we will have a settings table where we store application-wide settings of which we want to fetch a specific setting from the client-side.
 
-(1) Create the settings table on your SQL backend. I use a Microsoft SQL 2016 Backend here.
+**(1)** Create the settings table on your SQL backend. I use a Microsoft SQL 2016 Backend here.
 ```SQL
 USE [<yourDB>]
 GO
@@ -38,13 +38,13 @@ CREATE TABLE [dbo].[Settings](
 ) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 GO
 ```
-(2) Import the settings table with **sergen**.
+**(2)** Import the settings table with **sergen**.
 
-(3) Add a new setting with the following data:
+**(3)** Add a new setting with the following data:
 * SettingName = TestSetting1
 * SettingValue = MySettingValue
 
-(4) Create a temporary fake table called Generic which has an ID and a name field (we only use this to auto-create an additional endpoint and let sergen do the heavy work for us):
+**(4)** Create a temporary fake table called Generic which has an ID and a name field (we only use this to auto-create an additional endpoint and let sergen do the heavy work for us):
 
 ```sql
 USE [<yourDB>]
@@ -68,7 +68,7 @@ CREATE TABLE [dbo].[Generic](
 GO
 ```
 
-(5) Use sergen to create a new module. Put it under "Common" like this:
+**(5)** Use sergen to create a new module. Put it under "Common" like this:
 
 ![sergen](https://user-images.githubusercontent.com/2699447/46244747-09849600-c3d3-11e8-9bca-3a5313fd3c10.png)
 
@@ -76,5 +76,28 @@ GO
 **Hint:** With older (e.g. V2.9.x) sergen versions, you had the possibility to only generate certain files. In our case, we only need xyzEndpoint.cs and xyzRepository.cs. If your sergen does not anymore provide the option to select which files are generated, please delete the unneccessary files by hand from your project.
 
 ------------
+
+**(6)** Modify your new GenericEndpoint.cs
+
+1. Remove all endpoints like Create, Update, delete, etc
+2. Change the endpoint type from ServiceEndpoint to Controller like this:
+
+before:
+```cs
+    public class GenericController : ServiceEndpoint
+```
+after:
+```cs
+    public class GenericController : Controller
+```
+Hint: This gives us a standard asp.net MVC controller which we can access with standard jQuery Ajax.
+
+
+
+
+
+
+
+
 
 ... TO BE CONTINUED shortly ...
