@@ -9,7 +9,9 @@ Like this:
 
 ![clean-loginpanel](https://user-images.githubusercontent.com/2699447/46357895-5c6d8000-c655-11e8-8c9b-9aa160ea0c31.png)
 
-To remove the changing backgrounds, open /Modules/Membership/Account/**AccountLogin.cshtml** and remove the codeblock below (this is from SF 3.7.7.0). 
+To remove the changing backgrounds, open /Modules/Membership/Account/**AccountLogin.cshtml** and remove the codeblock below.
+
+In SF Version 3.7.7.0 this looks like this: 
 
 ```js
             $('body').vegas({
