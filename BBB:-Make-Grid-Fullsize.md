@@ -52,4 +52,15 @@ namespace <yourProject>.GridHelper {
     // *** Enable Full size grid resize ***
     <yourProject>.GridHelper.EnableFullSizeGrid();
 ```
+
+In order to make sure that your dialogs will be displayed in front of the full sized grid, you have to add a Z-Index greater than 9999 to your dialogs - like this (you do that in your site.less file or in the *.less file where you have moved the css for your dialogs):
+
+```css
+.s-TACMasterLayouts-TacMasterLayoutsDialog {
+    > .size { width: 1200px; }
+    .caption { width: 300px; }
+    z-index: 10000;
+}
+```
+
 With that, you can enable this feature on any grid you want and you don't have to write the full javascript code every time.
