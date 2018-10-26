@@ -40,6 +40,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
 * [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
 * [Optimistic locking support for MS SQL Server by hannesb](Optimistic-locking-support-for-MS-SQL-Server-by-hannesb)
+* [Header and Footer in wkhtmltopdf reports](https://github.com/volkanceylan/Serenity/wiki/How-to-add-Header-and-Footer-in-WKHTMLTOPDF-report)
 * SlickGrid
     * [SlickGrid Column Picker (by marcobisio)](SlickGrid-Column-Picker-(by-marcobisio))
     * [SlickGrid AutoColumn resize](Slickgrid-AutoColumn-resize)
