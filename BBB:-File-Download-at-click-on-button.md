@@ -1,3 +1,8 @@
+**Basic Building Blocks Series:**
+Within the basic building blocks series over time I will add all the little things which someone who just starts with Serenity Framework would have to spend a lot of time figuring it out him/herself.
+
+**What you get with this article:**
+
 This code shows how you can provide the user of your Serenity app with a download button and actually serve the user a binary blob from the database as a downloadable file.
 
 First, lets look at the database side:
