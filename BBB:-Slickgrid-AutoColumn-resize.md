@@ -1,6 +1,11 @@
-# How to make the grid's columns autoresize to the width of the largest Content.
+**Basic Building Blocks Series:**
+Within the basic building blocks series over time I will add all the little things which someone who just starts with Serenity Framework would have to spend a lot of time figuring it out him/herself.
 
-1. Create new slickgrid plugin file called **slick.autocolumnsize.js** and place it under: \Scripts\SlickGrid\plugins\
+**What you get with this article:**
+###  How to make the grid's columns autoresize to the width of the largest Content.
+
+
+**(1)** Create new slickgrid plugin file called **slick.autocolumnsize.js** and place it under: \Scripts\SlickGrid\plugins\
 
 ```ts
 (function($) {
@@ -186,7 +191,7 @@
 }(jQuery));
 ```
 
-2. Create a new Folder called **SlickGrid** under \Scripts\typings\
+**(2)** Create a new Folder called **SlickGrid** under \Scripts\typings\
 Then create the file slick.autocolumnsize.d.ts under above path with the following content:
 
 ```ts
@@ -195,28 +200,29 @@ declare namespace Slick {
 }
 ```
 
-3. In your xyzGrid.ts (of the grid which you want to have the autocolumnresize feature), add the following:
+**(3)** In your xyzGrid.ts (of the grid which you want to have the autocolumnresize feature), add the following:
 
 ```ts
-protected createSlickGrid(): Slick.Grid {
-    let grid = super.createSlickGrid();
-    let autoSize = new Slick.AutoColumnSize(true); // *** If you want to make it autoresize when grid is loaded, use: new Slick.AutoColumnSize(true);
-    grid.registerPlugin(autoSize);
+        private autoSize;
 
-    return grid;
-}
+        protected createSlickGrid(): Slick.Grid {
+            let grid = super.createSlickGrid();
+            this.autoSize = new Slick.AutoColumnSize(true); // *** If you want to make it autoresize when grid is loaded, use: new Slick.AutoColumnSize(true);
+            grid.registerPlugin(this.autoSize);
 
-/**
- * Resizes the columns after changes are made to the grid (ex. Column Picker)
- */
-protected markupReady() {
-    super.markupReady();
-    if (this.autoSize != null) {
-        this.autoSize.resizeAllColumns();
-    }
-}
+            return grid;
+        }
+
+        // *** Resizes the columns after changes are made to the grid (ex. Column Picker) *
+        protected markupReady() {
+            super.markupReady();
+            if (this.autoSize != null) {
+                this.autoSize.resizeAllColumns();
+            }
+        }
 ```
-4. Go to Views/Shared/_LayoutHead.cshtml and add the following 
+
+**(4)** Go to Views/Shared/_LayoutHead.cshtml and add the following 
 `
 @Html.Script("~/Scripts/SlickGrid/Plugins/slick.autocolumnsize.js")
 `
@@ -224,6 +230,4 @@ protected markupReady() {
 
 **Credits:** Please note that the original Slickgrid plugin for autocolumnResize is from here: https://github.com/naresh-n/slickgrid-column-data-autosize. I just had to put in some workarrounds and fixes in order to make it work with current serenity Framework and typescript.
 
-Hope, this helps someone.
-
-John Ranger
+**Important:** There are other contributors which have made this nice plugin work again under current Serenity Framework. Thank you guys!
