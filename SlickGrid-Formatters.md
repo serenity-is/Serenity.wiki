@@ -1,8 +1,8 @@
 Hi, everyone. So, as Serenity relies on the SlickGrid to show your Data, I thought of putting all formatters here.
-* [Currency Formatter](wiki/SlickGrid-Formatters/SlickGrid-Formatters#1-currency-formatter---thanks-to-simeondd-see-issue-1077)
-* [TextArea Formatter](wiki/SlickGrid-Formatters/SlickGrid-Formatters#2-textarea-new-lines-formatter---see-issue-1229)
+* [Currency Formatter](SlickGrid-Formatters#1-currency-formatter---thanks-to-simeondd-see-issue-1077)
+* [TextArea Formatter](SlickGrid-Formatters#2-textarea-new-lines-formatter---see-issue-1229)
 * [Generic Styling](SlickGrid-Formatters#3-generic-use-for-styling)
-* [Percentage Formatter](wiki/SlickGrid-Formatters/SlickGrid-Formatters#4-percentage-formatter---thanks-to-stewartcossey)
+* [Percentage Formatter](SlickGrid-Formatters#4-percentage-formatter---thanks-to-stewartcossey)
 
 ***
 
