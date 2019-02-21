@@ -47,7 +47,7 @@ public Int32Field TenantIdField
 protected getPropertyItems() {
 	var items = super.getPropertyItems();
 	if (!Q.Authorization.hasPermission("Administration:Tenants"))
-		items = items.filter(x => x.name != Project.Administration.UserRow.Fields.TenantId);
+		items = items.filter(x => x.name != Project.Administration.ParentRow.Fields.TenantId);
 	return items;
 }
 ```
