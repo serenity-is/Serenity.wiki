@@ -1,4 +1,4 @@
-Splitted the cheat sheet into more specific parts.
+Splitted the cheat sheet of Wesley Huang into more specific parts for easier finding the topics.
 
 ***
 ## Add or Remove a Button
