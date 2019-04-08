@@ -58,22 +58,27 @@ Within the basic building blocks series over time I will add all the little thin
                 var elHeaders = $container.find(".slick-header-column");
                 var allColumns = grid.getColumns();
                 elHeaders.each(function (index, el) {
+
+                    // *** John Ranger 2019-04-08: Modified logic to skip row selection checkbox if there is one (as this crashed the initial autosize of the grid) ***
                     var columnDef = $(el).data('column');
-                    var headerWidth = getElementWidth(el);
                     var colIndex = grid.getColumnIndex(columnDef.id);
                     var column = allColumns[colIndex];
-                    var autoSizeWidth = Math.max(headerWidth, getMaxColumnTextWidth(columnDef, colIndex)) + 1;
 
-                    // *** John Ranger 2016-03-23: Remarked as this causes some problems with some columns ***
-                    //autoSizeWidth = Math.min(maxWidth, autoSizeWidth);
+                    if (allColumns[colIndex].headerCssClass != "select-all-header") {
+                        var headerWidth = getElementWidth(el);
+                        var autoSizeWidth = Math.max(headerWidth, getMaxColumnTextWidth(columnDef, colIndex)) + 1;
 
-                    column.width = autoSizeWidth;
+                        // *** John Ranger 2016-03-23: Remarked as this causes some problems with some columns ***
+                        //autoSizeWidth = Math.min(maxWidth, autoSizeWidth);
+
+                        column.width = autoSizeWidth;
+                    };
                 });
                 grid.setColumns(allColumns);
                 grid.onColumnsResized.notify();
             }   // *** John Ranger 2017-02-12 added in order to make this plugin work with current serenity version (2.9.4). Somehow it takes some time until all data is loaded in the grid - so we have to make sure that the data is there before we try to find out the max width of each column ***
             else {
-                setTimeout(resizeAllColumns, 50);
+                setTimeout(resizeAllColumns, 100);
             }
         }
 
