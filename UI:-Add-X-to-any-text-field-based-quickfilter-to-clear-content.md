@@ -90,6 +90,24 @@ $(document).on('input', '.clearable', function () {
             return filters;
         }
 ```
+
+If you instead want to add the X to all datetime quickfilter text fields, remove the above getQuickfilters code and add this to your xytGrid.ts:
+```ts
+protected markupReady() {
+            super.markupReady();
+
+            var qf = $(".quick-filters-bar").find(".s-DateTimeEditor.dateQ");
+
+            qf.addClass('clearable');
+            qf.attr('style', 'width: 100px');
+            qf.trigger("input");
+            qf.change(function () { qf.trigger("input"); });
+
+            var bla = 2;
+
+        }
+```
+
 ------------------
 **Credits:**
 The idea and most code freely borrowed from [this](https://stackoverflow.com/questions/6258521/clear-icon-inside-input-text) Stackoverflow article.
