@@ -7,6 +7,8 @@ One thing in Serenity Framework which I always missed (as a mouse-pushung admin 
 
 With this BBB, you can add the X functionality to any quick filter (and with a bit of additional work on your own you also can add this to any other input text field).
 
+![X](https://user-images.githubusercontent.com/2699447/56035846-98338180-5d2b-11e9-860e-15e105816f10.png)
+
 --------------
 
 First, under /Scripts/, create a new file called: additionalFunctions.js
