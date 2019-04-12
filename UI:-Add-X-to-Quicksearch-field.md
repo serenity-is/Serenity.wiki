@@ -1,0 +1,90 @@
+**Basic Building Blocks Series:**
+Within the basic building blocks series over time I will add all the little things which someone who just starts with Serenity Framework would have to spend a lot of time figuring it out him/herself.
+
+**What you get with this article:**
+
+One thing in Serenity Framework which I always missed (as a mouse-pushing admin guy :-)) was the ability to clear the QuickSearch text box with a mouseclick - instead of clicking into the text field, marking all text and then press the delete button. This is especially nice if you just filter around in the quick search box to see different results quickly.
+
+With this BBB, you can add the X functionality to any quick search box.
+
+![X](https://user-images.githubusercontent.com/2699447/56036864-3d4f5980-5d2e-11e9-9136-026f398849ba.png)
+
+--------------
+
+**(1)** under /Scripts/, create a new file called: additionalFunctions.js
+
+with the following content:
+
+```js
+/**
+ * Clearable text inputs
+ */
+function tog(v) { return v ? 'addClass' : 'removeClass'; }
+$(document).on('input', '.clearable', function () {
+    $(this)[tog(this.value)]('x');
+}).on('mousemove', '.x', function (e) {
+    $(this)[tog(this.offsetWidth - 18 < e.clientX - this.getBoundingClientRect().left)]('onX');
+}).on('touchstart click', '.onX', function (ev) {
+    ev.preventDefault();
+    $(this).removeClass('x onX').val('').change();
+});
+
+```
+----------------
+**(2)** add the following line in your /Views/Shared/_LayoutHead.cshtml (above the other @Html.Script(...) lines):
+
+```html
+@Html.Script("~/Scripts/additionalFunctions.js")
+```
+
+---------------
+
+**(3)** at the bottom of /Content/Serenity/Serenity.css, add the following content:
+```css
+/* Clearable text inputs */
+.clearable {
+    background: #fff url(../serenity/images/cross-script.png) no-repeat right -16px center;
+    border: 1px solid #999;
+    padding: 3px 18px 3px 4px; /* Use the same right padding (18) in jQ! */
+    border-radius: 3px;
+    transition: background 0.4s;
+}
+
+    .clearable.x {
+        background-position: right 5px center;
+    }
+    /* (jQ) Show icon */
+    .clearable.onX {
+        cursor: pointer;
+    }
+    /* (jQ) hover cursor style */
+    .clearable::-ms-clear {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+/* Remove IE default X */
+```
+----------
+**(4)** add the following in your xyzGrid.ts:
+
+```ts
+            
+        protected markupReady() {
+            super.markupReady();
+
+            var qs = $(".s-QuickSearchBar").find(".s-QuickSearchInput");
+            qs.addClass('clearable');
+            qs.attr('style', 'width: 150px');
+            
+
+        }
+
+```
+------------------
+**Credits:**
+The idea and most code freely borrowed from [this](https://stackoverflow.com/questions/6258521/clear-icon-inside-input-text) Stackoverflow article.
+
+Hope this is useful for somebody too.
+
+John
