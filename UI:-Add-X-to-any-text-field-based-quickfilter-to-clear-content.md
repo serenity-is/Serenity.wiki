@@ -83,6 +83,7 @@ $(document).on('input', '.clearable', function () {
                 $((w as Serenity.DateTimeEditor).element).addClass('clearable');
                 $((w as Serenity.DateTimeEditor).element).attr('style', 'width: 100px');
                 $((w as Serenity.DateTimeEditor).element).trigger("input");
+                $((w as Serenity.DateTimeEditor).element).change(function () { $((w as Serenity.DateTimeEditor).element).trigger("input"); });
 
             }
 
