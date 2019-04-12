@@ -3,7 +3,7 @@ Within the basic building blocks series over time I will add all the little thin
 
 **What you get with this article:**
 
-One thing in Serenity Framework which I always missed (as a mouse-pushung admin guy :-)) was the ability to clear quickfilter text boxes with a mouseclick instead of clicking into the text field, marking all text and then press the delete button. This is especially nice if you just click around in the quickfilters to see different results quickly.
+One thing in Serenity Framework which I always missed (as a mouse-pushing admin guy :-)) was the ability to clear quickfilter text boxes with a mouseclick - instead of clicking into the text field, marking all text and then press the delete button. This is especially nice if you just click around in the quickfilters to see different results quickly.
 
 With this BBB, you can add the X functionality to any quick filter (and with a bit of additional work on your own you also can add this to any other input text field).
 
@@ -11,7 +11,7 @@ With this BBB, you can add the X functionality to any quick filter (and with a b
 
 --------------
 
-First, under /Scripts/, create a new file called: additionalFunctions.js
+**(1)** under /Scripts/, create a new file called: additionalFunctions.js
 
 with the following content:
 
@@ -31,7 +31,7 @@ $(document).on('input', '.clearable', function () {
 
 ```
 ----------------
-2nd, add the following line in your /Views/Shared/_LayoutHead.cshtml (above the other @Html.Script(...) lines):
+**(2)** add the following line in your /Views/Shared/_LayoutHead.cshtml (above the other @Html.Script(...) lines):
 
 ```html
 @Html.Script("~/Scripts/additionalFunctions.js")
@@ -39,7 +39,7 @@ $(document).on('input', '.clearable', function () {
 
 ---------------
 
-3rd, at the bottom of /Content/Serenity/Serenity.css, add the following content:
+**(3)** at the bottom of /Content/Serenity/Serenity.css, add the following content:
 ```css
 /* Clearable text inputs */
 .clearable {
@@ -66,7 +66,7 @@ $(document).on('input', '.clearable', function () {
 /* Remove IE default X */
 ```
 ----------
-4th, add the following in your xyzGrid.ts:
+**(4)** add the following in your xyzGrid.ts:
 
 ```ts
             protected getQuickFilters(): Serenity.QuickFilter<Serenity.Widget<any>, any>[] {
@@ -88,6 +88,7 @@ $(document).on('input', '.clearable', function () {
             return filters;
         }
 ```
+------------------
 **Credits:**
 The idea and most code freely borrowed from [this](https://stackoverflow.com/questions/6258521/clear-icon-inside-input-text) Stackoverflow article.
 
