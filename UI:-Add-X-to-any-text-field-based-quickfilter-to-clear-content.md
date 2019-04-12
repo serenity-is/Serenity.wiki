@@ -79,9 +79,10 @@ $(document).on('input', '.clearable', function () {
             // Do the following for each of the quickfilters you want to add the X functionality
             Q.first(filters, x => x.field == fld.PrinterConfigFeedbackTimestamp).init = w => {
 
+                // *** Change "(w as Serenity.DateTimeEditor)" to the desired Editor if the field is not a DateTimeEditor ***
                 $((w as Serenity.DateTimeEditor).element).addClass('clearable');
                 $((w as Serenity.DateTimeEditor).element).attr('style', 'width: 100px');
-                $('.clearable').trigger("input");
+                $((w as Serenity.DateTimeEditor).element).trigger("input");
 
             }
 
