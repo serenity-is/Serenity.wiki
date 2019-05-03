@@ -1,6 +1,7 @@
 # Implementing Large File Upload Editor
 
-1. Support gigabyte size file upload (Chunk upload)
+1. Support gigabyte size file upload (Chunk upload) _Tested with 8.36GB file._
+
 2. Use the similar setting as MultipleFileUploadEditor
 
 ## How-to
