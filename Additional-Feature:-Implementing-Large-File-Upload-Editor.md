@@ -29,7 +29,7 @@ namespace YourProjectName
 
 3. Add `WebApiConfig.Register(GlobalConfiguration.Configuration);` in _Global.asax.cs_ just below `FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);`
 
-4. Download all files in _Modules/Common/LargeFileUpload_ and place in your project (Don't forget to **change the namespace**)
+4. Download all files in _Modules/Common/LargeFileUpload_ (link below) and place in your project (Don't forget to **change the namespace**)
 
 https://github.com/wezmag/serenity-large-file-upload-sample/tree/master/SereneLargeFileUpload/SereneLargeFileUpload.Web/Modules/Common/LargeFileUpload
 
