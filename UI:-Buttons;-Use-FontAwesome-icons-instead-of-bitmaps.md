@@ -4,7 +4,7 @@ Within the basic building blocks series over time I will add all the little thin
 **What you get with this article:**
 Change the buttons to use FontAwesome icons instead of bitmaps.
 
-Credits goes to: xxxx
+Credits goes to: @wezmag
 
 Within /Content/Serenity/serenity.css search for the desired button class (e.g. 'delete-button') and replace the following:
 
