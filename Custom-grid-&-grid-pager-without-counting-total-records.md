@@ -19,13 +19,6 @@ public class CustomListRequestHandle<TRow>: ListRequestHandler<TRow> where TRow 
         // Setting CountRecords to false stops the count(*) query from running
         query.CountRecords = false;
     }
-
-    protected override SqlQuery CreateQuery()
-    {
-        var query = base.CreateQuery();
-
-        return query;
-    }
 }
 ```
 
