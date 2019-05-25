@@ -78,3 +78,7 @@ protected onViewProcessData(response: Serenity.ListResponse<ActionLogRow>): Sere
     return lr;
 }
 ```
+
+## Note:
+
+This is just a simple demo, you should create a grid mixin to re-use it.
