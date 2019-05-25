@@ -67,7 +67,7 @@ getViewOptions() {
 
 protected onViewProcessData(response: Serenity.ListResponse<ActionLogRow>): Serenity.ListResponse<ActionLogRow> {
     var lr = super.onViewProcessData(response);
-    if (lr.Entities.length == 0) {
+    if (lr.Entities.length == 0 || lr.Entities.length < response.Take) {
         this._originalPager.find(".custompager-next").prop("disabled", true);
         this._originalPager.find(".custompager-next").css("opacity", 0.5);
     }
