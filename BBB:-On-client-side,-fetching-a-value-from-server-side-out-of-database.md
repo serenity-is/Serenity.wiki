@@ -214,6 +214,6 @@ protected getToolbarButtons() {
 **Conclusion:** With this you can send a value (SettingName) from client-side to server-side and send a value from server-side back to client-side.
 
 -----------
-**Please note:** We didn't use Genericrepository.cs as for our demo this would be overkill. But if you have bigger actions on the server side to retrieve your data which you want to send back t othe client-side, consider to put them within GenericRepository.cs and call them from within GenericEndpoint.cs
+**Please note:** We didn't use Genericrepository.cs as for our demo this would be overkill. But if you have bigger actions on the server side to retrieve your data which you want to send back to client-side, consider putting them within GenericRepository.cs and call them from within GenericEndpoint.cs
 
 -----------
