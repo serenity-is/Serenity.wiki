@@ -81,6 +81,10 @@ namespace yourProject {
             textArea.replace(/\\r\\n/g, "<br />");
 
             return "<span>" + textArea + '</span>';
+            
+            //if above not works replace above 3 lines with following 2 lines
+               var textArea: String = ctx.value;
+               return "<span style=\"white-space: pre-line;\">" + textArea + '</span>';
         }
 
 
