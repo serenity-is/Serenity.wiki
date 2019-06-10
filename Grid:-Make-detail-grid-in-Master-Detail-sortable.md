@@ -66,7 +66,7 @@ namespace <yourNameSpace>.GridHelper {
 
 Please replace 
 - "```<yourNameSpace>```" with the name space of your project
-- "```<yourDefaultField_to_be_sorted_after>```" with the field of the detail row after whcih the detail grid should be sorted initially
+- "```<yourDefaultField_to_be_sorted_after>```" with the field of the detail row after which the detail grid should be sorted initially
 
 That's it, folks.
 
