@@ -5,7 +5,8 @@ Within the basic building blocks series over time I will add all the little thin
 When implementing this article, you will be able to insert divider lines after individual top level menu entries on the left navigation bar.
 
 The divider line will have a nice left and right spacing so that it looks like this (not a full line, filling the whole width):
-(picture)
+
+![Separator line](https://user-images.githubusercontent.com/2699447/59527609-5dd99280-8edc-11e9-8efb-168c5d3e8dbd.png)
 
 **Hints:**
 
