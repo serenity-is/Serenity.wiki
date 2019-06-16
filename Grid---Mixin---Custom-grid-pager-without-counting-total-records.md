@@ -251,7 +251,7 @@ protected getPersistanceStorage(): Serenity.SettingStorage {
 ```
 
 ---
-
-Feel free to ask any question 💖
+- This post relates to issue at here https://github.com/volkanceylan/Serenity/issues/4458
+- Feel free to ask any question 💖
 
 Credits: @minhhungit
