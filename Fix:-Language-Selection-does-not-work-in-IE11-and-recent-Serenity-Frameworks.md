@@ -26,7 +26,7 @@ namespace <your name space>.Common {
                 window.location.reload(true);
             });
 
-            <Your Prroject name>.Administration.LanguageService.List({
+            <your name space>.Administration.LanguageService.List({
             }, response => {
 
                 response.Entities.forEach( x => {
