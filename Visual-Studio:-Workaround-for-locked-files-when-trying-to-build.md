@@ -7,7 +7,7 @@ This seems to be a general problem with Visual Studio. See this issue here:https
 The workaround for this is, to kill the "VBCSCompiler.exe" process in the pre-build events.
 
 For this,
-(1) Right-click your solution in the Solution Explorer --> Properties
+(1) Right-click your project in the Solution Explorer --> Properties
 (2) Click on "Build Events"
 (3) In the Pre-Build event command line windows, paste the following two lines:
 
