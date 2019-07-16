@@ -10,9 +10,10 @@ For this,
 (1) Right-click your project in the Solution Explorer --> Properties
 (2) Click on "Build Events"
 (3) In the Pre-Build event command line windows, paste the following two lines:
-
+```
 taskkill /IM "VBCSCompiler.exe" /F 2>nul 1>nul
 exit 0
+```
 This makes sure that the VBCSCompiler.exe gets killed before a build starts because this app keeps sometimes a lock on some of the files.
 
 Hope this helps :-)
