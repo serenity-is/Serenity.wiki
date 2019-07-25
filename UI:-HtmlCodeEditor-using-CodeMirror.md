@@ -104,4 +104,5 @@ public class BannerForm
 ```
 ![](https://raw.githubusercontent.com/wezmag/wezmag.github.io/master/Images/Image%203.jpg)
 
+by [@wezmag](https://github.com/wezmag/)
 
