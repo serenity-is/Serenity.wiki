@@ -54,3 +54,4 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Create Lookup Editor for code description tables](https://github.com/volkanceylan/Serenity/wiki/Lookup-Editors:-How-to-Create-Lookup-Editor-for-code-description-tables)
     * [Add dynamic navigation items (by Thanh Nguyen)](https://github.com/volkanceylan/Serenity/wiki/UI:-Dynamic-navigation-items)
     * [Create Bootstrap Color Picker editor](https://github.com/volkanceylan/Serenity/wiki/UI:-ColorPickerEditor-by-Estrusco)
+    * [HtmlCodeEditor using CodeMirror](https://github.com/volkanceylan/Serenity/wiki/UI:-HtmlCodeEditor-using-CodeMirror) by [@wezmag](https://github.com/wezmag)
