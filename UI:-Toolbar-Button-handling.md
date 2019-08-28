@@ -1,9 +1,9 @@
 Splitted the cheat sheet of Wesley Huang into more specific parts for easier finding the topics.
 
 ***
-## Add or Remove a Button
+## Add or Remove a Toolbar Button
 
-Need to add or remove a Button? Easy. 
+Need to add or remove a Toolbar Button? Easy. 
 
 ### For Grid.ts:  
 ```
