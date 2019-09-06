@@ -1,3 +1,5 @@
+(by Wesley Huang)
+
 # How to add a Signature Editor using SignaturePad
 
 1. Open a command prompt in the project folder, and run
