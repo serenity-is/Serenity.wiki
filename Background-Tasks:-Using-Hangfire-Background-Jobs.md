@@ -38,7 +38,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Web;
 
-[assembly: OwinStartup(typeof(Onebase.Startup))]
+[assembly: OwinStartup(typeof(YourAwesomeProject.Startup))]
 
 namespace YourAwesomeProject
 {
