@@ -18,7 +18,6 @@ Owin
 ```
 Hangfire.AspNetCore
 Hangfire.Core
-Hangfire.Dashboard.Authorization
 Hangfire.SqlServer
 ```
 
