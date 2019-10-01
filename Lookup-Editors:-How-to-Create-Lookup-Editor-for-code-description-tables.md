@@ -84,7 +84,7 @@ After that, you have to transform T4 and get the LKCodeDescrAttribute.
 To facilitate your use I than extended attribute (that is a partial class) with LKCodeDescrAttribute in a separated file
 
 ```cs
-    public partial class LKCodeDescrAttribute : LKCodeDescrAttribute
+    public partial class LKCodeDescrAttribute : LookupEditorBaseAttribute
     {
         public LKCodeDescrAttribute(Type lookupType, String codeFieldName, String descriptionFieldName)
             : base(Key)
