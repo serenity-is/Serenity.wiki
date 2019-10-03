@@ -17,7 +17,7 @@ If you have something you would like to share feel free to create a page and sha
 
 # Issue Reporting Guide
 Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following:
-* [Issue Guidelines](Issue-Guidelines)
+* [Issue Guidelines](https://github.com/volkanceylan/Serenity/wiki/*Issue-Guidelines)
 * You can also seek guidance in Slack team: [https://serenityplatform.slack.com](https://serenityplatform.slack.com). Get your [self-invite here](https://serenityslackinvitation.herokuapp.com).
 
 # Contribution Guide
@@ -30,17 +30,17 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * Sources/Referenced Issues/Credits:
 
 # How to's - (contributions and tutorials)
-* [[Security] Preventing CSRF attacks (Implementing AntiForgery)](%5BSecurity%5D-Preventing-CSRF-attacks-(Implementing-AntiForgery))
-* [One application with different database per customer](https://github.com/volkanceylan/Serenity/wiki/One-application-with-different-database-per-customer)
+* [[Security] Preventing CSRF attacks (Implementing AntiForgery)](https://github.com/volkanceylan/Serenity/wiki/Security:-Preventing-CSRF-attacks-(Implementing-AntiForgery))
+* [One application with different database per customer](https://github.com/volkanceylan/Serenity/wiki/Database:-One-application-with-different-database-per-customer)
 * Excel
-    * [Adding Excel Export](Adding-Excel-Export)
-    * [Add Excel Import column mapping & import field type handling](Excel-Import-Extended---Column-Mapping-and-Import-Value-Type-Handling)
-* [Audit Log for Insert, Update and Delete using Single Table](https://github.com/volkanceylan/Serenity/wiki/Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
-* [Group notifications with SignalR (by marcobisio)](Group-notifications-with-SignalR-(by-marcobisio))
-* [LinkingSetRelation Explanation by jsbUSMC](LinkingSetRelation-Explanation-by-jsbUSMC)
-* [Loading default data in a PropertyPanel with form](Loading-default-data-in-a-PropertyPanel-with-form)
-* [Optimistic locking support for MS SQL Server by hannesb](Optimistic-locking-support-for-MS-SQL-Server-by-hannesb)
-* [Header and Footer in wkhtmltopdf reports](https://github.com/volkanceylan/Serenity/wiki/How-to-add-Header-and-Footer-in-WKHTMLTOPDF-report)
+    * [Adding Excel Export](https://github.com/volkanceylan/Serenity/wiki/Reporting:-Adding-Excel-Export)
+    * [Add Excel Import column mapping & import field type handling](https://github.com/volkanceylan/Serenity/wiki/Excel-Import-Extended---Column-Mapping-and-Import-Value-Type-Handling)
+* [Audit Log for Insert, Update and Delete using Single Table](https://github.com/volkanceylan/Serenity/wiki/Auditing:-Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
+* [Group notifications with SignalR (by marcobisio)](https://github.com/volkanceylan/Serenity/wiki/Realtime:-Group-notifications-with-SignalR-(by-marcobisio))
+* [LinkingSetRelation Explanation by jsbUSMC](https://github.com/volkanceylan/Serenity/wiki/LinkingSetRelation-Explanation)
+* [Loading default data in a PropertyPanel with form](https://github.com/volkanceylan/Serenity/wiki/Set-Default-Values:-Loading-default-data-in-a-PropertyPanel-with-form)
+* [Optimistic locking support for MS SQL Server by hannesb](https://github.com/volkanceylan/Serenity/wiki/Database:-Optimistic-locking-support-for-MS-SQL-Server-by-hannesb)
+* [Header and Footer in wkhtmltopdf reports](https://github.com/volkanceylan/Serenity/wiki/Reporting:-How-to-add-Header-and-Footer-in-WKHTMLTOPDF-report)
 * SlickGrid
     * [SlickGrid Column Picker (by marcobisio)](SlickGrid-Column-Picker-(by-marcobisio))
     * [SlickGrid AutoColumn resize](Slickgrid-AutoColumn-resize)
