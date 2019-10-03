@@ -12,7 +12,7 @@ If you have something you would like to share feel free to create a page and sha
 * [FAQ](https://github.com/volkanceylan/Serenity/wiki/*Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](https://github.com/volkanceylan/Serenity/wiki/*Troubleshooting)
- * [Blank Login Page after publishing to Web Server](https://github.com/volkanceylan/Serenity/wiki/Blank-Login-Page-After-Publishing-to-Web-Server.-%3A-Uncaught-ReferenceError%3A-jQuery-is-not-defined.)
+* [Blank Login Page after publishing to Web Server](https://github.com/volkanceylan/Serenity/wiki/Fix:-Blank-Login-Page-After-Publishing-to-Web-Server.-:-Uncaught-ReferenceError:-jQuery-is-not-defined.)
 
 
 # Issue Reporting Guide
