@@ -391,14 +391,23 @@ namespace [YOUR_NAME_SPACE].Common {
                     </div>`;
         }
     }
-}```
+}
+```
 
 ----
-**(4)** Modify your xyzDialog.ts like this:
 
-Insert the following code after the constructor:
+### How to use
+
+- To transform current dialog to slider dialog when user hit on edit-link, modify your xyzGrid.ts like this:
+First, put this line on top of your xyzGrid.ts
+```ts
+/// <reference path="../../common/helpers/MySliderReveal.ts" />
+```
+
+Then insert the following code after the constructor:
 
 ```ts
+
         private slider: Common.MySliderReveal;
 
         protected editItem(entityOrId) {
@@ -417,15 +426,8 @@ Insert the following code after the constructor:
 
 ----
 
-**(5)** for overriding the editlink (edit) action, add this to your xyzGrid.ts:
+- If you want to enable next/previous buttons (in case you want to avoid switching from grid to form), just add 2 more line codes:
 
-At 1st line of xyzGrid.ts, add this:
-
-```ts
-/// <reference path="../../common/helpers/MySliderReveal.ts" />
-```
-
-and then - after the constructor - add this:
 ```ts
         private slider: Common.MySliderReveal;
 
@@ -443,8 +445,9 @@ and then - after the constructor - add this:
 
             this.slider.handleEditItem();
         }
-
 ```
+
+![slider dialog with previous/next buttons](https://minhhungit.github.io/2019/10/03/how-to-create-slider-dialog-in-serenity-part-3/slider-dialog-with-next-previous-button-demo.gif)
 
 ----
 
