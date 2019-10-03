@@ -1,5 +1,7 @@
 Credits: This is made into a Wiki article from this tutorial: https://github.com/volkanceylan/Serenity/issues/4632 (all by @minhhungit).
 
+He has also documented this in even more details [on his site](https://minhhungit.github.io/tags/slider/).
+
 **What you get with this article:**
 
 Grid resizes to half width and "dialog" for a new (add) or current (edit) row will be displayed side by side without its own modal dialog box.
