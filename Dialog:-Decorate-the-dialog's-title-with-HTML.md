@@ -4,6 +4,8 @@ Within the basic building blocks series over time I will add all the little thin
 **What you get with this article:**
 You can use HTML formatting in your dialog's title.
 
+**Important:** This works only for "real" dialogs, not the panel dialogs.
+
 
 **Credits:** goes to @Minnhungit
 
@@ -13,6 +15,7 @@ You can use HTML formatting in your dialog's title.
 
 ![HTML title in dialog](https://user-images.githubusercontent.com/2699447/66242974-1aad6480-e703-11e9-99f7-91ed7048339c.png)
 
+----
 
 **How to implement:**
 
