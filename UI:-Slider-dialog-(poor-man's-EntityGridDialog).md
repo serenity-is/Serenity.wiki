@@ -39,9 +39,9 @@ Grid resizes to half width and "dialog" for a new (add) or current (edit) row wi
 **(3)** under **/Modules/Common/Helpers/** create a new ts file called **MySliderReveal.ts** with the following content:
 
 ```ts
-namespace [YOUR_NAME_SPACE].Common {
+namespace [YOUR_NAMESPACE].Common {
 
-    export class MySliderRevealOptions {
+    export class MySlilerRevealOptions {
         initDialog: () => Serenity.EntityDialog<any, any>;
         onDataChangeCallback?: () => void;
         sliderWidth?: any;
@@ -54,16 +54,16 @@ namespace [YOUR_NAME_SPACE].Common {
     }
 
     @Serenity.Decorators.registerClass()
-    export class MySliderReveal extends Serenity.TemplatedWidget<MySliderRevealOptions> {
+    export class MySlilerReveal extends Serenity.TemplatedWidget<MySlilerRevealOptions> {
 
         private slider: JQuery;
         private overlayDiv: JQuery = $(`<div class="custom-slide-reveal-overlay ui-dialog" style="position: fixed; top: 0px; left: 0px; height: 100%; width: 100%; background-color: rgba(0, 0, 0, 0.5);"></div>`);
         private dlg: Serenity.EntityDialog<any, any>;
 
-        private btnPre: JQuery = $(`<div class="tool-button btn-next icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-backward text-purple"></i> Previous</span></div></div>`);
-        private btnNext: JQuery = $(`<div class="tool-button btn-next icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-forward text-purple"></i> Next</span></div></div>`);
+        private btnPreviousRecord: JQuery = $(`<div class="tool-button btn-previous-record icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-backward text-purple"></i> Previous</span></div></div>`);
+        private btnNextRecord: JQuery = $(`<div class="tool-button btn-next-record icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-forward text-purple"></i> Next</span></div></div>`);
 
-        constructor(container: JQuery, opt?: MySliderRevealOptions) {
+        constructor(container: JQuery, opt?: MySlilerRevealOptions) {
             super(container, opt);
 
             this.dlg = this.options.initDialog();
@@ -74,7 +74,7 @@ namespace [YOUR_NAME_SPACE].Common {
 
             let nextPreOuter = $(`<div class="buttons-inner"></div>`);
 
-            this.btnPre.click(e => {
+            this.btnPreviousRecord.click(e => {
                 let self = this;
 
                 (function back(loadedNewPage?: boolean) {
@@ -107,7 +107,7 @@ namespace [YOUR_NAME_SPACE].Common {
                 })();
             });
 
-            this.btnNext.click(e => {
+            this.btnNextRecord.click(e => {
                 let self = this;
                 (function next(loadedNewPage?: boolean): void {
                     let listIds = self.options.grid.view.getItems().map(x => x[(self.options.grid as any).getIdProperty()]);
@@ -140,8 +140,8 @@ namespace [YOUR_NAME_SPACE].Common {
                 })();
             });
 
-            nextPreOuter.append(this.btnPre);
-            nextPreOuter.append(this.btnNext);
+            nextPreOuter.append(this.btnPreviousRecord);
+            nextPreOuter.append(this.btnNextRecord);
 
             dlgToolbar.find(".buttons-outer").append(nextPreOuter);
 
@@ -151,8 +151,8 @@ namespace [YOUR_NAME_SPACE].Common {
             container.appendTo($("body"));
 
             if (this.options.showNextPreviousButtons && this.options.grid !== null && typeof this.options.grid !== "undefined") {
-                this.btnPre.show();
-                this.btnNext.show();
+                this.btnPreviousRecord.show();
+                this.btnNextRecord.show();
             }
 
             if ($(".custom-slide-reveal-overlay").length > 0) {
@@ -328,8 +328,8 @@ namespace [YOUR_NAME_SPACE].Common {
 
         public loadNewAndOpenSlider() {
 
-            this.btnPre.hide();
-            this.btnNext.hide();
+            this.btnPreviousRecord.hide();
+            this.btnNextRecord.hide();
 
             this.dlg.loadNewAndOpenDialog(false);
 
