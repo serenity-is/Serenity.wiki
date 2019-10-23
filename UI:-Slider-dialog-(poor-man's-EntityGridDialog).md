@@ -220,6 +220,7 @@ namespace [YOUR_NAMESPACE].Common {
                     } catch { }   
                     
                     $(".slider-full-height-width").last().remove();
+					Q.Router.replaceLast("");
                 }
             });
 
@@ -229,7 +230,8 @@ namespace [YOUR_NAMESPACE].Common {
             });
 
             this.dlg.element.one('dialogclose panelclose', () => {
-                (this.slider as any).slideReveal('hide');                
+                (this.slider as any).slideReveal('hide'); 
+                Q.Router.replaceLast("");				
             });
         }
 
