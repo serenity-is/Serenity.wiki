@@ -185,6 +185,8 @@ public ListResponse<MyRow> List(IDbConnection connection, MyBaseListRequest requ
     return new MyListHandler().Process(connection, request);
 }
 
+private class MyListHandler : CustomListRequestHandle<MyRow> { }
+
 public class CustomListRequestHandle<TRow> : ListRequestHandler<TRow> where TRow : Row, new()
 {
     protected override void ApplyFilters(SqlQuery query)
