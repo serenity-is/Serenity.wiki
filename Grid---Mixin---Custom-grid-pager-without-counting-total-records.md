@@ -242,7 +242,7 @@ protected onViewSubmit() {
     if (!super.onViewSubmit()) {
         return false;
     }
-    var request = this.view.params as MyBaseListRequest;
+    var request = this.view.params as Common.MyBaseListRequest;
     request.EnableOnlyNextPreviousMode = this._pagerMixin.getCurrentPagerMode() == 'next-previous-only';
     return true;
 }
