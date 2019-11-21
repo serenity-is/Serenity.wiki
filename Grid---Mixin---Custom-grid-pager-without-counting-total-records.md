@@ -210,7 +210,7 @@ public class CustomListRequestHandle<TRow> : ListRequestHandler<TRow> where TRow
 
 **Grid.ts**
 ```javascript
-/// <reference path="../../common/mixin/custompagerwithonlynextpreviousmixin.ts" />
+/// <reference path="../../Common/Mixin/CustomPagerWithOnlyNextPreviousMixin.ts" />
 
 private _pagerMixin: Common.CustomPagerWithOnlyNextPreviousMixin<Your_Row>;
 
