@@ -171,7 +171,7 @@ namespace [YOUR_NAME_SPACE].Common {
 ---
 **Endpoint.cs**
 ```csharp
-public ListResponse<MyRow> List(IDbConnection connection, MyBaseListRequest request)
+public ListResponse<MyRow> List(IDbConnection connection, Common.MyBaseListRequest request)
 {
     return new MyRepository().List(connection, request);
 }
@@ -180,7 +180,7 @@ public ListResponse<MyRow> List(IDbConnection connection, MyBaseListRequest requ
 ---
 **Repository.cs**
 ```csharp
-public ListResponse<MyRow> List(IDbConnection connection, MyBaseListRequest request)
+public ListResponse<MyRow> List(IDbConnection connection, Common.MyBaseListRequest request)
 {
     return new MyListHandler().Process(connection, request);
 }
@@ -193,7 +193,7 @@ public class CustomListRequestHandle<TRow> : ListRequestHandler<TRow> where TRow
     {
         base.ApplyFilters(query);
 
-        if (Request is MyBaseListRequest customRequest)
+        if (Request is Common.MyBaseListRequest customRequest)
         {
             if (customRequest.EnableOnlyNextPreviousMode)
             {
