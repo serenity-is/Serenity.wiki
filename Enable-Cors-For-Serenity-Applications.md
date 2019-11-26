@@ -15,17 +15,14 @@
             });
             ......
             ......
-
-
- And
         public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
         {
-             ....
-             ....
-            app.UseDynamicScripts();
-            //use Cors here
-            app.UseCors("AllowAllOrigin");
-            app.UseMvc(routes =>
-            {
-            });
-          .....
+        ....
+        ....
+        app.UseDynamicScripts();
+        //use Cors here
+        app.UseCors("AllowAllOrigin");
+        app.UseMvc(routes =>`
+        {
+        });
+        .....
