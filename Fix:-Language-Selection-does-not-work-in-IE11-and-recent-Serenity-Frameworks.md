@@ -7,7 +7,7 @@ Fixing the not working language selection in the right sidebar on recent Serenit
 
 If you came here because you are still forced to support IE11 - and the language selection didn't work anymore with the most recent SF 3.9.9, then do this (mostly borrowed from @globtech1  but made it work with the most recent (at time of writing) SF 3.9.9.
 
-Modify /Modules/Common/Navigation/LanguageSelection to look like this:
+Modify /Modules/Common/Navigation/LanguageSelection.ts to look like this:
 
 ```ts
 namespace <your name space>.Common {
