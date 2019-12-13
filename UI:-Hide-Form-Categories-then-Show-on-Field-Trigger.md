@@ -1,6 +1,6 @@
 This is a small add on I was asked for once to make it so that sections of the form will hide until the user fills in the prior fields. It's quite simple actually. 
 
-Add this to the xyzDialog.cs
+Add this to the xyzDialog.ts
 
 
 ***
