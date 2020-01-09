@@ -1,6 +1,4 @@
-I am using following code which supports current cookie based authentication for serenity web application
-
-`using Newtonsoft.Json;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 using MyApp.Domain.Models;
@@ -889,7 +887,6 @@ namespace MyApp.Domain.Utilities
             #endregion
         }
     }
-
     public class FileUploadResponse
     {
         public string TemporaryFile { get; set; }
@@ -898,4 +895,4 @@ namespace MyApp.Domain.Utilities
         public double Height { get; set; }
         public bool IsImage { get; set; }
     }
-}'
+}
