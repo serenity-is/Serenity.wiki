@@ -152,16 +152,10 @@ Create a file called **ReportsController.cs**, and add the following code:
 ```cs
 namespace YourAwesomeProject
 {
-    using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using Microsoft.AspNetCore.Mvc;
     using Telerik.Reporting.Services;
     using Telerik.Reporting.Services.AspNetCore;
-    using System.Net;
-    using System.Net.Mail;
-    using Telerik.Reporting.Cache.File;
-    using System.Web.Hosting;
 #if COREFX
     using Microsoft.AspNetCore.Hosting;
     using Serenity;
@@ -170,26 +164,12 @@ namespace YourAwesomeProject
     [Route("api/reports")]
     public class ReportsController : ReportsControllerBase
     {
-        static ReportServiceConfiguration configurationInstance;
-
-        static ReportsController()
+        public ReportsController(IReportServiceConfiguration reportServiceConfiguration)
+        : base(reportServiceConfiguration)
         {
-#if COREFX
-            var reportsPath = Path.Combine(Dependency.Resolve<IWebHostEnvironment>().ContentRootPath, @"App_Data", "Reports");
-#else
-            var appPath = HostingEnvironment.MapPath("~/");
-            var reportsPath = Path.Combine(appPath, @"App_Data", "Reports");
-#endif
-
-            var resolver = new ReportFileResolver(reportsPath)
-                .AddFallbackResolver(new ReportTypeResolver());
-
-            configurationInstance = new ReportServiceConfiguration
-            {
-                HostAppId = "Html5DemoApp",
-                Storage = new FileStorage(),
-                ReportResolver = resolver
-            };
+            reportServiceConfiguration.ReportResolver = new ReportTypeResolver()
+                        .AddFallbackResolver(new ReportFileResolver(
+                            Path.Combine(Dependency.Resolve<IWebHostEnvironment>().ContentRootPath, @"App_Data", "Reports")));
         }
 
         // If you want to add a UserId or TenantId parameter to all your reports to protect sensitive data, uncomment the following two methods:
@@ -197,41 +177,17 @@ namespace YourAwesomeProject
         //public override IActionResult CreateInstance(string clientID, [FromBody] ClientReportSource reportSource)
         //{
         //    reportSource.ParameterValues.Remove("TenantID");
-        //    reportSource.ParameterValues.TryAdd("TenantID", Serenity.Authorization.TenantId);
+        //    reportSource.ParameterValues.TryAdd("TenantID", Serenity.Authorization.UserId);
+
         //    return base.CreateInstance(clientID, reportSource);
         //}
 
         //public override IActionResult GetParameters(string clientID, [FromBody] ClientReportSource reportSource)
         //{
         //    reportSource.ParameterValues.Remove("TenantID");
-        //    reportSource.ParameterValues.TryAdd("TenantID", Serenity.Authorization.TenantId);
+        //    reportSource.ParameterValues.TryAdd("TenantID", Serenity.Authorization.UserId);
         //    return base.GetParameters(clientID, reportSource);
         //}
-
-        public ReportsController()
-        {
-            this.ReportServiceConfiguration = configurationInstance;
-        }
-
-        [HttpGet("reportlist")]
-        public IEnumerable<string> GetReports()
-        {
-#if COREFX
-            var reportsPath = Path.Combine(Dependency.Resolve<IWebHostEnvironment>().ContentRootPath, @"App_Data", "Reports");
-#else
-            var appPath = HostingEnvironment.MapPath("~/");
-            var reportsPath = Path.Combine(appPath, @"App_Data", "Reports");
-#endif
-
-            return Directory
-                .GetFiles(reportsPath)
-                .Select(path =>
-                    Path.GetFileName(path));
-        }
-        protected override HttpStatusCode SendMailMessage(MailMessage mailMessage)
-        {
-            throw new System.NotImplementedException("This method should be implemented in order to send mail messages");
-        }
     }
 }
 ```
@@ -283,10 +239,24 @@ namespace YourAwesomeProject
 
 ### .NET Core version
 
-Inside your `Startup.cs` file add the following to the end of your `ConfigureServices` method.
+Inside your `Startup.cs` file add the following:
 
+References to Telerik namespaces.
 ```cs
-            services.AddTransient(ctx => new ReportController());
+using Telerik.Reporting.Cache.File;
+using Telerik.Reporting.Services;
+using Telerik.Reporting.Services.AspNetCore;
+```
+
+Code to the end of your `ConfigureServices` method.
+```cs
+            services.AddSingleton<IReportServiceConfiguration>(sp =>
+                new ReportServiceConfiguration
+                {
+                    ReportingEngineConfiguration = Configuration,
+                    HostAppId = "Html5DemoAppCore",
+                    Storage = new FileStorage()
+                });
 ```
 
 
@@ -354,6 +324,9 @@ Add a database connection to your appsettings.config file
   },
   "Logging": "..."
 ```
+
+NB. If you are running this in Azure or Docker you can override the connection string by setting an environment variable called `ConnectionStrings__TelerikReports__ConnectionString`
+
 
 ### MVC Version
 
