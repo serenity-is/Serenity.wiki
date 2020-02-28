@@ -110,7 +110,7 @@ using Hangfire.Annotations;
                 .UseRecommendedSerializerSettings()
                 // Reference the Default connection. If you want to add a new connection to 
                 // Hangfire's database then remember to add this connection in your appsettings.json                
-                .UseSqlServerStorage(SqlConnections.GetConnectionString("Default").ConnectionString, new SqlServerStorageOptions
+                .UseSqlServerStorage(Configuration.GetValue<string>("Data:Default:ConnectionString"), new SqlServerStorageOptions
                 {
                     CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
                     SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
