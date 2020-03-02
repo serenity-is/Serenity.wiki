@@ -56,3 +56,5 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Create Bootstrap Color Picker editor](https://github.com/volkanceylan/Serenity/wiki/UI:-ColorPickerEditor-by-Estrusco)
     * [HtmlCodeEditor using CodeMirror](https://github.com/volkanceylan/Serenity/wiki/UI:-HtmlCodeEditor-using-CodeMirror) by [@wezmag](https://github.com/wezmag)
     * [SignatureEditor using SignaturePad](https://github.com/volkanceylan/Serenity/wiki/Signature-Editor-using-SignaturePad) by [@wezmag](https://github.com/wezmag)
+
+   * Lookup Editor Clearing Cache
