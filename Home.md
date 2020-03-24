@@ -56,6 +56,6 @@ When creating a tutorial or how-to, kindly include as many of the following info
     * [Create Bootstrap Color Picker editor](https://github.com/volkanceylan/Serenity/wiki/UI:-ColorPickerEditor-by-Estrusco)
     * [HtmlCodeEditor using CodeMirror](https://github.com/volkanceylan/Serenity/wiki/UI:-HtmlCodeEditor-using-CodeMirror) by [@wezmag](https://github.com/wezmag)
     * [SignatureEditor using SignaturePad](https://github.com/volkanceylan/Serenity/wiki/Signature-Editor-using-SignaturePad) by [@wezmag](https://github.com/wezmag)
-
+    * [SignaturePad 100% TypeScript](https://github.com/volkanceylan/Serenity/wiki/SignaturePad-100%25-Pure-Beef-TypeScript-Implementation.)
    * [Server Side Cache Invalidate ](https://github.com/volkanceylan/Serenity/wiki/Server-Side-Cache-Invalidate-Lookup-Script)
    * [Update XYZEditor field with value from database based on select2 dropdown value change](https://github.com/volkanceylan/Serenity/wiki/Setting-value-on-XYZ-form-from-database-retrieve-in-select2-dropdown.event.)
