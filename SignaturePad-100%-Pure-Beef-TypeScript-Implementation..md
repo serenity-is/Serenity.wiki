@@ -1,10 +1,9 @@
 # How to add a 100% Pure Beef TypeScript implementation of SignaturePad.
 (by: Ken Schnell)                                                                                                                           
 
-***
-                                                                                                                         
-                                                                                                                           
-                                                                                                                           I had wanted to implement a SignaturePad for quite some time and came across [Wesley Huang's solution](https://github.com/volkanceylan/Serenity/wiki/Editors:-Signature-Editor-using-SignaturePad)- which by the way was terrific.
+***                                                                                                                       
+
+I had wanted to implement a SignaturePad for quite some time and came across [Wesley Huang's solution](https://github.com/volkanceylan/Serenity/wiki/Editors:-Signature-Editor-using-SignaturePad)- which by the way was terrific.
 This typescript version here does not have the red tilde ~ that his code had and seems to work quite well so far.
 
 I modified his SignaturePadEditor code as necessary to get rid of the javascript dependency and rely solely on TypeScript.
@@ -219,6 +218,7 @@ namespace SignaturePad {
         }
     }
 }
+```
 ***
 
 > //===================================================================================================
