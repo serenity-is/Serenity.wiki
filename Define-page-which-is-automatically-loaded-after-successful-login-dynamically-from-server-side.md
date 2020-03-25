@@ -5,6 +5,8 @@ Within the basic building blocks series over time I will add all the little thin
 
 Sometimes, you would like to configure the page which is automatically loaded after successful login dynamically on some conditions (e.g. user name or role) from server-side. By default, this is going to "/" which will go to the DashboardController and load the dashboard.
 
+With this article, you can set the loaded page dynamically from server-side.
+
 ------------------------
 
 Hi all and @stixoffire 
