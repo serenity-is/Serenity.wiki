@@ -54,6 +54,14 @@ e.g.
 
 Under /Modules/Common/Helpers/ create a new cs file named Extensions.cs with the following content:
 ```cs
+using Serenity.Data;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace BLook.Modules.Common.Helpers
+{
     public static class SqlQueryExtensions
     {
         public static SqlQuery ApplyCurrentLanguage(this SqlQuery query, Alias joinAlias, Criteria joinCriteria)
@@ -62,6 +70,7 @@ Under /Modules/Common/Helpers/ create a new cs file named Extensions.cs with the
             return query;
         }
     }
+}
 ```
 
 Under /Modules/Common/Helpers/ create a new cs file named LanguageHelpers.cs with the following content:
