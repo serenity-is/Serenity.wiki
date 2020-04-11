@@ -4,16 +4,21 @@ Within the basic building blocks series over time I will add all the little thin
 **What you get with this article:**
 As you may already know, Serenity Framework has excellent builtin multi-language capabilities. This not only includes UI translations but also content localization.
 
-In this article, we are looking at content localization (translations for data content - e.g. Within a product table, there is a field called productName, which obviously only can contain the name of the product in one specific language). With content localization, there is builtin capability to register a different ProductName for each language ,which is defined within your SF project.
+In this article, we are looking at content localization (translations for data content - e.g. Within a product table, there is a field called productName, which obviously only can contain the name of the product in one specific language). With content localization, there is builtin capability to register a different ProductName for each language, which is defined within your SF project's languages table.
 
 While the registering part (e.g. a GUI, with which you can register different product names for different languages) is builtin functionality of SF, the dynamic retrieval and substitution of the original value of the ProductName field within the main table with a localized version for the currently active language is not included within SF.
 
 So with the gracious help of @minhhungit (thank you!) , you find here now a solution which dynamically substitutes a localized value if there exists one for a given value in the main table. If there is no localized value, it takes the standard value from the field in the main table.
 
+**Please note:**
+While this should work with any database system (e.g. MSSQL, MySQL, PostGreSQL, SQLite, etc) because it is purely based on C# logic and no SQL engine gimmicks, I have tested it only on SQLite.
+
+I have also worked out a near Database engine only solution for this as this is much easier to use within SF. I will make a separate Wiki article for this within the next few days (counting from 2020-04-11).
+
 --------------
 
 **Very important!**
-This does **not** do the localization for every request which is coming from any part of your SF solution, querying the original field within the SQL table [xyz]. This currently only works for the one Module, where you have modified the xyzRow.cs and the xyzRepository.cs according to the steps below.
+The SF.only-solution does **not** do the localization for every request which is coming from any part of your SF solution, querying the original field within the SQL table [xyz]. This currently only works for the one Module, where you have modified the xyzRow.cs and the xyzRepository.cs according to the steps below.
 
 --------------
 
@@ -58,6 +63,47 @@ Under /Modules/Common/Helpers/ create a new cs file named Extensions.cs with the
     }
 ```
 
+Under /Modules/Common/Helpers/ create a new cs file named LanguageHelpers.cs with the following content:
+```cs
+using Serenity.Data;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
+using System.Linq;
+using System.Web;
+using myLanguageRow = <your namespace>.Administration.Entities.LanguageRow;
+
+namespace <your namespace>.Modules.Common.Helpers
+{
+    public static class LanguageHelpers
+    {
+        public static int getCurrentUIlanguageID()
+        {
+            var UI_languageShortName = CultureInfo.CurrentUICulture.Name;
+
+            var _myLanguageRow = new myLanguageRow();
+            var Connection = SqlConnections.NewFor<myLanguageRow>();
+            
+            var lngQuery = new SqlQuery();
+            lngQuery.From(_myLanguageRow);
+            lngQuery.Select(myLanguageRow.Fields.Id);
+            lngQuery.Where(myLanguageRow.Fields.LanguageId == UI_languageShortName);
+            var Result = Connection.Query(lngQuery).First();
+
+            int UI_languageID = 0;
+            var data = (IDictionary<string, object>)Result;
+            int.TryParse(data["Id"].ToString(), out UI_languageID);
+
+            Connection.Close();
+
+            return UI_languageID;
+        }
+
+    }
+}
+```
+
 In your main xyzRepository.cs, add a ```using``` which points to your common/helpers namespace:
 ```cs
 using <your namespace>.Modules.Common.Helpers;
@@ -77,7 +123,7 @@ Also In your main xyzRepository.cs, modify the two classes MyRetrieveHandler and
         private class MyRetrieveHandler : RetrieveRequestHandler<MyRow> {
             protected override SqlQuery CreateQuery()
             {
-                var languageID = CultureInfo.CurrentUICulture.LCID; // *** ID of currently selected UI language of the user (selected within language dropdown in the upper right corner of the app) ***
+                var UI_languageID = LanguageHelpers.getCurrentUIlanguageID();      // *** ID of currently selected UI language of the user (selected within language dropdown in the upper right corner of the app) ***
                 var joinAlias = new Alias(localizationTable, localizationTableAlias);
                 var joinCriteria = new Criteria("jBooksLang.BookId = T0.BookId and jBooksLang.languageId = " + languageID);
 
@@ -88,7 +134,7 @@ Also In your main xyzRepository.cs, modify the two classes MyRetrieveHandler and
         private class MyListHandler : ListRequestHandler<MyRow> {
             protected override SqlQuery CreateQuery()
             {
-                var languageID = CultureInfo.CurrentUICulture.LCID; // *** ID of currently selected UI language of the user (selected within language dropdown in the upper right corner of the app) ***
+                var UI_languageID = LanguageHelpers.getCurrentUIlanguageID(); // *** ID of currently selected UI language of the user (selected within language dropdown in the upper right corner of the app) ***
                 var joinAlias = new Alias(localizationTable, localizationTableAlias);
                 var joinCriteria = new Criteria("jBooksLang.BookId = T0.BookId and jBooksLang.languageId = " + languageID);
 
