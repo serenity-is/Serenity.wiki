@@ -13,9 +13,6 @@ So with the gracious help of @minhhungit (thank you!) , you find here now a solu
 **Please note:**
 While this should work with any database system (e.g. MSSQL, MySQL, PostGreSQL, SQLite, etc) because it is purely based on C# logic and no SQL engine gimmicks, I have tested it only on SQLite.
 
-**P.S.:**
-I have also worked out a (nearly) Database engine only solution for this (with the gracious help of https://stackoverflow.com/users/10498828/forpas via StackOverflow) as this is much easier to use within SF. I will make a separate Wiki article for this within the next few days (counting from 2020-04-11).
-
 --------------
 
 **Very important!**
