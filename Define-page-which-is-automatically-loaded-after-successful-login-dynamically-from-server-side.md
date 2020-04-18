@@ -59,7 +59,7 @@ $('#LoginButton').click(function (e) {
 			var returnUrl = q['returnUrl'] || q['ReturnUrl'];
 			if (returnUrl) {
 
-				// *** The standard returnURL querystring parameter is the root of the project - so if it is something else, then you were logged out at some other page and after login again you must be redirected back tot that page ***
+				// *** The standard returnURL querystring parameter is the root of the project - so if it is something else, then you were logged out at some other page and after login again you must be redirected back to that page ***
 				var rootPathName = window.location.pathname.replace('Account/Login', '');
 
 				if (String(returnUrl) != rootPathName ) {
