@@ -8,11 +8,7 @@ Sometimes, you would like to configure the page which is automatically loaded af
 With this article, you can set the loaded page dynamically from server-side.
 
 ------------------------
-
-Hi all and @stixoffire 
-I think I have figured it out:
-
-within AccountPage.cs, create a new class for the custom Serviceresponse:
+Within AccountPage.cs, create a new class for the custom Serviceresponse:
 
 ```cs
     public class LoginServiceResponse  : ServiceResponse
@@ -37,7 +33,7 @@ public Result<LoginServiceResponse> Login(LoginRequest request)
                 if (WebSecurityHelper.Authenticate(ref username, request.Password, false))
                 {
                     var sr = new LoginServiceResponse();
-                    sr.redirectURL = "/Content/Content";   // *** Your custom redirect target URL goes here... ***
+                    sr.redirectURL = "../Content/Content";   // *** Your custom redirect target URL goes here. You have to step up one folder with "../" and then dive down into the module folder structure. Here I have a module called Content... ***
                     return sr;
                 }
 
@@ -63,12 +59,15 @@ $('#LoginButton').click(function (e) {
 			var returnUrl = q['returnUrl'] || q['ReturnUrl'];
 			if (returnUrl) {
 
-				// *** The standard returnURL querystring parameter is '/' so if it is something else, then you were logged out at some other page and after login again you must be redirected back to that page ***
-				if (String(returnUrl) != '/') {
+				// *** The standard returnURL querystring parameter is the root of the project - so if it is something else, then you were logged out at some other page and after login again you must be redirected back tot that page ***
+				var rootPathName = window.location.pathname.replace('Account/Login', '');
+
+				if (String(returnUrl) != rootPathName ) {
 
 					var hash = window.location.hash;
 					if (hash != null && hash != '#')
 						returnUrl += hash;
+
 					window.location.href = returnUrl;
 				}
 				else {
@@ -78,7 +77,8 @@ $('#LoginButton').click(function (e) {
 					if (hash != null && hash != '#')
 						redirectURL += hash;
 
-					window.location.href = Q.resolveUrl(redirectURL);
+					var resolvedURL = Q.resolveUrl(redirectURL);
+					window.location.href = resolvedURL;
 				}
 
 			}
@@ -95,6 +95,8 @@ $('#LoginButton').click(function (e) {
 	});
 });
 ```
+**Update 2020-04-18:**
+Bug fixed so that it also works when project is deployed within a subfolder of a web page.
 
 This should do it. 
 **Hint:** As I never have waited until I got logged out at an arbitrary url within the SF app, this is not yet fully tested.
