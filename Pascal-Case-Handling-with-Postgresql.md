@@ -3,9 +3,8 @@ and when there is pascal column names and you have used pascal case in your code
 `[Expression("CONCAT(CONCAT(FirstName, '-'), LastName)")]` in SF. the postgresql then recognizes `FirstName` and `LastName` unquoted and then changes the column names to lowercase like `firstname` and `lastname`. When this is processed then the postgresql engine cannot find because they are in pascal case in the table.
 
 To solve this issue, you can change your code as following:
-    `[Expression("CONCAT(CONCAT(\"FirstName\", '-'), \"FirstName\")")]`
-
-    `public String NameFull`
+    [Expression("CONCAT(CONCAT(\"FirstName\", '-'), \"FirstName\")")]
+    public String NameFull
 
 or
 
