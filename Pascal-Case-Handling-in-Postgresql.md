@@ -17,3 +17,5 @@ or if referring to another table
      [Expression("CONCAT(CONCAT(employee.[FirstName], '-'), employee.[FirstName])")]
      public String NameFull
 
+You can refer the original post here 
+https://github.com/volkanceylan/Serenity/issues/4933
