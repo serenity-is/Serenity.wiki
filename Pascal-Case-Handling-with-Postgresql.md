@@ -4,12 +4,18 @@ and when there is pascal column names and you have used pascal case in your code
 
 To solve this issue, you can change your code as following:
     `[Expression("CONCAT(CONCAT(\"FirstName\", '-'), \"FirstName\")")]`
+
     `public String NameFull`
+
 or
+
     `[Expression("CONCAT(CONCAT([FirstName], '-'), [FirstName])")]`
+
         `public String NameFull`
 
 or if referring to another table
+
     `[Expression("CONCAT(CONCAT(employee.[FirstName], '-'), employee.[FirstName])")]`
+
     `public String NameFull``
 
