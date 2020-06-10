@@ -7,4 +7,6 @@ or
 
 ### Code
 
-{% gist 15c1f79e262dca67228584badffeba5b %}
+Please check code here: https://gist.github.com/minhhungit/15c1f79e262dca67228584badffeba5b
+
+-- Jin --
