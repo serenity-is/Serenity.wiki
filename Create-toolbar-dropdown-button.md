@@ -7,4 +7,4 @@ or
 
 ### Code
 
-<script src="https://gist.github.com/minhhungit/15c1f79e262dca67228584badffeba5b.js"></script>
+{% gist 15c1f79e262dca67228584badffeba5b %}
