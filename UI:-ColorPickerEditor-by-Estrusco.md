@@ -2,7 +2,7 @@ Code for integrate Bootstrap Color Picker in Serenity field.
 
 ![](https://yj7jwg-db3pap001.files.1drv.com/y4mcd3waiHEwCnCGgx4Za0EqfhGFBKAQ4Wy6A2G-lzNPno61EnztTo0_OdSqDEPEmXji1zoGFFaqRvMa8TsNojUykuOPkPdmbeCeCwoTsVgCQII-e8Th8t9l9EPK6jbAZJ7qn0txHWlhuARHRyRbXZNOoS7gWtLYkBp28e35bn6M2NAOUIR0gCQMkGDNWA3ps6PPqWzR_jMymmt2r9GH5v4xw?width=662&height=168&cropmode=none)
 
-It's necessary to include stylesheet and javascript for colorpicker:
+It's necessary to include stylesheet and javascript for colorpicker in the CSHTML file for your entity type:
 
 ```html
 <link href="~/Scripts/colorpicker/bootstrap-colorpicker.min.css" rel="stylesheet" />
