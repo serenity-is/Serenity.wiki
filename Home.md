@@ -61,4 +61,4 @@ When creating a tutorial or how-to, kindly include as many of the following info
    * [Server Side Cache Invalidate ](https://github.com/volkanceylan/Serenity/wiki/Server-Side-Cache-Invalidate-Lookup-Script)
    * [Update XYZEditor field with value from database based on select2 dropdown value change](https://github.com/volkanceylan/Serenity/wiki/Setting-value-on-XYZ-form-from-database-retrieve-in-select2-dropdown.event.)
     * [HowTo Dialog: add "copy link" and "open in a new tab" buttons(by marcobisio)](https://github.com/volkanceylan/Serenity/wiki/%5BHowTo%5D-Dialog:-add-%22copy-link%22-and-%22open-in-a-new-tab%22-buttons--Copied-From-%232104)
-    * [How To: Remove EditLinks from editor on a condition.] (https://github.com/volkanceylan/Serenity/wiki/Conditionally-disable-the-EditLinks-in-a-Detail-Editor-that-is-part-of--MasterDialog-with-a--Parent-Child-Relationship.)
+    * [How To: Remove EditLinks from editor on a condition. (by Stixoffire)](https://github.com/volkanceylan/Serenity/wiki/Conditionally-disable-the-EditLinks-in-a-Detail-Editor-that-is-part-of--MasterDialog-with-a--Parent-Child-Relationship.)
