@@ -1,4 +1,4 @@
-# A simple notification with SignalR in Serene/StartSharp (.NET Core version)
+This article is to demonstrate how to use SignalR in Serene/StartSharp (.NET core version)
 
 ## Server Side
 
@@ -266,5 +266,7 @@ public Result<ServiceResponse> Login(LoginRequest request)
 ```
 
 If you compare code above with the source [`WebSecurityHelper.SetAuthenticationTicket`](https://github.com/volkanceylan/Serenity/blob/master/Serenity.Web/Security/WebSecurityHelper.cs#L56). There is no much difference. The only difference is that I specified the authentication type in `GenericIdentity` ctor. As long as the authentication type is not null or empty string, `User.Identity.IsAuthenticated` will return correct value.
- 
+
+[[https://github.com/wezmag/wezmag.github.io/blob/master/Images/SignalRSerene/Image%206.jpg|alt=]]
+
 [GenericIdentity ctor](https://docs.microsoft.com/en-us/dotnet/api/system.security.principal.genericidentity.-ctor?view=netcore-3.1#System_Security_Principal_GenericIdentity__ctor_System_String_System_String_)
