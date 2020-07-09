@@ -38,6 +38,7 @@ When creating a tutorial or how-to, kindly include as many of the following info
 * [Audit Log for Insert, Update and Delete using Single Table](https://github.com/volkanceylan/Serenity/wiki/Auditing:-Audit-Log-for-Insert-Update-and-Delete-using-Single-Table)
     * [How to add details to the Auditing Example found in this WIKI](https://github.com/volkanceylan/Serenity/wiki/Audit-Details-in-the-XYZ-form-as-Master-Detail-relation.)
 * [Group notifications with SignalR (by marcobisio)](https://github.com/volkanceylan/Serenity/wiki/Realtime:-Group-notifications-with-SignalR-(by-marcobisio))
+* [A simple notification with SignalR in Serene/StartSharp (.NET Core version)](https://github.com/volkanceylan/Serenity/wiki/A-simple-notification-with-SignalR-in-Serene-StartSharp-(.NET-Core-version))  by [@wezmag](https://github.com/wezmag)
 * [LinkingSetRelation Explanation by jsbUSMC](https://github.com/volkanceylan/Serenity/wiki/LinkingSetRelation-Explanation)
 * [Loading default data in a PropertyPanel with form](https://github.com/volkanceylan/Serenity/wiki/Set-Default-Values:-Loading-default-data-in-a-PropertyPanel-with-form)
 * [Optimistic locking support for MS SQL Server by hannesb](https://github.com/volkanceylan/Serenity/wiki/Database:-Optimistic-locking-support-for-MS-SQL-Server-by-hannesb)
