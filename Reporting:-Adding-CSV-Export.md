@@ -39,11 +39,7 @@ namespace Serenity.Reporting
 
 ```cs
 using System;
-#if ASPNETCORE
 using Microsoft.AspNetCore.Mvc;
-#else
-using System.Web.Mvc;
-#endif
 
 namespace Serenity.Web
 {
@@ -67,9 +63,7 @@ namespace Serenity.Web
 **CsvReportGenerator.cs**
 
 ```cs
-#if COREFX
 using FastMember;
-#endif
 using CsvHelper;
 using Serenity.Data;
 using System;
@@ -148,7 +142,7 @@ namespace Serenity.Reporting
                 throw new ArgumentNullException("rows");
 
             options = options ?? new CsvExportOptions();
-            var config = new CsvHelper.Configuration.Configuration();
+            var config = new CsvHelper.Configuration.CsvConfiguration(options.Culture);
             if (options.Culture != null)
                 config.CultureInfo = options.Culture;
             if (options.Delimiter != null)
