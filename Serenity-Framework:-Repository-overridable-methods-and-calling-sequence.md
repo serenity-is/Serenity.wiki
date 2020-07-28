@@ -84,7 +84,7 @@ Calling sequence of the overiddable methods:
 1. protected override void **OnReturn()**  // Last called
 
 
-# RETRIVE HANDLER 
+# RETRIEVE HANDLER 
 **MyRetrieveHandler : RetrieveRequestHandler<MyRow>**
 
 Properties:
