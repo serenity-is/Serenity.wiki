@@ -4,7 +4,7 @@ Just messing around Material Design to get rid of adminLTE classical design buil
 Just an alternative to the [Bootstrap Switch design](Bootstrap-Switch-plugin) , more simple, though, but with working ReadOnly for editor just like using BooleanEditor.
 
 ### BooleanSwitchEditor
-````
+````typescript
 namespace YourProjectName {
 
     /**
@@ -91,7 +91,7 @@ namespace YourProjectName {
 ````
 
 ### CSS:
-````
+````css
 
 .s-BooleanSwitchEditor > input[type="checkbox"] {
     display: none;
@@ -152,9 +152,9 @@ namespace YourProjectName {
 ````
 
 Use it in your XYZForm.cs
-````
- [BooleanSwitchEditor(Css = "label-success")]
-        public bool? IsTechnicianArrived { get; set; }
+````csharp
+   [BooleanSwitchEditor(Css = "label-success")]
+   public bool? IsTechnicianArrived { get; set; }
 ````
 ![](https://image.ibb.co/n1xPT5/Capturar.png)
 
