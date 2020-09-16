@@ -41,7 +41,7 @@ Grid resizes to half width and "dialog" for a new (add) or current (edit) row wi
 ```ts
 namespace [YOUR_NAMESPACE].Common {
 
-    export class MySlilerRevealOptions {
+    export class MySliderRevealOptions {
         initDialog: () => Serenity.EntityDialog<any, any>;
         onDataChangeCallback?: () => void;
         sliderWidth?: any;
@@ -54,7 +54,7 @@ namespace [YOUR_NAMESPACE].Common {
     }
 
     @Serenity.Decorators.registerClass()
-    export class MySlilerReveal extends Serenity.TemplatedWidget<MySlilerRevealOptions> {
+    export class MySliderReveal extends Serenity.TemplatedWidget<MySliderRevealOptions> {
 
         private slider: JQuery;
         private overlayDiv: JQuery = $(`<div class="custom-slide-reveal-overlay ui-dialog" style="position: fixed; top: 0px; left: 0px; height: 100%; width: 100%; background-color: rgba(0, 0, 0, 0.5);"></div>`);
@@ -63,7 +63,7 @@ namespace [YOUR_NAMESPACE].Common {
         private btnPreviousRecord: JQuery = $(`<div class="tool-button btn-previous-record icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-backward text-purple"></i> Previous</span></div></div>`);
         private btnNextRecord: JQuery = $(`<div class="tool-button btn-next-record icon-tool-button" style="display: none"><div class="button-outer"><span class="button-inner"><i class="fa fa-step-forward text-purple"></i> Next</span></div></div>`);
 
-        constructor(container: JQuery, opt?: MySlilerRevealOptions) {
+        constructor(container: JQuery, opt?: MySliderRevealOptions) {
             super(container, opt);
 
             this.dlg = this.options.initDialog();
