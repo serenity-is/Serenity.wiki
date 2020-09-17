@@ -9,6 +9,7 @@ If you have something you would like to share feel free to create a page and sha
 * [Editor Types](https://github.com/volkanceylan/Serenity/wiki/Editors:-Editor-Types)
 * [Form and Dialog](https://github.com/volkanceylan/Serenity/wiki/UI:-Form-and-Dialog)
 * [Lookups](https://github.com/volkanceylan/Serenity/wiki/Lookups)
+* [How to fix Javascript Intellisense in cshtml](https://github.com/volkanceylan/Serenity/wiki/Entity-Framework:-How-to-fix-Javascript-Intellisense in-cshtml)
 * [FAQ](https://github.com/volkanceylan/Serenity/wiki/*Frequently-Asked-Questions)
 * [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](https://github.com/volkanceylan/Serenity/wiki/*Troubleshooting)
