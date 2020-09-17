@@ -1,5 +1,5 @@
 
-
+Note: This will work on 2017 and above. Tested on visual studio 2019 
 1. Remove _references.js files
 2. Add jsconfig.json
 ``` ts
