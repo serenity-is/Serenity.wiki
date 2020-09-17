@@ -4,6 +4,7 @@ Note: This will work on 2017 and above. Tested on visual studio 2019
 2. Add jsconfig.json
 ``` ts
 {
+ "compilerOptions": {"experimentalDecorators": true},
   "include": [
     "./typings/serenity/Serenity.CoreLib.d.ts",
     "./typings/jspdf/jspdf.autotable.d.ts",
