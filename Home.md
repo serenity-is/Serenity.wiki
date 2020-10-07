@@ -20,6 +20,7 @@ If you have something you would like to share feel free to create a page and sha
 Confused or lost? You can ask help by filing an issue: to get effective results, first check out the following:
 * [Issue Guidelines](https://github.com/volkanceylan/Serenity/wiki/*Issue-Guidelines)
 * You can also seek guidance in Slack team: [https://serenityplatform.slack.com](https://serenityplatform.slack.com). Get your [self-invite here](https://serenityslackinvitation.herokuapp.com).
+* All of "How do I?" and "I got this error, why?" questions can be posted on stackoverflow with "serenity-platform" tag.  https://stackoverflow.com/tags/serenity-platform
 
 # Contribution Guide
 When creating a tutorial or how-to, kindly include as many of the following info as possible:
