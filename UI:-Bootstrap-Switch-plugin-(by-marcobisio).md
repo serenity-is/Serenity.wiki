@@ -2,7 +2,7 @@
 
 See original post: https://github.com/volkanceylan/Serenity/issues/1439
 
-Dear all, in this simple guide I'll explain how to add and use the Bootstrap Switch plugin (http://www.bootstrap-switch.org).
+Dear all, in this simple guide I'll explain how to add and use the Bootstrap Switch plugin (https://github.com/Bttstrp/bootstrap-switch).
 
 ![](https://xmvypq.by3302.livefilestore.com/y3m_9NwzBuvdLHQo9mVu972rDIpNkdp030lUXNRI2Q_T0rPwUcM2x8WfmC974GyN2rA7rz3RprZV_p4DZzgTcIUwoc_WkypTijo06Xe2zND45L1VXVZR9hEjiLjq9RLPJxYVGdi2Pue-LQX39_LsPKgq24PmeNYBEhC_XhDNTc4FqI?width=648&height=474&cropmode=none)
 
