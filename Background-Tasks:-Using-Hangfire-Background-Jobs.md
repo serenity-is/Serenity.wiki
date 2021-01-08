@@ -4,6 +4,13 @@ If you want to run background jobs with Serenity and would like to make use of [
 
 ## Step 1: Add NuGet packages
 
+### If you're using .NET Core
+```
+Hangfire.AspNetCore
+Hangfire.Core
+Hangfire.SqlServer
+```
+
 ### If you're using ASP.NET
 ```
 Hangfire.AspNet
@@ -14,14 +21,79 @@ Microsoft.Owin.Host.SystemWeb
 Owin
 ```
 
-### If you're using .NET Core
-```
-Hangfire.AspNetCore
-Hangfire.Core
-Hangfire.SqlServer
+## Step 2: Add Permission Key
+Create a new permission key in `Modules/Administration/AdministrationPermissionKeys.cs`
+```cs
+// .......
+    [NestedPermissionKeys]
+    [DisplayName("Administration")]
+    public class PermissionKeys
+    {
+        // Add this key
+        [Description("Background Jobs")]
+        public const string BackgroundJob = "Administration:BackgroundJob";
+// .......
 ```
 
-## Step 2: Configure Startup.cs
+## Step 3: Configure Startup.cs
+
+### If you're using .NET Core
+Edit `Startup.cs` in `Initialization`
+
+```cs
+// .......
+using Hangfire;
+using Hangfire.SqlServer;
+using Hangfire.Dashboard;
+using Hangfire.Annotations;
+// .......
+        public void ConfigureServices(IServiceCollection services)
+        {
+// .......
+            services.AddHangfire(configuration => configuration
+                .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+                .UseSimpleAssemblyNameTypeSerializer()
+                .UseRecommendedSerializerSettings()
+                // Reference the Default connection. If you want to add a new connection to 
+                // Hangfire's database then remember to add this connection in your appsettings.json                
+                .UseSqlServerStorage(Configuration.GetValue<string>("Data:Default:ConnectionString"), new SqlServerStorageOptions
+                {
+                    CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+                    SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+                    QueuePollInterval = TimeSpan.Zero,
+                    UseRecommendedIsolationLevel = true,
+                    UsePageLocksOnDequeue = true,
+                    DisableGlobalLocks = true
+                })
+            );
+
+            // Add the processing server as IHostedService
+            services.AddHangfireServer();
+        } // end of ConfigureServices
+
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory, IAntiforgery antiforgery)
+        {
+// .......
+            app.UseHangfireDashboard("/jobs", new DashboardOptions()
+            {
+                Authorization = new[] { new HangfireAuthorizeFilter() }
+            });
+
+            // Setting up some example jobs
+            // BackgroundJob.Enqueue<Common.Jobs.SimpleJob>(job => job.Run());
+            // RecurringJob.AddOrUpdate<Common.Jobs.SimpleJob>(job => job.Run(), Cron.Hourly);
+            // RecurringJob.AddOrUpdate<Common.Jobs.SimpleJob>(job => job.Run(), "0 * * * *");
+        } // end of Configure
+
+        public class HangfireAuthorizeFilter : IDashboardAuthorizationFilter
+        {
+            public bool Authorize([NotNull] DashboardContext context)
+            {
+                return Authorization.HasPermission(Administration.PermissionKeys.BackgroundJob);
+            }
+        }
+```
 
 ### If you're using ASP.NET
 Add a file `Startup.cs` in `App_Start`
@@ -91,74 +163,14 @@ namespace YourAwesomeProject
 }
 ```
 
-### If you're using .NET Core
-Edit `Startup.cs` in `Initialization`
+## Step 4: Add a Navigation Item
+In `Modules/Administration`, update `AdministrationNavigation.cs`
 
 ```cs
-// .......
-using Hangfire;
-using Hangfire.SqlServer;
-using Hangfire.Dashboard;
-using Hangfire.Annotations;
-// .......
-        public void ConfigureServices(IServiceCollection services)
-        {
-// .......
-            services.AddHangfire(configuration => configuration
-                .SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
-                .UseSimpleAssemblyNameTypeSerializer()
-                .UseRecommendedSerializerSettings()
-                // Reference the Default connection. If you want to add a new connection to 
-                // Hangfire's database then remember to add this connection in your appsettings.json                
-                .UseSqlServerStorage(Configuration.GetValue<string>("Data:Default:ConnectionString"), new SqlServerStorageOptions
-                {
-                    CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
-                    SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
-                    QueuePollInterval = TimeSpan.Zero,
-                    UseRecommendedIsolationLevel = true,
-                    UsePageLocksOnDequeue = true,
-                    DisableGlobalLocks = true
-                })
-            );
-
-            // Add the processing server as IHostedService
-            services.AddHangfireServer();
-        } // end of ConfigureServices
-
-        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory, IAntiforgery antiforgery)
-        {
-// .......
-            app.UseHangfireDashboard("/jobs", new DashboardOptions()
-            {
-                Authorization = new[] { new CustomAuthorizeFilter() }
-            });
-
-            // Setting up some example jobs
-            // BackgroundJob.Enqueue<Common.Jobs.SimpleJob>(job => job.Run());
-            // RecurringJob.AddOrUpdate<Common.Jobs.SimpleJob>(job => job.Run(), Cron.Hourly);
-            // RecurringJob.AddOrUpdate<Common.Jobs.SimpleJob>(job => job.Run(), "0 * * * *");
-
-            DataMigrations.Initialize();
-        } // end of Configure
-
-        public class CustomAuthorizeFilter : IDashboardAuthorizationFilter
-        {
-            public bool Authorize([NotNull] DashboardContext context)
-            {
-                return Authorization.HasPermission(Administration.PermissionKeys.Security);
-            }
-        }
+[assembly: NavigationLink(9000, "Administration/Background Jobs", url: "~/jobs", permission: YourAwesomeProject.Administration.PermissionKeys.BackgroundJob, icon: "fa-refresh", Target = "_blank")]
 ```
 
-## Step 3: Add a Navigation Item
-`Modules/Administration`, update `AdministrationNavigation.cs`
-
-```cs
-[assembly: NavigationLink(9000, "Administration/Background Jobs", url: "~/jobs", permission: YourAwesomeProject.Administration.PermissionKeys.Security, icon: "fa-refresh")]
-```
-
-## Step 4: Create a Simple Job
+## Step 5: Create a Simple Job
 Add a folder in `Modules/Common` called `Jobs`
 
 Create a file called `SimpleJob.cs`, with the following contents:
@@ -179,7 +191,7 @@ namespace YourAwesomeProject.Common.Jobs
 }
 ```
 
-## Step 5: Test it out
+## Step 6: Test it out
 Uncomment the example jobs in your `Startup.cs`.
 ```cs
             // Setting up some example jobs
