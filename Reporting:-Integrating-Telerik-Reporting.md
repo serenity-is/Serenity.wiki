@@ -4,7 +4,7 @@
 
 It is paid-for, and you can look at pricing [here](https://www.telerik.com/purchase/individual/reporting.aspx).
 
-## Step 1: Download and add NuGet packages
+## 1. Download and add NuGet packages
 
 Download the NuGet packages from your [Telerik dashboard](https://www.telerik.com/account/product-download).
 
@@ -61,7 +61,7 @@ Telerik.Reporting.XpsRendering
 ```
 ***
 
-## Step 2: Add Javascript libraries
+## 2. Add Javascript libraries
 
 In your `Scripts` directory, add a directory called `telerik`.
 
@@ -72,7 +72,7 @@ Inside this directory, add these files:
 [telerikReportViewer.kendo-14.0.20.115.min.js](https://demos.telerik.com/reporting/ReportViewer/js/telerikReportViewer.kendo-14.0.20.115.min.js)
 
 
-## Step 3: Add a Report page to your project
+## 3. Add a Report page to your project
 
 Inside `Modules/Common/Reporting`
 
@@ -235,7 +235,7 @@ namespace YourAwesomeProject
 ```
 ***
 
-## Step 4: Add code to your app's initialisation
+## 4. Add code to your app's initialisation
 
 ### .NET Core version
 
@@ -303,7 +303,7 @@ Then add this middle line inside the `Application_Start` method:
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
 ```
 
-## Step 5: Add a report connection string
+## 5. Add a report connection string
 
 ### .NET Core version
 
@@ -338,7 +338,7 @@ Add this to your Web.config
 
 _Note that the connection string name `Telerik.Reporting.Examples.CSharp.Properties.Settings.TelerikConnectionString` comes from the demos and is used by the demo reports. During installation you can choose to add a demo database where it sets up an AdventureWorks database for you._
 
-## Step 6: Test it out
+## 6. Test it out
 Inside the `ReportsController.cs` we set the `reportsPath` variable to `App_Data/Reports`. 
 
 Place your report (.trdp) files in this folder, and be sure to reference the correct initial page in the `ReportPage.cshtml` file (check the comments in it).
