@@ -2,7 +2,7 @@
 
 If you want to run background jobs with Serenity and would like to make use of [Hangfire](https://www.hangfire.io/) then this is a handy guide to get you started.
 
-## Step 1: Add NuGet packages
+## 1. Add NuGet packages
 
 ### If you're using .NET Core
 ```
@@ -21,7 +21,7 @@ Microsoft.Owin.Host.SystemWeb
 Owin
 ```
 
-## Step 2: Add Permission Key
+## 2. Add Permission Key
 Create a new permission key in `Modules/Administration/AdministrationPermissionKeys.cs`
 ```cs
 // .......
@@ -35,7 +35,7 @@ Create a new permission key in `Modules/Administration/AdministrationPermissionK
 // .......
 ```
 
-## Step 3: Configure Startup.cs
+## 3. Configure Startup.cs
 
 ### If you're using .NET Core
 Edit `Startup.cs` in `Initialization`
@@ -163,14 +163,14 @@ namespace YourAwesomeProject
 }
 ```
 
-## Step 4: Add a Navigation Item
+## 4. Add a Navigation Item
 In `Modules/Administration`, update `AdministrationNavigation.cs`
 
 ```cs
 [assembly: NavigationLink(9000, "Administration/Background Jobs", url: "~/jobs", permission: YourAwesomeProject.Administration.PermissionKeys.BackgroundJob, icon: "fa-refresh", Target = "_blank")]
 ```
 
-## Step 5: Create a Simple Job
+## 5. Create a Simple Job
 Add a folder in `Modules/Common` called `Jobs`
 
 Create a file called `SimpleJob.cs`, with the following contents:
@@ -191,7 +191,7 @@ namespace YourAwesomeProject.Common.Jobs
 }
 ```
 
-## Step 6: Test it out
+## 6. Test it out
 Uncomment the example jobs in your `Startup.cs`.
 ```cs
             // Setting up some example jobs
