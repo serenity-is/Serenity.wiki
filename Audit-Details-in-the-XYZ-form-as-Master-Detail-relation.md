@@ -1,13 +1,11 @@
-# **AUDIT DETAILS IN XYZDIALOG.**
+# Audit Details IN XyzDialog
+
+I used the [example for auditing that can be found in the WIKI](https://github.com/serenity-is/Serenity/wiki/Auditing:-Audit-Log-for-Insert-Update-and-Delete-using-Single-Table) to create an auditing system for my project - I find that it is functional and works for my purposes. 
 
 
-***
-I used the [example for auditing that can be found in the WIKI](https://github.com/volkanceylan/Serenity/wiki/Auditing:-Audit-Log-for-Insert-Update-and-Delete-using-Single-Table) to create an auditing system for my project - I find that it is functional and works for my purposes. 
+While I could do a straight listing of the AuditLogRow I felt it lacked some user friendly non-technical functionality that might be useful to some of the system administrators checking on who is changing what. 
 
-
-While I could do a straight listing of the auditlogrow I felt it lacked some user friendly non-technical functionality that might be useful to some of the system administrators checking on who is changing what. 
-
-I was originally wanting a way to show the auditing for a particular table and to do it dynamically or at least Generically rather than having a lot of classes to accomplish this. Accomplishing that task seemed to be a bit of a challenge that requires more of my time than I have right now, so I have implemented this method that I outline here. I know that my original plan can be done and in the future if I find the time I will try to accomplish something on the order of AuditLog<T>. 
+I was originally wanting a way to show the auditing for a particular table and to do it dynamically or at least Generically rather than having a lot of classes to accomplish this. Accomplishing that task seemed to be a bit of a challenge that requires more of my time than I have right now, so I have implemented this method that I outline here. I know that my original plan can be done and in the future if I find the time I will try to accomplish something on the order of `AuditLog<T>`. 
 
 So one of the ways I found was to utilize the master-detail approach so that for any given record I could easily see the changes on that specific record. Again this method is not the ideal way I had originally desired but it works for right now as long as I have an idea of the 'record' that I am interested in seeing those changes.
 
@@ -17,11 +15,10 @@ An example screenshot is below
 
 
 
-
 Note: the Column TableName has been renamed to Tablename so as to not create conflicts with the KeyWord.
 
 
-```
+```cs
 //=====================================================
 // MyTblRow.cs
 //=====================================================
@@ -55,7 +52,7 @@ Note: the Column TableName has been renamed to Tablename so as to not create con
 
 ```
 
-```
+```ts
 //=====================================================
 // MyTblForm.ts
 //=====================================================
@@ -76,8 +73,7 @@ Note: the Column TableName has been renamed to Tablename so as to not create con
 
 ```
 
-```
-
+```ts
 //=====================================================
 // AuditLogDetailEditor.ts
 //=====================================================
@@ -112,8 +108,7 @@ namespace MyProject.MyModuleDB {
 
 ```
 
-```
-
+```ts
 //=====================================================
 // AuditLogDetailDialog.ts
 //=====================================================
@@ -137,8 +132,7 @@ namespace MyProject.MyModuleDB {
 
 ```
 
-```
-
+```cs
 //=====================================================
 // AuditLogDetailColumns.cs
 //=====================================================
@@ -186,8 +180,7 @@ namespace MyProject.MyModuleDB.Columns
 
 ```
 
-```
-
+```cs
 //=====================================================
 // AuditLogDetailReport.cs
 //=====================================================
@@ -247,8 +240,7 @@ namespace MyProject.MyModuleDB
 
 ```
 
-```
-
+```cshtml
 //=====================================================
 //  AuditLogDetailReport.cshtml JUST QUICK MARK UP.
 //=====================================================
