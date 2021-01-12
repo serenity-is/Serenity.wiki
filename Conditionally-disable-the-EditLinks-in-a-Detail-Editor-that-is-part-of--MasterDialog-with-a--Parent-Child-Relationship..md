@@ -1,6 +1,6 @@
 # HOW TO: 
 ## Conditionally Disable Edit Links:
-## In an XYZdetaileditor that is the related part of a Master Dialog.
+## In an XyzDetailEditor that is the related part of a Master Dialog.
 
 ***
 
@@ -39,7 +39,7 @@ Add the code to the dialog that contains your editor (if you need to) and your c
 
 **In Slick.Grid.js **
 
-```
+```js
 function render() {
     ...
     renderRows(rendered);
@@ -49,7 +49,7 @@ function render() {
 ```
 
 **Add a new event handler to the 'public API': somewhere around line 5040ish**
-```
+```js
 "onRenderCompleted":            new Slick.Event(),
 ```
 
@@ -57,7 +57,7 @@ function render() {
 ***
 **Bind to the new event in your code:**
 ***
-```
+```js
 grid.onRenderCompleted.subscribe(function() {
     alert('onRenderCompleted');
     console.log('onRenderCompleted');
@@ -67,7 +67,7 @@ grid.onRenderCompleted.subscribe(function() {
 **In Serenity.CoreLib.Js**
 ***
 at:[Line 15179 ish]
-```
+```js
 RemoteView(options) {
 
 ...
@@ -94,9 +94,9 @@ java -jar D:\Development\ClosureCompiler\closure-compiler.jar --js D:\Projects\P
 
 ```
 ***
-##In your XYZEditor ##
+##In your XyzEditor ##
 ***
-```
+```ts
        constructor(container: JQuery) {
             super(container);
 
@@ -165,7 +165,7 @@ java -jar D:\Development\ClosureCompiler\closure-compiler.jar --js D:\Projects\P
 
 
 ### Last of all the CSS to be placed in your site.mydb.less
-```
+```less
 .isDisabled {
     cursor: not-allowed;
     opacity: 0.5;
@@ -178,5 +178,3 @@ java -jar D:\Development\ClosureCompiler\closure-compiler.jar --js D:\Projects\P
     text-decoration: none;
 }
 ```
-
-
