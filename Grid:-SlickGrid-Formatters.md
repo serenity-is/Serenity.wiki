@@ -7,7 +7,7 @@ Hi, everyone. So, as Serenity relies on the SlickGrid to show your Data, I thoug
 ***
 
 ## 1) Currency Formatter - Thanks to [SimeonDD](https://github.com/SimeonDD) See Issue [#1077](https://github.com/volkanceylan/Serenity/issues/1077)
-````
+```ts
 namespace YourProjectNameHere {
 
     @Serenity.Decorators.registerFormatter()
@@ -45,11 +45,11 @@ namespace YourProjectNameHere {
 
     }
 }
-````
+```
 
 Then, you just call:
 
-````
+```cs
 [CurrencyFormatter(CultureName = "en-US", CurrencyName = "EUR")]
 public Decimal Q1Budget { get; set; }
 
@@ -58,12 +58,12 @@ public Decimal Q2Budget { get; set; }
 
 [CurrencyFormatter]
 public Decimal Q3Budget { get; set; }
-````
+```
 
 ## 2) TextArea new lines Formatter - See issue [#1229]
 It's just to replicate new lines entered in TextArea Field to the column on Grid and reproduce it to the exported PDF
 
-````
+```ts
 namespace yourProject {
 
     @Serenity.Decorators.registerFormatter()
@@ -91,22 +91,20 @@ namespace yourProject {
 
     }
 }
-````
+```
 
 Then just use it:
-````
+```cs
 [TextAreaColumnFormatter ]
 public String SomeTextAreaField { get; set; }
-````
-
-
+```
 
 ## 3) Generic Use for styling
 You can also have css styling... Just for quick demo. 
 Let's see an example:
 ![](https://i.imgsafe.org/fee140c2d3.png)
 
-````
+```ts
 namespace yourProject {
 
     @Serenity.Decorators.registerFormatter()
@@ -133,9 +131,9 @@ namespace yourProject {
 
     }
 }
-````
+```
 Use it
-````
+```cs
 [Width(80), AlignRight, TestFormatter]
 public Decimal UnitPrice { get; set; }
 
@@ -144,12 +142,12 @@ public Int16 UnitsInStock { get; set; }
 
 [Width(80), AlignRight, TestFormatter]
 public Int16 UnitsOnOrder { get; set; }
-````
+```
 
 ## 4) Percentage Formatter - Thanks to [StewartCossey](https://github.com/cossey)
 If you have fractional values in your databases that are used as percentages then this formatter will convert them - ie: the column value `0.1520` would be converted to the output `15.20%`.
 
-```cs
+```ts
 namespace yourNamespace {
 
     /**
