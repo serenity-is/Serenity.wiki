@@ -20,7 +20,7 @@ After following the main Serenity Guide on setting up a multi-tenant project.
 1. Ensure the parent table has a column called TenantId with a data type of int and set to not null
 2. Using sergen, create the child table's forms
 3. In Module\Parent\\*Row.cs file add:
-```
+```cs
 ...
 using Project.Administration;
 using Project.Administration.Entities;
@@ -42,7 +42,7 @@ public Int32Field TenantIdField
 ```
 4. To hide the tenant on Module\Parent\*Form.cs from none-Admins: 
 * In Module\Parent\\*Dialog.ts file add:
-```
+```ts
 // Hide TenantId unless have permission
 protected getPropertyItems() {
 	var items = super.getPropertyItems();
@@ -52,7 +52,7 @@ protected getPropertyItems() {
 }
 ```
 * In Module\Parent\\*Row.cs file add:
-```
+```cs
 ...
 using Project.Administration;
 ...
@@ -64,7 +64,7 @@ public Int32? TenantId
 # How to add a Lookup
 1. To the child being looked up, add a lookup script definition to the top of the Module\Child\\*Row.cs file:
    * If the child being looked up is not multi-tenant:
-```
+```cs
 ...
 [LookupScript("Module.Child")]
 public sealed class ChildRow : Row, IIdRow, INameRow
@@ -72,7 +72,7 @@ public sealed class ChildRow : Row, IIdRow, INameRow
 ...
 ```
    * If the child being looked up is multi-tenant:
-```
+```cs
 ...
 [LookupScript("Module.Child", LookupType = typeof(MultiTenantRowLookupScript<>))]
 public sealed class ChildRow : Row, IIdRow, INameRow, IMultiTenantRow
@@ -80,7 +80,7 @@ public sealed class ChildRow : Row, IIdRow, INameRow, IMultiTenantRow
 ...
 ```
 2. To the parent which is using the child lookup add to the Module\Parent\\*Row.cs file:
-```
+```cs
 ...
 [LookupEditor(typeof(ChildRow), InplaceAdd = false)]
 ...
