@@ -3,9 +3,9 @@ First this code was produced by John Ranger, I am posting here as it had been re
 Code for the Cache invalidate on Server side  Serenity 1.9.9-based app.
 Create an MVC Controller with the following code inside:
 
-```
- using Serenity;
- using System.Web.Mvc;
+```cs
+using Serenity;
+using System.Web.Mvc;
 
 namespace ClientAndAssetManagement.Modules.Common.Control
 {
@@ -31,14 +31,21 @@ namespace ClientAndAssetManagement.Modules.Common.Control
 
 Call the code from where you Need to invalidate the Cache like this:
 
-`http://your serenity app/Control/InvalidateCache`
+`http://your.serenity.app/Control/InvalidateCache`
 
 As a result you will get a json Feedback with either
-`{ result: "ok"}`
+
+```json
+{ "result": "ok"}
+```
 or
-`{ result: "not ok"}`
+```json
+{ "result": "not ok"}
+```
 
 Bonus:
 From within Powershell, call it like this:
 
-`$result= Invoke-RestMethod -uri "http://your serenity Webpage/control/invalidatecache"`
+```powershell
+$result= Invoke-RestMethod -uri "http://your.serenity.app/control/invalidatecache"
+```
