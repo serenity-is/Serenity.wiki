@@ -26,7 +26,7 @@ You'll want to add the 3 general files in a folder you can easily reference for 
 
 Next, add the module-specific files to your module and edit the root namespace as well as the any sections labelled as `myModule` like the class name in `myModuleExcelImportEndpoint.cs`.
 
-```
+```cs
 [ConnectionKey(typeof(MyRow)), ServiceAuthorize]
 public class myModuleExcelImportController : ServiceEndpoint
 {
@@ -37,7 +37,7 @@ public class myModuleExcelImportController : ServiceEndpoint
 
 In the `myModuleImportDialog.ts`, you'll want to update the class name as well as making sure the correct service is called. Additionally, if you use lookups, you'll want to reload those. 
 
-```
+```ts
  @Serenity.Decorators.registerClass()
     export class myModuleExcelImportDialog extends Serenity.PropertyDialog<any, any> {
 
@@ -68,7 +68,7 @@ To add Exception headers use `exceptionHeaders.Add(myFields.someField.Title)`. Y
 
 To add the handlers you'll have to add a specific codeset. 
 
-```
+```cs
 entType = jImpHelp.entryType.String; //<--Update Me according to type of field to merge with
 fieldTitle = myFields.someField.Title;//<--Update Me
 obj = myImpHelp.myExcelVal(row, myImpHelpExt.GetEntry(headerMap, fieldTitle).Value, worksheet);
@@ -102,7 +102,7 @@ Lastly, you'll want to edit your `myImportFields.cs` file. Here you create the h
 
 To update the enum, just add the field you wish to create to the list like with any other enum: 
 
-```
+```cs
 public enum entryType
 {
     String = 1,
@@ -114,7 +114,7 @@ public enum entryType
 
 You can then update the `myImportEntry` by adding the case to the switch:
 
-```
+```cs
 public static object myImportEntry(List<object> myVal, List<string> myErrors, List<string> expectedHeader, int row, entryType myType, IDbConnection myConnection)
 {
     object myField = null;
@@ -156,7 +156,7 @@ public static object myImportEntry(List<object> myVal, List<string> myErrors, Li
 
 
 All that is left is to add the button to the `myModuleGrid.ts`:
-```
+```ts
 getButtons() {
     var buttons = super.getButtons();
     var MyRow = CustomerRow.Fields;
@@ -192,7 +192,7 @@ getButtons() {
 ## Examples of Custom Handlers 
 
 Joint Field with a Single Required Field:
-```
+```cs
 public static Int32 oneValJoin(IDbConnection myConnection, List<String> myErrors, int row, string expectedHeader, dynamic val)
 {
     string wsField = Convert.ToString(val);
@@ -204,7 +204,7 @@ public static Int32 oneValJoin(IDbConnection myConnection, List<String> myErrors
         try
         {
             var newRow = myConnection.InsertAndGetID(new AddressLogRow { Floor = wsField, Room  = "(Imported Field)" }); //create new entry
-            myErrors.Add("Warning: On Row " + row + ": Entity with name " + wsField+ " was not found so it was added.");
+            myErrors.Add("Warning: On Row " + row + ": Entity with name " + wsField + " was not found so it was added.");
             return Convert.ToInt32(newRow);
         }
         catch (IOException e)
@@ -217,7 +217,7 @@ public static Int32 oneValJoin(IDbConnection myConnection, List<String> myErrors
 ```
 
 Joint Field with Multiple Required Fields: 
-```
+```cs
 public static Int32 multiValJoin(IDbConnection myConnection, List<String> myErrors, int row, List<string>expectedHeader, List<dynamic> val)
 {
     string[] wsField = new string[] { Convert.ToString(val[0]), Convert.ToString(val[1]) };
