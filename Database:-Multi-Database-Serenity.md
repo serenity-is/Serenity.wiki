@@ -4,11 +4,9 @@ Sample of multi-database Serenity with change at logon screen:
 
 Using the following changes: 
 
-<br>
-
 1. Create a SQL view in all the databases:
 
-```
+```sql
 CREATE VIEW [dbo].[V_PRJ_Empresas] AS
 SELECT ROW_NUMBER() OVER(ORDER BY name ASC) AS ID, NAME AS 'Codigo', E.IDNome AS 'Descricao'
 From 
@@ -18,11 +16,10 @@ From
 Where 
 	s.name LIKE 'PRI%' AND name NOT LIKE 'PRIEMPRE%'
 ```
-<br>
 
 2. Create a ServiceEndpoint descendant class:
 
-```
+```cs
 public class AdvancedServiceEndpoint : ServiceEndpoint
 {
 	public AdvancedServiceEndpoint()
@@ -37,20 +34,16 @@ public class AdvancedServiceEndpoint : ServiceEndpoint
 }
 ```
 
-<br>
-
 3. Change all Enpoints:
 
-```
+```cs
 Example:
 	public class LanguageController : AdvancedServiceEndpoint
 ```
 
-<br>
-
 4. LoginRequest.cs:
 
-```
+```cs
 public class LoginRequest : ServiceRequest
 {                        
 	//[Placeholder("Escolha a empresa")]
@@ -58,14 +51,13 @@ public class LoginRequest : ServiceRequest
 	[Required(true)]
 	[LookupEditor("Tabelas.VPrjEmpresas"), Width(200)]
 
-	...
+	// ...
 }
 ```
-<br>
 
 5. UserDefinition.cs:
 
-```
+```cs
 public class UserDefinition : IUserDefinition
 {
 	public string Id { get { return UserId.ToInvariant(); } }
@@ -96,15 +88,12 @@ public class UserDefinition : IUserDefinition
 		SqlConnections.SetConnection("Default", cb.ConnectionString, cs.ProviderName);
 		#endregion Reconfigura a ligação ao SQL Server
 	}
-...
-
+	// ...
 ```
-
-<br>
 
 6. AccountPage.cs:
 
-```
+```cs
 [RoutePrefix("Account"), Route("{action=index}")]
 public partial class AccountController : Controller
 {
@@ -186,11 +175,10 @@ public partial class AccountController : Controller
 			throw new ValidationError("AuthenticationError", Texts.Validation.AuthenticationError);
 		});
 	}
-	
-...
+	// ...
 }
 ```
 
 I've got a more improved scenario of this behaviour but in general it's like this:
 
-[![](https://i.ytimg.com/vi/LsXTMb1H0qU/hqdefault.jpg)](https://youtu.be/LsXTMb1H0qU "")
+[![](https://i.ytimg.com/vi/LsXTMb1H0qU/hqdefault.jpg)](https://youtu.be/LsXTMb1H0qU)
