@@ -1,3 +1,4 @@
+```cs
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
@@ -13,16 +14,18 @@
                 //options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
                 };
             });
-            ......
-            ......
+            // ...
+            // ...
+
         public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
         {
-        ....
-        ....
-        app.UseDynamicScripts();
-        //use Cors here
-        app.UseCors("AllowAllOrigin");
-        app.UseMvc(routes =>`
-        {
-        });
-        .....
+            // ...
+            // ...
+            app.UseDynamicScripts();
+            // use CORS here
+            app.UseCors("AllowAllOrigin");
+            app.UseMvc(routes =>`
+            {
+            });
+            // ....
+```
