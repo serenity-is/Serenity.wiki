@@ -6,7 +6,7 @@ Being able to add active delete/undelete is simple. Add an "IsActive" Int16 fiel
 
 ### On Row.cs add
 
-```
+```cs
 [ConnectionKey("Default"), TableName("[tbl].[xyz]"), DisplayName("Entries"), InstanceName("Entry"), TwoLevelCached]
 [ReadPermission("Administration:General"), ModifyPermission("Administration:General")]
 public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDeletedRow //<---
@@ -35,7 +35,7 @@ public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDelet
 ```
 
 ### On Repository.cs add
-```
+```cs
 public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
 {
     return new MyUndeleteHandler().Process(uow, request);
@@ -44,7 +44,7 @@ private class MyUndeleteHandler : UndeleteRequestHandler<MyRow> { }
 ```
 
 ### On Endpoint.cs add
-```
+```cs
 [HttpPost, AuthorizeDelete(typeof(MyRow))]
 public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
 {
@@ -53,7 +53,7 @@ public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
 ```
 
 ### On Grid.ts add
-```
+```ts
 namespace FMCorpIntranet.Default {
     
     @Serenity.Decorators.registerClass()
