@@ -24,12 +24,15 @@ Confused or lost? You can ask help by filing an issue: to get effective results,
 
 # Contribution Guide
 When creating a tutorial or how-to, kindly include as many of the following info as possible:
-* Compatible Serenity/Serene Version/s:
-* Modules/Filenames Concerned:
-* Instructions/Step-by-step:
-* Warnings/Important Notes:
-* Examples (Code snippets):
-* Sources/Referenced Issues/Credits:
+* Compatible Serenity/Serene Version/s
+* Modules/Filenames Concerned
+* Instructions/Step-by-step
+* Warnings/Important Notes
+* Examples (Code snippets)
+* Sources/Referenced Issues/Credits
+
+### Note on Wiki page titles
+Per [Github's documentation](https://docs.github.com/en/free-pro-team@latest/github/building-a-strong-community/adding-or-editing-wiki-pages#about-wiki-filenames), please don't use the following characters in wiki pages titles: `\ / : * ? " < > |`. It can cause file name issues when editing the wiki locally.
 
 # How to's - (contributions and tutorials)
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)](https://github.com/volkanceylan/Serenity/wiki/Security:-Preventing-CSRF-attacks-(Implementing-AntiForgery))
