@@ -13,7 +13,7 @@ In order to accomplish this we must retrieve UnitPrice from the record in the It
 
 In the example below , MyProperty is unitPrice; yourClass is Item.
 
-```
+```ts
 XYZeditor{
     // some properties here ....
         constructor() {
