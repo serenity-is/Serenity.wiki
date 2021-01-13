@@ -8,7 +8,7 @@ But they don't have unlimited spare time. Still, they are willing to offer some 
 
 If your issue is closed and you are redirected here, please try to understand our reasoning, and follow these steps:
 
-- Read the Serenity Guide ([which can be found here](https://github.com/serenity-is/Serenity/discussions)) and follow the tutorials and how-to section carefully. Most of the time your answer lays there, but you probably missed it.
+- Read the Serenity Guide ([which can be found here](https://serenity.is/docs/)) and follow the tutorials and how-to section carefully. Most of the time your answer lays there, but you probably missed it.
 - Have a look at FAQ and WIKI in this site.
 - Make sure you check prior issues first, there is a search functionality in GitHub issues, just type relevant words
 - See samples under Basic Samples section of [Serene Demo](http://serenity.is/demo)
