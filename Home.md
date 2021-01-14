@@ -51,9 +51,9 @@ Per [Github's documentation](https://docs.github.com/en/free-pro-team@latest/git
 * [Optimistic locking support for MS SQL Server by hannesb](https://github.com/serenity-is/Serenity/wiki/Database:-Optimistic-locking-support-for-MS-SQL-Server-by-hannesb)
 * [Header and Footer in wkhtmltopdf reports](https://github.com/serenity-is/Serenity/wiki/Reporting:-How-to-add-Header-and-Footer-in-WKHTMLTOPDF-report)
 * SlickGrid
-    * [SlickGrid Column Picker (by marcobisio)](SlickGrid-Column-Picker-(by-marcobisio))
-    * [SlickGrid AutoColumn resize](Slickgrid-AutoColumn-resize)
-    * [SlickGrid Formatters](SlickGrid-Formatters)
+    * [SlickGrid Column Picker (by marcobisio)](Grid:-SlickGrid-Column-Picker-(by-marcobisio))
+    * [SlickGrid AutoColumn resize](Grid:-Slickgrid-AutoColumn-resize)
+    * [SlickGrid Formatters](Grid:-SlickGrid-Formatters)
 * UI
     * [Customizing the Login Screen](https://github.com/serenity-is/Serenity/wiki/UI:-Customizing-the-Login-Screen)
     * [User image at login (by edson)](https://github.com/serenity-is/Serenity/wiki/UI:-User-image-at-login)
