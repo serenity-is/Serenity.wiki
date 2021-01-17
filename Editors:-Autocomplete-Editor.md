@@ -8,12 +8,12 @@ Within "autocompleteselect", the option decorator values are unavailable to be u
       EmployeeLookupEditor(Pempnum  = "fieldname1", Pfirstname = "fieldname2", Pfullname = 
       "fieldname3", Plastname = "fieldname4", Prank = "fieldname5",Pusername = "fieldname6")
 4. Test
-
-           namespace Your.NameSpace{
+```ts
+namespace Your.NameSpace{
    
-          //need to have an empty field to store list of field name for the autocomplete results
-          @Serenity.Decorators.registerEditor()
-          export class EmployeeLookupEditor extends Serenity.StringEditor {
+        //need to have an empty field to store list of field name for the autocomplete results
+        @Serenity.Decorators.registerEditor()
+        export class EmployeeLookupEditor extends Serenity.StringEditor {
         //these are set via the row when user use decorator
         @Serenity.Decorators.option()
         public plastname: string;
@@ -179,5 +179,6 @@ Within "autocompleteselect", the option decorator values are unavailable to be u
            
             return emplookup;
         }
-        }
-        }
+    }
+}
+```
