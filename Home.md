@@ -6,14 +6,13 @@ Please note that **this wiki is not the official documentation** for this projec
 If you have something you would like to share feel free to create a page and share it with the community!
 
 # Getting Started
-* [FieldFlags Enumeration](https://github.com/serenity-is/Serenity/wiki/Entity-Framework:-FieldFlags-Enumeration)
+* [FieldFlags Enumeration](https://serenity.is/docs/entities/fieldflags_enumeration)
 * [Serenity Attributes](https://github.com/serenity-is/Serenity/wiki/Serenity-Framework:-Attributes)
 * [Editor Types](https://github.com/serenity-is/Serenity/wiki/Editors:-Editor-Types)
 * [Form and Dialog](https://github.com/serenity-is/Serenity/wiki/UI:-Form-and-Dialog)
 * [Lookups](https://github.com/serenity-is/Serenity/wiki/Lookups)
 * [How to fix Javascript Intellisense in cshtml](https://github.com/serenity-is/Serenity/wiki/How-to-fix-Javascript-Intellisense-in-cshtml)
 * [FAQ](https://github.com/serenity-is/Serenity/wiki/*Frequently-Asked-Questions)
-* [Tips & Tricks](Tips-&-Tricks)
 * [Troubleshooting](https://github.com/serenity-is/Serenity/wiki/*Troubleshooting)
 * [Blank Login Page after publishing to Web Server](https://github.com/serenity-is/Serenity/wiki/Fix:-Blank-Login-Page-After-Publishing-to-Web-Server.-:-Uncaught-ReferenceError:-jQuery-is-not-defined.)
 
@@ -36,7 +35,8 @@ When creating a tutorial or how-to, kindly include as many of the following info
 ### Note on Wiki page titles
 Per [Github's documentation](https://docs.github.com/en/free-pro-team@latest/github/building-a-strong-community/adding-or-editing-wiki-pages#about-wiki-filenames), please don't use the following characters in wiki pages titles: `\ / : * ? " < > |`. It can cause file name issues when editing the wiki locally.
 
-# How to's - (contributions and tutorials)
+# How to's
+## Community Contributions and tutorials
 * [[Security] Preventing CSRF attacks (Implementing AntiForgery)](https://github.com/serenity-is/Serenity/wiki/Security:-Preventing-CSRF-attacks-(Implementing-AntiForgery))
 * [One application with different database per customer](https://github.com/serenity-is/Serenity/wiki/Database:-One-application-with-different-database-per-customer)
 * Excel
