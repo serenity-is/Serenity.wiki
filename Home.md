@@ -28,7 +28,3 @@ When creating a tutorial or how-to, kindly include as many of the following info
 
 ### Note on Wiki page titles
 Per [Github's documentation](https://docs.github.com/en/free-pro-team@latest/github/building-a-strong-community/adding-or-editing-wiki-pages#about-wiki-filenames), please don't use the following characters in wiki pages titles: `\ / : * ? " < > |`. It can cause file name issues when editing the wiki locally.
-
-# Re-Construction
-
-This wiki is under re-construction. Please be patient until re-construction is finished. All exist wiki's can be found under wiki-archive path.
