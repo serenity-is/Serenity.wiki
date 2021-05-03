@@ -1,0 +1,20 @@
+[**namespace:** Serenity.ComponentModel] - [**assembly:** Serenity.Core]
+
+This attribute can be used to make a field invisible only when you are in **Insert Mode**.
+
+The field is not visible, but accessible from script side.
+
+```cs
+[BasedOnRow(typeof(Entities.XYZRow))]
+public class XYZForm
+{
+    [HideOnInsert]
+    public String MyField { get; set; }
+
+    [...]
+```
+
+See also: 
+* [HideOnUpdateAttribute](HideOnUpdateAttribute-%5BCommon%5D)
+* [HiddenAttribute](HiddenAttribute-%5BCommon%5D)
+* [VisibleAttribute](VisibleAttribute-%5BCommon%5D)
