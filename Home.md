@@ -8,8 +8,8 @@ If you have something you would like to share feel free to create a page and sha
 # Getting Started
 * [Installation Guide](https://github.com/serenity-is/Serenity/blob/master/INSTALL.md)
 * [Demo](http://serenity.is/demo)
-* [FAQ](https://github.com/serenity-is/Serenity/wiki/wiki-archive/Frequently-Asked-Questions)
-* [Troubleshooting](https://github.com/serenity-is/Serenity/wiki/wiki-archive/Troubleshooting)
+* [FAQ](https://github.com/serenity-is/Serenity/wiki/Frequently-Asked-Questions)
+* [Troubleshooting](https://github.com/serenity-is/Serenity/wiki/Troubleshooting)
 
 # Getting Help
 Confused or lost? You can ask help by ask on discussion to get community support, first check out the following:
