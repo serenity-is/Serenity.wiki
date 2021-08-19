@@ -186,4 +186,29 @@ Set ReadOnly in zxyDialog.ts
 this.form.TestCheckBox.set_readOnly(true);
 ```
 
+### If you've upgraded to .net 5, CheckboxButtonEditor.ts will throw errors around the old "ss" namespace.
+
+Inside the final `else` statement inside the `constructor` replace with the following
+
+```
+else {
+     var enumType = this.options.enumType || EnumTypeRegistry.get(this.options.enumKey);
+     var enumKey = this.options.enumKey;
+
+     if (enumKey == null && enumType != null) {
+
+         var enumKeyAttr = Q.getAttributes(enumType, EnumKeyAttribute, false);
+         if (enumKeyAttr.length > 0) {
+             enumKey = enumKeyAttr[0].value;
+         }
+     }
+     var values = Q.Enum.getValues(enumType);
+     for (var x of values) {
+         var name = Q.Enum.toString(enumType, x);
+         this.addChecbox(x.toString(),
+              Q.coalesce(Q.tryGetText('Enums.' + enumKey + '.' + name), name));
+     }
+}
+```
+
 Regards
