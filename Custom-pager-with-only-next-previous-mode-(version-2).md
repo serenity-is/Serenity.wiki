@@ -204,6 +204,19 @@ namespace PUT_YOUR_NAMESPACE_HERE {
 }
 ```
 
+Finally, add `IUseNextPreviousPager` into your `Row.cs`, for example:
+
+```csharp
+public sealed class YOUR_ROW : Row<YourEntity.RowFields>, IIdRow, INameRow, IUseNextPreviousPager // <========== ADD HERE
+{
+    [DisplayName("Id"), Identity, IdProperty]
+    public Int64? Id
+    {
+        get { return fields.Id[this]; }
+        set { fields.Id[this] = value; }
+    }
+```
+
 ### Done !
 Let me know ( email to **it.minhhung@gmail.com** ) if you have any ideas to improve this custom pager, thank you 
 
