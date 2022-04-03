@@ -223,6 +223,14 @@ public sealed class YOUR_ROW : Row<YourEntity.RowFields>, IIdRow, INameRow, IUse
     }
 ```
 
+You also need a css class to (fake) disable buttons:
+```css
+.pager-button-disabled {
+    pointer-events: none;
+    opacity: 0.3;
+}
+```
+
 ### Done !
 Let me know ( email to **it.minhhung@gmail.com** ) if you have any ideas to improve this custom pager, thank you 
 
