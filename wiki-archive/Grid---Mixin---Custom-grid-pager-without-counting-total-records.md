@@ -1,3 +1,5 @@
+**!!! Note:** Check version 2 here: https://github.com/serenity-is/Serenity/wiki/Custom-pager-with-only-next-previous-mode-(version-2)
+
 ## Demo
 
 ![Demo](https://user-images.githubusercontent.com/2279508/59560037-07cc3280-9035-11e9-81af-05cab1578bb9.gif)
