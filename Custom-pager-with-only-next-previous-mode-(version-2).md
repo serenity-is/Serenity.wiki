@@ -41,13 +41,7 @@ namespace PUT_YOUR_NAMESPACE_HERE
 
     public class UseNextPreviousPagerBehavior : IImplicitBehavior, IListBehavior
     {
-        private readonly IDefaultHandlerFactory handlerFactory;
         IRow _row;
-
-        public UseNextPreviousPagerBehavior(IDefaultHandlerFactory handlerFactory)
-        {
-            this.handlerFactory = handlerFactory ?? throw new ArgumentNullException(nameof(handlerFactory));
-        }
 
         public bool ActivateFor(IRow row)
         {
