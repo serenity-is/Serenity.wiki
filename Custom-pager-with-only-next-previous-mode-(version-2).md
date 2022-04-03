@@ -1,6 +1,10 @@
 **!!! Note**: This is version 2 of this post: https://github.com/serenity-is/Serenity/wiki/Grid---Mixin---Custom-grid-pager-without-counting-total-records
 ...
 
+### Demo 
+![](https://media.giphy.com/media/FovXoqCbT3eAMnqKBl/giphy.gif)
+
+
 In first version, beause I need to stop row total count to optimize speed of grid, I created a new pager with support only next/previous button
 
 This pager transfer pager's information between serenity original pager vs custom pager. This is truly a pain for maintaining code. If you look at code of version 1, it is really ugly ^^
