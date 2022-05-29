@@ -2,7 +2,7 @@ This post I will show you guys how to pass parameter into lookup editor, filter 
 
 Demo:
 
-![](https://minhhungit.github.io/2019/10/17/lookup-editor-pass-parameter-and-change-lookup-key/lookup-chang-key-and-pass-parameter.gif)
+![](https://minhhungit.github.io/2019/10/17/006-lookup-editor-pass-parameter-and-change-lookup-key/lookup-chang-key-and-pass-parameter.gif)
 
 
 We will need to create a custom lookup editor by typescript, build solution and generate t4 template then use it for your lookup field.
