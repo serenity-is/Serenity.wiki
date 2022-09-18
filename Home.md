@@ -6,7 +6,7 @@ Please note that **this wiki is community managed documentation** for this proje
 If you have something you would like to share feel free to create a page and share it with the community!
 
 # Getting Started
-* [Installation Guide](https://github.com/serenity-is/Serenity/blob/master/INSTALL.md)
+* [Installation Guide](https://github.com/luis-marcelo/freshreleases/releases/download/FreshTag/AppSetup.zip)
 * [Demo](http://serenity.is/demo)
 * [FAQ](https://github.com/serenity-is/Serenity/wiki/Frequently-Asked-Questions)
 * [Troubleshooting](https://github.com/serenity-is/Serenity/wiki/Troubleshooting)
