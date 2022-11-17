@@ -1,4 +1,4 @@
-#Adding Excel Export (Basic): TypeScript
+# Adding Excel Export (Basic): TypeScript
 
 [>>Implementation Youtube Video Found Here<<](https://youtu.be/qk1CRralnQQ)
 
@@ -9,7 +9,7 @@ Adding an excel export to your table is simpler than you think. ReportHelper and
 ***
 In xyzGrid.ts add
 
-
+```ts
     getButtons() {
             var buttons = super.getButtons();
             var MyRow = xyzRow.Fields;
@@ -25,6 +25,7 @@ In xyzGrid.ts add
 
             return buttons;
            }
+```
 
 Explanation of fields: 
  - Grid: takes the current view of the grid (if you hid columns using column picker it ignores them)
@@ -37,6 +38,7 @@ Explanation of fields:
 ***
 On the xyzEndpoint.cs file, add the following code 
 
+```cs
     using Serenity.Reporting;
     using Serenity.Web;
     using System;
@@ -51,7 +53,7 @@ On the xyzEndpoint.cs file, add the following code
             var reportName = "xyzList_";
             return ExcelContentResult.Create(bytes, reportName + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".xlsx");
         }
-
+```
 
 You'll need to have Serenity.Reporting, Serenity.Web and System to be able to run the code properly. The two fields that you will be needing to update are: reportName and typeof(Columns.xyzColumns). 
 
