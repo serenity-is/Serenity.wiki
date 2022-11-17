@@ -1,25 +1,26 @@
-#Adding PDF Export (basic): TypeScript
+# Adding PDF Export (basic): TypeScript
 
 This one is much easier. 
 Start by going to the xyzGrid.ts file of the table you wish to add this to. Then add the following code to add the PDF button with minimum edits. Just adding these few lines already enables PDF export. : 
 
+```ts
     //....//
-     getButtons() {
-            var buttons = super.getButtons();
-         
-            buttons.push(myProject.Common.PdfExportHelper.createToolButton({
-                grid: this,
-                onViewSubmit: () => this.onViewSubmit()
-            }));
+    getButtons() {
+        var buttons = super.getButtons();
+        
+        buttons.push(myProject.Common.PdfExportHelper.createToolButton({
+            grid: this,
+            onViewSubmit: () => this.onViewSubmit()
+        }));
 
-            return buttons;
-        }
-
+        return buttons;
+    }
+```
 ---
 
 ### If you want to try using some more advanced custom features then: 
 
-
+```ts
     //....//
     getButtons() {
             var buttons = super.getButtons();
@@ -50,6 +51,7 @@ Start by going to the xyzGrid.ts file of the table you wish to add this to. Then
 
             return buttons;
         }
+```
 
 Explanation of fields: 
 - Grid: takes the current view of the grid (if you hid columns using column picker it ignores them)
