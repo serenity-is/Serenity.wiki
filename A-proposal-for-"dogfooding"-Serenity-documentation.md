@@ -9,6 +9,7 @@
   * [Web App portion](#web-app-portion)
 - [Look and feel](#look-and-feel)
   * [End User](#end-user)
+  * [Help Authoring](#help-authoring)
 
 I've been involved in a lot of programming communities.  Serenity is one of the good ones, and Serenity code is very capable, but it's hard for new people to get started.  There is a lot to learn, and a lot of different places to find the answer within the docs, tutorials, etc, and not all of them are relevant to the version of the framework you're trying to use.  So, how can we make this better?
 
@@ -29,7 +30,7 @@ My personal vision for this, and I have included all my code attached to this po
 
 There are four tables required in the Default database schema.  
 
- * **Help Topic** is where the content is stored, and where it is edited as HTML.  This table has a TOCIndex column, which defines the order in which topics are shown to end users.  In my version, TOCIndex is a string value that functions like a Dewey-Decimal or outlining value, so that it is subdivide-able as needed.  For example, the topic 1.0 would come before 1.0.1, and typically 1.0.1 would be a sub-heading or sub-topic within 1.0.
+ * **Help Topic** is where the content is stored, and where it is edited as HTML.  This table has a TOCIndex column, which defines the order in which topics are shown to end users.  In my version, TOCIndex is a string value that functions like a Dewey-Decimal or outlining value, so that it is subdivide-able as needed.  For example, the topic 1.0 would come before 1.0.1, and typically 1.0.1 would be a sub-heading or sub-topic within 1.0.   
  * **Help Category** also classifies Topics, but in a stricter way.  Category is 1:M with Topics.
  * **HelpCategoryRoles** allows the restriction of a Category to one or more application roles. In my current design, which probably isn't as elegant as it might be, if there is no row in this table matching a Help Topic, that Topic is unrestricted.
  * **HelpImage** allows for the upload of associated images to be inserted into the documentation content.
@@ -46,7 +47,34 @@ Second, the API docs are clearly already generated and honestly in a lot of sect
 
 Third, anybody could propose a correction or improvement to the docs by migration or SQL script.  To be accepted by the Serenity owners in the same way as they would accept, or not accept, any other code change proposed by a community member.
 
-Fourth, the user experience that developers have, when using the docs as end users or authoring docs, will provide valuable examples.  I don't pretend that my own code is the best it could possibly be, but it has been built according to instructions gathered from all over the Serenity tutorials and sample code, and it offers a pretty good model.
+### What are the other benefits?
+
+The user experience that developers have, when using the docs as end users or authoring docs, will provide valuable examples.  I don't pretend that my own code is the best it could possibly be, but it has been built according to instructions gathered from all over the Serenity tutorials and sample code, and it offers a pretty good model.
+
+Also, I do believe that building documentation into the final end-user apps should be made as easy as possible to encourage developers to provide documentation!  While it's true that Serenity apps provide an intuitive UI, any non-demo app has lots of functionality related to business logic, which needs explanation.  And that documentation should be within reach, while you're using the app.
+
+Related to this, while not shown in the sample code, my implementation includes the ability to put the proper "page" of the docs at the user's fingertips, in particularly difficult functions, like this:
+```
+    protected getToolbarButtons(): ToolButton[] {
+        let buttons = super.getToolbarButtons();
+ 
+        buttons.push(this.createToolButtonHelp());
+        return buttons;
+    }
+
+    protected createToolButtonHelp() {
+        return <ToolButton>{
+
+            title: 'About this function…',
+            icon: 'fa-info-circle',
+            onClick: () => {
+                var dlg = new HelpDialog();
+                dlg.loadByIdAndOpenDialog('Job-PipeClass Requirement Set');
+            }
+        };
+    }
+```
+... this is why, although it might seem odd, the readonly, end-user entity v_Help has the string field Title as its Id field, not the original Id value of the Help Topic table.
 
 ## How to incorporate my sample implementation into your test app
 
@@ -122,6 +150,6 @@ So how does this play?  Again, there is an end user side and an authoring side.
 | In my sample implementation, the Help Author navigates to his/her functions through the Administration menu, like this: | ! <img src="https://user-images.githubusercontent.com/88156108/220210129-b501a740-8fbe-4667-8b7c-029e28290dc8.png" height="200px"> |
 | The list of Help Topics allows deleting and cloning as well as an edit button.  In the "Pro" version, you can edit the TOCIndex and Category values in-situ.  The button with the magnifying glass takes you to the same readonly-dialog that you would see as an end-user. | ![image](https://user-images.githubusercontent.com/88156108/220210584-83e062c3-b2dc-4716-99cf-91c6ed53ce17.png) |
 |Editing a help topic (here, the topic is Editing Help Topics, so it is a bit "meta"!) looks like this.  Notice that there is an "Edit" tab and a "Preview" tab. The Preview is a reasonable facsimile of the final outcome, although it does remind the author to save in order to see proper content. ![image](https://user-images.githubusercontent.com/88156108/220210864-1b517015-ec6b-40c9-a408-a0ddefa3f700.png) | ![image](https://user-images.githubusercontent.com/88156108/220210770-2c0061ae-969c-431c-aa32-e539b87d9cdc.png) |
-| Editing for Help Categories and Images is pretty straightforward. ![image](https://user-images.githubusercontent.com/88156108/220211340-9218c0f6-dbb9-4ff3-8e23-8f6f9cec6bde.png)| ![image](https://user-images.githubusercontent.com/88156108/220211206-c682cc25-f607-4ac5-bae7-bfdcdf5d943c.png) |
+| Editing for Help Categories and Images is pretty straightforward. ![image](https://user-images.githubusercontent.com/88156108/220212641-4e0a4858-2e45-4583-b564-da831a1801e5.png)| ![image](https://user-images.githubusercontent.com/88156108/220211206-c682cc25-f607-4ac5-bae7-bfdcdf5d943c.png) |
 
 
