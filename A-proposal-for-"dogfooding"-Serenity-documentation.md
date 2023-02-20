@@ -22,7 +22,7 @@ This is what is known as "eating your own dogfood" in various vendor developer t
 
 My personal vision for this, and I have included all my code attached to this post, involves two sides:
 
-[Serenity_Proposal_HelpSubsystem_LSN.zip](https://github.com/serenity-is/Serenity/files/10788305/Serenity_Proposal_HelpSubsystem_LSN.zip)
+[Serenity_Proposal_HelpSubsystem_LSN.zip](https://github.com/serenity-is/Serenity/files/10788419/Serenity_Proposal_HelpSubsystem_LSN.zip)
 
 1. the End User side of the docs
 2. the Authoring, or Administrative, side of the docs
