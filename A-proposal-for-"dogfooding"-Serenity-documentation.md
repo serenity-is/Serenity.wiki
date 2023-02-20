@@ -103,7 +103,7 @@ Here's what's in the README.md file
 [assembly: NavigationLink(9502, "Administration/Help Category", typeof(Administration.HelpCategoryController), icon: null)]
 [assembly: NavigationLink(9504, "Administration/Help Image", typeof(Administration.HelpImageController), icon: null)]
 ```
-(note that HelpCategory doesn't need to be there) 
+(note that HelpCategoryRoles doesn't need to be there) 
 
 5. Include the following in **NavigationItems.cs**, or whatever else you prefer to group Help Authoring:
 ```
