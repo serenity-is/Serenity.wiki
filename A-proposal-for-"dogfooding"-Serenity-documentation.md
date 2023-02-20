@@ -80,7 +80,7 @@ This script does the following:
 * creates an initial set of two categories and some topics in each:
    * General - models end-user documentation and provides a little starter content;
    * Administration - models help-author documentation and provides content that explains how to author topics, including an explanation of the p_RehomeHelpDocContent procedure usage.
-* points to a readme.md with the rest of the steps you'll need to take, which I will repeat below, and 
+* points to a README.md with the rest of the steps you'll need to take, which I will repeat below, and 
 * indicates a couple of recommendations for continuing as follows:
 ```
    -- Additional Administration topics you might add would be instructions on editing user permissions.
@@ -91,6 +91,8 @@ This script does the following:
 ```
 
 ### Web App portion
+
+Here's what's in the README.md file
 
 1. Add the **Help** folder to the **Common** module, fixing application-name part of namespaces, this should be a template item
 2. Add the **HelpCategory**, **HelpCategoryRoles**, **HelpImage**, and **HelpTopic** folders to the **Administration** module, fixing application-name part of namespaces, ditto
