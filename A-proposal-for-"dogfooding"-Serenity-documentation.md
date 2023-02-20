@@ -52,29 +52,15 @@ Third, anybody could propose a correction or improvement to the docs by migratio
 The user experience that developers have, when using the docs as end users or authoring docs, will provide valuable examples.  I don't pretend that my own code is the best it could possibly be, but it has been built according to instructions gathered from all over the Serenity tutorials and sample code, and it offers a pretty good model.
 
 Also, I do believe that building documentation into the final end-user apps should be made as easy as possible to encourage developers to provide documentation!  While it's true that Serenity apps provide an intuitive UI, any non-demo app has lots of functionality related to business logic, which needs explanation.  And that documentation should be within reach, while you're using the app.
-
-Related to this, while not shown in the sample code, my implementation includes the ability to put the proper "page" of the docs at the user's fingertips, in particularly difficult functions, like this:
-```
-    protected getToolbarButtons(): ToolButton[] {
-        let buttons = super.getToolbarButtons();
  
-        buttons.push(this.createToolButtonHelp());
-        return buttons;
-    }
-
-    protected createToolButtonHelp() {
-        return <ToolButton>{
-
-            title: 'About this function…',
-            icon: 'fa-info-circle',
-            onClick: () => {
-                var dlg = new HelpDialog();
-                dlg.loadByIdAndOpenDialog('Job-PipeClass Requirement Set');
-            }
-        };
-    }
-```
-... this is why, although it might seem odd, the readonly, end-user entity v_Help has the string field Title as its Id field, not the original Id value of the Help Topic table.
+>Related to this point, while not shown in the sample code, my implementation includes the ability to put the proper "page" of the docs at the user's fingertips, in particularly difficult functions, like this: 
+>
+><img src="https://user-images.githubusercontent.com/88156108/220213024-2c9003d5-c0c3-49bc-9045-b53acd1d0339.png" height="50px"> 
+>
+>` var dlg = new HelpDialog(); `
+>` dlg.loadByIdAndOpenDialog('Job-PipeClass Requirement Set');`
+>
+>... this is why, although it might seem odd, the readonly, end-user entity v_Help has the string field Title as its Id field, not the original Id value of the Help Topic table.  It makes for much more readable code.
 
 ## How to incorporate my sample implementation into your test app
 
