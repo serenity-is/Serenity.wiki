@@ -3,7 +3,8 @@
 ### Table of Contents
 - [General Proposal](#general-proposal)
 - [Schema and Design](#schema-and-design)
-  * [How does this help Serenity developers organize documentation?](#how-does-this-help-serenity-developers-organize-documentation-)
+  * [How does this help Serenity developers organize documentation?](#how-does-this-help-serenity-developers-organize-documentation)
+  * [What are the other benefits?](#what-are-the-other-benefits)
 - [How to incorporate my sample implementation into your test app](#how-to-incorporate-my-sample-implementation-into-your-test-app)
   * [SQL Portion](#sql-portion)
   * [Web App portion](#web-app-portion)
