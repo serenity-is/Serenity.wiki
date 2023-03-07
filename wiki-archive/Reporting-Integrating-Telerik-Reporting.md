@@ -27,7 +27,7 @@ _Remember to add this line to your .gitignore file to make sure your packages ar
 
 `!/pro-packages/**`
 
-Update your `NuGet.conf` file to the follo
+Update your `NuGet.conf` file to the following:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
