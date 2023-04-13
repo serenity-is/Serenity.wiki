@@ -238,7 +238,7 @@ services.AddTelerikReportViewer(Configuration);
 
 ## 5. Add a report connection string
 
-### .NET Core version
+Take note of your ConnectionString name in your report's data source. The example reports use the name `Telerik.Reporting.Examples.CSharp.Properties.Settings.TelerikConnectionString`.
 
 Add a database connection to your appsettings.config file
 
