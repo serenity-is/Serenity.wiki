@@ -4,7 +4,7 @@ only two simple steps to add it in your application
 
 add the following code in ConfigureServices of Startup.cs
 
-`           services.AddElmah<SqlErrorLog>(options =>
+`services.AddElmah<SqlErrorLog>(options =>
             {
                 options.OnPermissionCheck = context => context.User.Identity.IsAuthenticated;
                 options.ApplicationName = "QmtPlus";
