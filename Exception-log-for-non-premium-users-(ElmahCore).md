@@ -3,6 +3,8 @@ Elmah Core github page [ElmahCore](https://github.com/ElmahCore/ElmahCore)
 only two simple steps to add it in your application
 
 add the following code in ConfigureServices of Startup.cs
+
+
 `services.AddElmah<SqlErrorLog>(options =>
 {
 options.OnPermissionCheck = context => context.User.Identity.IsAuthenticated;
@@ -12,10 +14,13 @@ options.SqlServerDatabaseTableName = "ErrorsAndExceptions";
 options.Path = "Exceptions";
 });`
 
+
 Add the follwoing code in Configure section of Startup.cs
+
+`app.UseElmah();`
+
 shoud be added after 
 `app.UseAuthorization();`
-`app.UseElmah();`
 
 
 Exception Dashboard can be accessed from your_url/Exceptions
