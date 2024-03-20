@@ -2,6 +2,9 @@ Elmah Core github page [ElmahCore](https://github.com/ElmahCore/ElmahCore)
 
 only two simple steps to add it in your application
 
+
+install ElmahCore into the project from NuGet Package
+
 add the following code in ConfigureServices of Startup.cs
 
 
