@@ -93,4 +93,11 @@ shoud be added after
 `app.UseAuthorization();`
 
 
-Exception Dashboard can be accessed from your_url/Exceptions
+Exception Dashboard can be accessed from your_url/Exceptions, and can be exposed on your menu like this: 
+
+```csharp
+// for example in in AdministrationNavigation.cs:
+
+[assembly: NavigationLink(9500,"Administration/Exceptions",url:"Exceptions",permission:PermissionKeys.Security,icon: "fa-bug")]
+
+```
