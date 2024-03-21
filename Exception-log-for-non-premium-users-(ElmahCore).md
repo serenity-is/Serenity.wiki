@@ -7,7 +7,7 @@ install ElmahCore into the project from NuGet Package
 
 add the following classes in Helper folder (Change the namespace as per yours)
 
-`
+```csharp
 namespace QmtPlus.Common.Helpers
 {
     using ElmahCore;
@@ -37,8 +37,8 @@ namespace QmtPlus.Common.Helpers
     }
 }
 
-`
-`
+```
+```csharp
 namespace QmtPlus.Common.Helpers
 {
     using Microsoft.Extensions.Logging;
@@ -54,7 +54,7 @@ namespace QmtPlus.Common.Helpers
         public void Dispose() => _loggers.Clear();
     }
 }
-`
+```
 
 add the following code in ConfigureServices of Startup.cs
 
