@@ -98,6 +98,7 @@ Exception Dashboard can be accessed from your_url/Exceptions, and can be exposed
 ```csharp
 // for example in in AdministrationNavigation.cs:
 
-[assembly: NavigationLink(9500,"Administration/Exceptions",url:"Exceptions",permission:PermissionKeys.Security,icon: "fa-bug")]
+[assembly: NavigationLink(9500,"Administration/Exceptions",url:"Exceptions",
+    permission:PermissionKeys.Security,icon: "fa-bug",Target ="_blank")]
 
 ```
