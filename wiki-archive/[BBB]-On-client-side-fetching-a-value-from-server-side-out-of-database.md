@@ -12,7 +12,16 @@ this principle can be used to transport any data from client-side to server-side
 
 ----------
 
-For our example, we will have a settings table where we store application-wide settings of which we want to fetch a specific setting from the client-side.
+> **Per Serenity team advice March 2024**
+
+> ![image](https://github.com/serenity-is/Serenity/assets/88156108/77711e58-7484-48fd-b3d2-f8f2462ac8d5)
+
+> However, the basic idea (having an AppSetting table in the database, so that some application-wide settings can be edited as a normal Administrative page by users, rather than in a config file such as appsettings.json, is still very valid, and the client-side retrieval mechanism can be updated, as Volkanceylan has indicated. AppSettings is a good use cache for a Cache entry, and can be treated similarly to UserDataScript, as he went on to suggest.
+
+
+----------
+
+For our example, we will have a settings table where we store application-wide settings of which we want to fetch a specific setting from the client-side.  
 
 **(1)** Create the settings table on your SQL backend. I use a Microsoft SQL 2016 Backend here.
 ```SQL
