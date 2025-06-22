@@ -1,3 +1,5 @@
+Updated to match formatting of most current version. Version 8.8.1.0
+***
 Splitted the cheat sheet of Wesley Huang into more specific parts for easier finding the topics.
 ***
 ## Adding Active Delete (Delete/Undelete) to a Grid
@@ -12,17 +14,11 @@ Being able to add active delete/undelete is simple. Add an "IsActive" Int16 fiel
 public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDeletedRow //<---
 {
     //...
-    [NotNull, Insertable(false), Updatable(true)]
-    public Int16? IsActive //<---
-    {
-        get { return Fields.IsActive[this]; }
-        set { Fields.IsActive[this] = value; }
-    }
+    
+    [DisplayName("Is Active"), NotNull, Insertable(false), Updatable(true)]
+    public short? IsActive { get => fields.IsActive[this]; set => fields.IsActive[this] = value; } //<--- 
 
-    Int16Field IIsActiveRow.IsActiveField //<---
-    {
-        get { return Fields.IsActive; }
-    }        
+    Int16Field IIsActiveRow.IsActiveField{get => fields.IsActive; } //<---      
     //...
 
     public class RowFields : RowFieldsBase
@@ -34,33 +30,46 @@ public sealed class xyzRow : Row, IIdRow, INameRow, IIsActiveRow, IIsActiveDelet
 }
 ```
 
-### On Repository.cs add
+### Duplicate the xyzDeleteHandler.cs from the module's RequestHandlers folder and rename to xyzUndeleteHandler.cs. Update all "delete" references to "undelete"
 ```cs
-public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
+using Serenity.Services;
+using MyRequest = Serenity.Services.UndeleteRequest; //<---
+using MyResponse = Serenity.Services.UndeleteResponse; //<---
+using MyRow = xyzProject.xyzDB.xyzRow;
+
+namespace xyzProject.xyzDB;
+
+public interface IxyzUndeleteHandler : IUndeleteHandler<MyRow, MyRequest, MyResponse> { } //<--- 2 references in this line
+
+public class xyzUndeleteHandler : UndeleteRequestHandler<MyRow, MyRequest, MyResponse>, IxyzUndeleteHandler //<--3 references in this line
 {
-    return new MyUndeleteHandler().Process(uow, request);
+    public xyzUndeleteHandler(IRequestContext context) //<---
+            : base(context)
+    {
+    }
 }
-private class MyUndeleteHandler : UndeleteRequestHandler<MyRow> { }
 ```
 
 ### On Endpoint.cs add
 ```cs
-[HttpPost, AuthorizeDelete(typeof(MyRow))]
-public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request)
-{
-    return new MyRepository().Undelete(uow, request);
-}
+ [HttpPost, AuthorizeDelete(typeof(MyRow))]
+ public UndeleteResponse Undelete(IUnitOfWork uow, UndeleteRequest request,
+       [FromServices] IxyzUndeleteHandler handler)
+ {
+     return handler.Undelete(uow, request);
+ }
 ```
 
-### On Grid.ts add
+### On Grid.tsx add
 ```ts
-namespace FMCorpIntranet.Default {
-    
-    @Serenity.Decorators.registerClass()
-    export class EmployeesGrid extends Serenity.EntityGrid<EmployeesRow, any> {
-        protected getIsActiveProperty() { return EmployeesRow.isActiveProperty; } //<----
-        protected getColumnsKey() { return 'Default.Employees'; }
-        //....
+
+@Decorators.registerClass('xyzProject.xyzDB.xyzGrid')
+export class xyzGrid extends EntityGrid<xyzRow> {
+    protected getIsActiveProperty() { return xyzRow.isActiveProperty; } //<---
+    protected getColumnsKey() { return xyzColumns.columnsKey; }
+    //....
     }
 }
 ```
+
+Don't forget to update the "xyz" to your appropriate references. 
